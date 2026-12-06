@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>FusionFoodTruck — Best Burger in Town</title>
+<meta name="theme-color" content="#61991a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FusionFoodTruck" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" id="pwaManifestLink" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2236%22%20fill%3D%22%230f1110%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22164%22%20height%3D%22164%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%2361991a%22%20stroke-width%3D%228%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2254%22%20fill%3D%22%2361991a%22%3EFFT%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2214%22%20letter-spacing%3D%221.5%22%20fill%3D%22%23f5f6f4%22%3EBEST%20BURGER%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2236%22%20fill%3D%22%230f1110%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22164%22%20height%3D%22164%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%2361991a%22%20stroke-width%3D%228%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2296%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2254%22%20fill%3D%22%2361991a%22%3EFFT%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2214%22%20letter-spacing%3D%221.5%22%20fill%3D%22%23f5f6f4%22%3EBEST%20BURGER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ral-6018: #61991a;
+    --ral-6018-dark: #4b7812;
+    --ral-6018-soft: rgba(97, 153, 26, 0.14);
+    --bg: #0f1110;
+    --surface: #181b19;
+    --surface-2: #222623;
+    --text: #f5f6f4;
+    --muted: #a6afa8;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #f5b700;
+    --danger: #e0483c;
+    --ok: #2ea44f;
+    --radius: 16px;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+  .font-display { font-family: 'Anton', Impact, sans-serif; letter-spacing: 0.03em; }
+
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 17, 16, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .emblem-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid var(--ral-6018);
+    background: #141715;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(97, 153, 26, 0.25);
+  }
+  .emblem-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-title { font-size: 1.05rem; line-height: 1.1; font-weight: 800; }
+  .brand-sub { font-size: 0.72rem; color: var(--ral-6018); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .staff-nav {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .staff-nav.visible { display: flex; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--ral-6018); }
+  .btn.active, .btn-primary {
+    background: var(--ral-6018);
+    border-color: var(--ral-6018);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--ral-6018-dark); }
+  .btn-danger { background: rgba(224, 72, 60, 0.18); border-color: var(--danger); color: #ff9991; }
+  .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
+  .btn-lg { padding: 12px 16px; font-size: 0.95rem; border-radius: 12px; }
+
+  main.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 120px;
+  }
+  .hidden { display: none !important; }
+
+  .pause-banner {
+    background: rgba(224, 72, 60, 0.16);
+    border: 1px solid var(--danger);
+    color: #ffd0cc;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  .dot-local { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  .loc-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  select, input[type="text"], input[type="tel"], input[type="number"], input[type="password"], textarea {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--ral-6018);
+  }
+
+  .cat-heading {
+    margin: 26px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ral-6018);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-heading h2 { margin: 0; font-size: 1.35rem; }
+  .grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card.special-card {
+    border-color: var(--ral-6018);
+    background: linear-gradient(145deg, rgba(97, 153, 26, 0.16), var(--surface) 65%);
+  }
+  .badge-special {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    font-weight: 800;
+    font-size: 0.74rem;
+    padding: 3px 8px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .card-title { font-size: 1.08rem; font-weight: 800; margin: 0 0 6px; }
+  .card-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.4; margin: 0; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .price { font-size: 1.08rem; font-weight: 800; color: #fff; }
+
+  .cart-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    z-index: 45;
+    max-width: 1088px;
+    margin: 0 auto;
+    background: var(--ral-6018);
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.76);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 16px; }
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+  }
+  .lock-note {
+    background: rgba(245, 183, 0, 0.12);
+    border: 1px solid rgba(245, 183, 0, 0.4);
+    color: #ffe28a;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    margin: 10px 0;
+  }
+  .confirm-box {
+    background: rgba(97, 153, 26, 0.12);
+    border: 1px solid rgba(97, 153, 26, 0.45);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .pay-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+  .pay-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    margin: 10px 0 16px;
+  }
+  .slot-btn {
+    padding: 9px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .slot-btn.selected { background: var(--ral-6018); border-color: var(--ral-6018); color: #fff; }
+  .slot-btn.full { opacity: 0.42; cursor: not-allowed; text-decoration: line-through; }
+
+  .order-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--ral-6018);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+  .order-card.status-new {
+    border-color: rgba(245, 183, 0, 0.65);
+    box-shadow: 0 0 0 1px rgba(245, 183, 0, 0.35);
+  }
+  .order-card.status-prep { border-left-color: var(--accent); }
+  .order-card.status-done { opacity: 0.62; border-left-color: var(--muted); }
+  .badge-pay {
+    display: inline-block;
+    background: rgba(46, 164, 79, 0.18);
+    border: 1px solid var(--ok);
+    color: #8ce99a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .admin-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  footer.legal-footer {
+    margin-top: 38px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer.legal-footer a {
+    color: var(--ral-6018);
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  footer.legal-footer a:hover { text-decoration: underline; }
+
+  .btn-notaus {
+    background: #c92a2a;
+    border: 2px solid #ff6b6b;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 14px rgba(201, 42, 42, 0.45);
+  }
+  .btn-notaus.active {
+    background: #2b8a3e;
+    border-color: #69db7c;
+    box-shadow: 0 4px 14px rgba(43, 138, 62, 0.45);
+  }
+  .guest-tracker-card {
+    background: linear-gradient(145deg, rgba(97, 153, 26, 0.22), var(--surface) 70%);
+    border: 2px solid var(--ral-6018);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .guest-tracker-card.ready {
+    background: linear-gradient(145deg, rgba(46, 164, 79, 0.34), var(--surface) 75%);
+    border-color: #51cf66;
+  }
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .switch-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ral-6018);
+    cursor: pointer;
+  }
+
+  #thermalPrintArea { display: none; }
+  @page {
+    size: 80mm 140mm;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      width: 72mm !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      overflow: hidden !important;
+    }
+    header.topbar, main.container, .cart-bar, .modal-backdrop {
+      display: none !important;
+    }
+    #thermalPrintArea {
+      display: block !important;
+      position: static !important;
+      width: 72mm !important;
+      margin: 0 !important;
+      padding: 2mm 3mm 3mm !important;
+      color: #000 !important;
+      background: #fff !important;
+      font-family: 'Courier New', monospace !important;
+      font-size: 13px !important;
+      line-height: 1.28 !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+    #thermalPrintArea * {
+      color: #000 !important;
+      background: #fff !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+  }
+
+  @media (max-width: 720px) {
+    header.topbar { padding: 8px 12px; }
+    .brand-title { font-size: 0.95rem; }
+    .order-card { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-box" id="brandTrigger" title="FusionFoodTruck — Best Burger in Town">
+    <div class="emblem-wrap" id="headerEmblem"></div>
+    <div>
+      <div class="brand-title font-display">FUSION FOODTRUCK</div>
+      <div class="brand-sub">Best Burger in Town · v3.34 Stripe</div>
+    </div>
+  </div>
+
+  <div class="row-flex">
+    <span class="sync-pill" id="syncStatus"><span class="dot-local" id="syncDot"></span><span id="syncText">Lokal</span></span>
+    <nav class="staff-nav" id="staffNav">
+      <button class="btn active" id="navShop">Speisekarte</button>
+      <button class="btn" id="navKitchen">Leitstand</button>
+      <button class="btn" id="navAdmin">Admin & QR</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="viewShop">
+    <div id="pauseBanner" class="pause-banner hidden">
+      🛑 NOT-AUS AKTIV: Aktuell ist vor Ort am Truck extrem viel los – Online-Vorbestellungen sind vorübergehend gestoppt! Bitte versuche es später nochmal oder komm direkt an den Truck.
+    </div>
+
+    <div id="guestLiveTracker" class="guest-tracker-card hidden"></div>
+
+    <div id="pwaInstallBanner" class="loc-bar hidden" style="border-color: var(--ral-6018); background: linear-gradient(145deg, rgba(97, 153, 26, 0.16), var(--surface) 75%);">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-weight:800;font-size:0.9rem;color:#fff;">📲 Als App auf deinem Smartphone speichern</div>
+        <div id="pwaInstallHint" style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Schneller bestellen & deine Daten (Name & Handynummer) automatisch merken.</div>
+      </div>
+      <div class="row-flex" style="gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnTriggerPwaInstall">App installieren</button>
+        <button type="button" class="btn btn-sm" id="btnDismissPwaBanner" title="Ausblenden">✕</button>
+      </div>
+    </div>
+
+    <div class="loc-bar">
+      <div>
+        <div style="font-size:0.76rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Standort & Truck wählen</div>
+        <div class="row-flex" style="margin-top:6px;">
+          <select id="daySelect"></select>
+          <select id="locationSelect"></select>
+        </div>
+      </div>
+      <div id="activeTruckInfo" style="font-size:0.85rem;color:var(--ral-6018);font-weight:800;"></div>
+    </div>
+
+    <div id="menuContainer"></div>
+
+    <footer class="legal-footer">
+      <div>Alle Burger mit Rinderpatty werden frisch gesmashed · Allergene & Zusatzstoffe gerne auf Anfrage am Truck.</div>
+      <div class="row-flex">
+        <a id="openImpressumBtn">Impressum</a>
+        <span>·</span>
+        <a id="openPrivacyBtn">Datenschutz</a>
+      </div>
+    </footer>
+  </section>
+
+  <section id="viewKitchen" class="hidden">
+    <div class="row-flex" style="justify-content:space-between;margin-bottom:14px;">
+      <div>
+        <h2 class="font-display" style="margin:0;font-size:1.45rem;">LEITSTAND — KÜCHENANSICHT</h2>
+        <div style="font-size:0.78rem;color:var(--muted);">Alle Online-Vorbestellungen sind über Stripe bezahlt (getrennt von helloCash).</div>
+      </div>
+      <div class="row-flex">
+        <select id="kitchenTruckFilter">
+          <option value="ALL">Alle Trucks</option>
+          <option value="Truck 1">Truck 1</option>
+          <option value="Truck 2">Truck 2</option>
+        </select>
+        <select id="kitchenStatusFilter">
+          <option value="ACTIVE">Offen & In Arbeit</option>
+          <option value="ALL">Alle inkl. Erledigt</option>
+          <option value="DONE">Nur Erledigt</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="btnTestSound" title="Signalton prüfen und auf dem Tablet aktivieren">🔔 Ton testen</button>
+        <button type="button" class="btn btn-sm btn-notaus" id="btnTogglePause">🛑 NOT-AUS (Annahme stoppen)</button>
+      </div>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <section id="viewAdmin" class="hidden">
+    <h2 class="font-display" style="margin:0 0 14px;font-size:1.5rem;">ADMIN & QR (PIN 1705)</h2>
+
+    <div class="admin-panel">
+      <h3 style="margin-top:0;">Not-Aus, Signalton & Live-Status</h3>
+      <div class="row-flex" style="margin-bottom:14px;">
+        <button class="btn btn-notaus" id="btnAdminTogglePause">🛑 NOT-AUS: Bestellannahme stoppen</button>
+        <span id="adminPauseStatusText" style="font-size:0.84rem;color:var(--muted);font-weight:700;">Status: Online-Annahme aktiv</span>
+      </div>
+
+      <label class="switch-row">
+        <span>Akustischen Signalton im Leitstand aktivieren (wiederholt alle 15 Sek. bei neuen Bestellungen)</span>
+        <input type="checkbox" id="toggleSoundAlert" checked />
+      </label>
+      <label class="switch-row">
+        <span>Live-Status-Tracker beim Gast anzeigen (Eingegangen / Bestätigt / In Arbeit / Abholbereit)</span>
+        <input type="checkbox" id="toggleGuestTracker" checked />
+      </label>
+      <label class="switch-row">
+        <span>Auto-Bon-Druck (Epson TM-T20III) im Leitstand bei neu eingehender Bestellung auslösen</span>
+        <input type="checkbox" id="toggleAutoPrint" />
+      </label>
+    </div>
+
+    <div class="admin-panel">
+      <h3 style="margin-top:0;">Betrieb, Slots & Wochenspecial</h3>
+      <div class="row-flex" style="margin-bottom:12px;">
+        <label>Max. Bestellungen pro 10-Min.-Slot:
+          <input type="number" id="adminSlotLimit" min="1" max="20" style="width:76px;margin-left:6px;" />
+        </label>
+        <button class="btn btn-primary btn-sm" id="btnSaveSlotLimit">Slot-Limit speichern</button>
+      </div>
+      <div class="row-flex">
+        <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel (z. B. Pulled Duck Burger)" style="min-width:240px;" />
+        <input type="number" id="specialPriceInput" step="0.10" placeholder="Preis €" style="width:95px;" />
+        <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;" />
+        <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <h3 style="margin-top:0;">Speisekarte, Preise & Extras pro Produkt</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:-6px;margin-bottom:12px;">
+        Wähle pro Produkt über die Häkchen aus, welche Extras für den Gast auswählbar (aktiv) sind.
+      </p>
+      <div id="adminMenuList"></div>
+    </div>
+
+    <div class="admin-panel">
+      <h3 style="margin-top:0;">Logo & Links (Gäste & Tablet-Leitstand)</h3>
+      <div class="row-flex">
+        <input type="file" id="logoFileInput" accept="image/*" />
+        <span style="font-size:0.82rem;color:var(--muted);">Optionales eigenes Logo (PNG/JPG) für Header & Emblem</span>
+      </div>
+      <div style="margin-top:12px;font-size:0.85rem;color:var(--muted);line-height:1.6;">
+        <div>Universal-Link für Gäste (QR-Code): <code id="qrTargetUrl"></code></div>
+        <div>Direkt-Link für Tablet-Splitscreen (Leitstand): <code id="tabletTargetUrl"></code></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="cart-bar hidden" id="cartBar">
+  <span id="cartSummaryText">0 Artikel · 0,00 €</span>
+  <span>Warenkorb & Abholzeit →</span>
+</div>
+
+<div class="modal-backdrop hidden" id="customModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <div id="modalBadge"></div>
+        <h3 id="modalTitle" style="margin:4px 0 2px;"></h3>
+        <div id="modalDesc" style="font-size:0.83rem;color:var(--muted);"></div>
+      </div>
+      <button class="btn btn-sm" id="closeCustomModal">✕</button>
+    </div>
+
+    <div id="modalNoDeselectNote" class="lock-note hidden">
+      🥗 Fertig zubereitet – bei diesem Artikel können keine Zutaten abgewählt werden.
+    </div>
+
+    <div id="modalIngredientsSection">
+      <div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Zutaten abwählen</div>
+      <div class="opt-list" id="modalIngredientsList"></div>
+    </div>
+
+    <div id="modalExtrasSection">
+      <div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Extras hinzufügen</div>
+      <div class="opt-list" id="modalExtrasList"></div>
+    </div>
+
+    <div id="modalFreeSauceBox" class="hidden" style="margin-top:12px;">
+      <label id="modalFreeSauceLabel" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Inklusive Soße deiner Wahl wählen:</label>
+      <select id="modalFreeSauceSelect" style="width:100%;"></select>
+    </div>
+
+    <div id="modalSauceSwapBox" class="hidden" style="margin-top:12px;">
+      <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;" id="modalSauceSwapLabel">Soße wechseln (0,00 €):</label>
+      <select id="modalSauceSwapSelect" style="width:100%;"></select>
+    </div>
+
+    <div id="modalCustomNoteBox" style="margin-top:12px;">
+      <label for="modalCustomNoteInput" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Extra Wünsche (optional):</label>
+      <input type="text" id="modalCustomNoteInput" placeholder="z. B. extra knusprig, gut durchgebraten, ohne Eiswürfel..." style="width:100%;" />
+    </div>
+
+    <div id="modalMealSection" class="opt-row" style="margin-top:12px;">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
+        <input type="checkbox" id="modalMealCheck" />
+        <span>Als Menü (+5,00 €: Pommes + 0,5l Getränk)</span>
+      </label>
+    </div>
+
+    <div id="modalMealDrinkBox" class="hidden" style="margin-top:10px;">
+      <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Getränk (0,5l) für Menü wählen:</label>
+      <select id="modalMealDrinkSelect" style="width:100%;"></select>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;margin-top:8px;">
+        <input type="checkbox" id="modalMealCcfCheck" />
+        <span>Upgrade auf Chilli Cheese Fries statt normaler Pommes (+2,00 €)</span>
+      </label>
+    </div>
+
+    <div class="opt-row" style="margin-top:14px;">
+      <span style="font-weight:700;">Menge:</span>
+      <div class="row-flex" style="gap:8px;align-items:center;">
+        <button type="button" class="btn btn-sm" id="modalQtyMinus" style="min-width:34px;font-size:1rem;">−</button>
+        <strong id="modalQtyValue" style="min-width:24px;text-align:center;font-size:1rem;">1</strong>
+        <button type="button" class="btn btn-sm" id="modalQtyPlus" style="min-width:34px;font-size:1rem;">+</button>
+      </div>
+    </div>
+
+    <div class="row-flex" style="justify-content:space-between;margin-top:14px;">
+      <strong id="modalTotalPrice" style="font-size:1.1rem;">0,00 €</strong>
+      <button class="btn btn-primary" id="addCustomizedToCart">In den Warenkorb</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="checkoutModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Deine Bestellung & Abholzeit</h3>
+      <button class="btn btn-sm" id="closeCheckoutModal">✕</button>
+    </div>
+
+    <div id="checkoutItemsList" style="margin:12px 0;"></div>
+
+    <div style="font-weight:700;font-size:0.88rem;">Wähle deine Abholzeit aus</div>
+    <div class="slot-grid" id="slotGrid"></div>
+
+    <div class="confirm-box">
+      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Gewählter Abholort</div>
+      <div id="checkoutLocationDisplay" style="font-weight:800;font-size:0.96rem;margin:3px 0 8px;color:#fff;"></div>
+      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;">
+        <input type="checkbox" id="confirmLocationCheck" style="margin-top:3px;" />
+        <span>Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort & Wochentag abhole.</span>
+      </label>
+    </div>
+
+    <div style="font-weight:700;font-size:0.88rem;margin-top:10px;">Pflichtangaben für die Abholung</div>
+    <div class="row-flex" style="margin-top:6px;">
+      <input type="text" id="customerNameInput" name="name" autocomplete="name" placeholder="Dein Name *" required style="flex:1;min-width:160px;" />
+      <input type="tel" id="customerPhoneInput" name="tel" autocomplete="tel" placeholder="Handynummer für Rückfragen *" required style="flex:1;min-width:160px;" />
+    </div>
+    <div class="row-flex" style="justify-content:space-between;margin-top:6px;">
+      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:0.8rem;color:var(--muted);">
+        <input type="checkbox" id="rememberCustomerCheck" checked />
+        <span>Name & Handynummer für die nächste Bestellung auf diesem Gerät merken</span>
+      </label>
+      <a id="clearSavedCustomerBtn" class="hidden" style="font-size:0.76rem;color:var(--muted);text-decoration:underline;cursor:pointer;">Gespeicherte Daten löschen</a>
+    </div>
+
+    <div class="pay-box">
+      <div style="font-weight:800;font-size:0.86rem;">Sichere Online-Zahlung über Stripe Checkout</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Du wirst zu Stripe weitergeleitet (Karten, Apple Pay, Google Pay, PayPal). Erst nach Zahlung geht die Bestellung in den Leitstand.</div>
+      <label class="pay-option">
+        <input type="radio" name="onlinePayMethod" value="Stripe Checkout" checked />
+        <span>Stripe Checkout (Karten, Apple Pay, Google Pay, PayPal)</span>
+      </label>
+    </div>
+
+    <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.8rem;color:var(--muted);margin:10px 0;">
+      <input type="checkbox" id="confirmPrivacyCheck" style="margin-top:2px;" />
+      <span>Ich habe die Hinweise zu <a id="inlinePrivacyLink" style="color:var(--ral-6018);text-decoration:underline;">Datenschutz & Impressum</a> zur Kenntnis genommen.</span>
+    </label>
+
+    <div class="row-flex" style="justify-content:space-between;margin-top:14px;">
+      <strong id="checkoutTotalText" style="font-size:1.15rem;">Gesamt: 0,00 €</strong>
+      <button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen & bestellen</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="legalModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 id="legalModalTitle" style="margin:0;">Impressum & Datenschutz</h3>
+      <button class="btn btn-sm" id="closeLegalModal">✕</button>
+    </div>
+    <div id="legalModalBody" style="font-size:0.85rem;line-height:1.55;color:var(--text);"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="pinModal">
+  <div class="modal" style="max-width:360px;">
+    <h3 style="margin-top:0;">Admin-Zugang (PIN)</h3>
+    <p style="font-size:0.85rem;color:var(--muted);">Bitte 4-stellige PIN eingeben.</p>
+    <div id="pinInputMount" style="margin-bottom:12px;"></div>
+    <div class="row-flex" style="justify-content:flex-end;">
+      <button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button>
+      <button class="btn btn-primary btn-sm" id="confirmPinBtn">Bestätigen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ADMIN_PIN = "1705";
+  const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
+  const STORAGE_KEY = "fft_state_v3_34_stripe";
+  const PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1";
+
+  const SAUCE_DIP_NAMES = new Set([
+    "tasty soße", "secret soße", "schmand dip", "schmanddip",
+    "tasty sosse", "secret sosse", "schmand-dip"
+  ]);
+
+  const BLOCKED_EXTRA_NAMES = new Set([
+    "chickenpatty", "chicken patty",
+    "rinderpatty ca 150g", "rinderpatty", "doppeltes rinderpatty",
+    "bun", "sesam bun", "brioche bun", "patty",
+    "halloumi",
+    "angebratene zwiebelringe", "gebratene zwiebelringe", "gebratene zwiebeln"
+  ]);
+
+  const BLOCKED_DESELECT_NAMES = new Set([
+    "bun", "sesam bun", "sesambun", "brioche bun", "briochebun",
+    "patty", "rinderpatty", "doppeltes rinderpatty", "chicken patty", "chickenpatty", "halloumi"
+  ]);
+
+  const DEFAULT_EXTRAS = [
+    { name: "Rucola", price: 0.00 },
+    { name: "Tomate", price: 0.00 },
+    { name: "Salatgurke", price: 0.00 },
+    { name: "Essiggurke", price: 0.00 },
+    { name: "Jalapenos", price: 0.50 },
+    { name: "Cheddar", price: 0.80 },
+    { name: "Bacon", price: 1.00 },
+    { name: "Ketchup", price: 0.00 },
+    { name: "Mayo", price: 0.00 },
+    { name: "Tasty Soße (Cocktail)", price: 1.50 },
+    { name: "Secret Soße (Rauchig)", price: 1.50 },
+    { name: "Schmanddip", price: 1.50 }
+  ];
+
+  const FREE_SAUCE_CHOICES = [
+    "Tasty Soße (Cocktail)",
+    "Secret Soße (Rauchig)",
+    "Schmand Dip"
+  ];
+
+  const THREE_HOUSE_SAUCES = [
+    "Tasty Soße (Cocktail)",
+    "Secret Soße (Rauchig)",
+    "Schmanddip"
+  ];
+
+  const DRINK_OPTIONS = [
+    "Afri Cola 0,5l",
+    "Afri Cola Zero 0,5l",
+    "Paulaner Spezi 0,5l",
+    "Bluna 0,5l",
+    "Apfelschorle 0,5l",
+    "Wasser medium 0,5l",
+    "Wasser still 0,5l"
+  ];
+
+  const SCHEDULE = {
+    2: [
+      { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1" },
+      { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+    ],
+    3: [
+      { id: "mi-oberkochen", label: "Oberkochen — Edeka", truck: "Truck 1" },
+      { id: "mi-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+    ],
+    4: [
+      { id: "do-neresheim", label: "Neresheim — Härtsfeldcenter", truck: "Truck 2" },
+      { id: "do-heidenheim", label: "Heidenheim — HZ-Pressehaus", truck: "Truck 1" }
+    ],
+    5: [
+      { id: "fr-nattheim", label: "Nattheim — Kirchplatz", truck: "Truck 1" },
+      { id: "fr-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+    ]
+  };
+
+  const DEFAULT_MENU = [
+    {
+      id: "special", category: "Wochenspecial", sortOrder: 0,
+      name: "Wochenspecial Burger",
+      desc: "Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.",
+      price: 13.90,
+      ingredients: ["Salat", "Zwiebel"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Jalapenos", "Cheddar", "Bacon"],
+      canBeMeal: true
+    },
+    {
+      id: "1", category: "Burger", sortOrder: 1,
+      name: "Smash Burger",
+      desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo",
+      price: 9.90,
+      ingredients: ["Salat", "Essiggurke", "Zwiebelringe", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "2", category: "Burger", sortOrder: 2,
+      name: "Double Smash Burger",
+      desc: "Sesambun 100g, doppeltes Rinderpatty (2x 150g gesmashed), Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo",
+      price: 14.90,
+      ingredients: ["Salat", "Essiggurke", "Zwiebelringe", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "3", category: "Burger", sortOrder: 3,
+      name: "Geschmolzener Bulle",
+      desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße",
+      price: 12.00,
+      ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Secret Soße)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "4", category: "Burger", sortOrder: 4,
+      name: "Doppelt geschmolzener Bulle",
+      desc: "Sesambun 100g, doppeltes Rinderpatty, 4x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße",
+      price: 18.80,
+      ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Secret Soße)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "5", category: "Burger", sortOrder: 5,
+      name: "Bacon Beast Burger",
+      desc: "Briochebun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, 2x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße",
+      price: 13.50,
+      ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "6", category: "Burger", sortOrder: 6,
+      name: "Double Bacon Beast Burger",
+      desc: "Briochebun 100g, doppeltes Rinderpatty, 4x Cheddar, 4x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße",
+      price: 20.80,
+      ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "7", category: "Burger", sortOrder: 7,
+      name: "Quietschender Bock",
+      desc: "Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip",
+      price: 9.90,
+      ingredients: ["Salat", "Rucola", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Jalapenos", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "8", category: "Burger", sortOrder: 8,
+      name: "Chicken Burger",
+      desc: "Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße",
+      price: 9.90,
+      ingredients: ["Salat", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "tripple-cheese", category: "Burger", sortOrder: 9,
+      name: "Tripple-Cheese-Burger (Normal)",
+      desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 1x Cheddar, 1x Gouda, 1x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip",
+      price: 12.50,
+      ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Jalapenos", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "tripple-cheese-double", category: "Burger", sortOrder: 10,
+      name: "Double Tripple-Cheese-Burger",
+      desc: "Sesambun 100g, doppeltes Rinderpatty, 2x Cheddar, 2x Gouda, 2x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip",
+      price: 19.60,
+      ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Jalapenos", "Bacon"],
+      sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "15", category: "Kids Burger", sortOrder: 11,
+      name: "Kids Hamburger (Normal)",
+      desc: "Sesambun 75g, Rinderpatty 100g (gesmashed), Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo",
+      price: 7.50,
+      ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "16", category: "Kids Burger", sortOrder: 12,
+      name: "Kids Hamburger (Double)",
+      desc: "Sesambun 75g, doppeltes Rinderpatty (2x 100g), Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo",
+      price: 11.90,
+      ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "17", category: "Kids Burger", sortOrder: 13,
+      name: "Kids Cheeseburger (Normal)",
+      desc: "Sesambun 75g, Rinderpatty 100g (gesmashed), 1x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo",
+      price: 7.90,
+      ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "18", category: "Kids Burger", sortOrder: 14,
+      name: "Kids Cheeseburger (Double)",
+      desc: "Sesambun 75g, doppeltes Rinderpatty (2x 100g), 2x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo",
+      price: 12.00,
+      ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"],
+      sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES },
+      canBeMeal: true
+    },
+    {
+      id: "9", category: "Burger", sortOrder: 15,
+      name: "Chicken Fingers",
+      desc: "Hähnchen-Innenfilet in knuspriger Panade, Pommes & Soße deiner Wahl",
+      price: 10.90,
+      ingredients: ["Pommes"],
+      allowDeselect: true,
+      allowedExtras: ["Ketchup", "Mayo"],
+      hasFreeSauce: true,
+      canBeMeal: false
+    },
+    {
+      id: "12", category: "Beilagen", sortOrder: 20,
+      name: "Pommes",
+      desc: "Salz + Pfeffer, Ketchup, Mayo",
+      price: 3.90,
+      ingredients: ["Salz", "Pfeffer", "Ketchup", "Mayo"],
+      allowDeselect: true,
+      allowedExtras: ["Tasty Soße (Cocktail)", "Secret Soße (Rauchig)", "Schmanddip"],
+      canBeMeal: false
+    },
+    {
+      id: "13", category: "Beilagen", sortOrder: 21,
+      name: "Chilli Cheese Fries",
+      desc: "Pommes, Käse-Jalapeños-Soße, Paprika, Mais, Zwiebelringe",
+      price: 5.90,
+      ingredients: ["Zwiebelringe"],
+      allowDeselect: true,
+      allowedExtras: [],
+      canBeMeal: false
+    },
+    {
+      id: "11", category: "Beilagen", sortOrder: 22,
+      name: "Coleslaw",
+      desc: "Weißkohl, Karotte, schwarzer Sesam, Homemade Dressing",
+      price: 4.50,
+      ingredients: [],
+      allowDeselect: false,
+      allowedExtras: [],
+      canBeMeal: false
+    },
+    {
+      id: "side-salat", category: "Beilagen", sortOrder: 23,
+      name: "Gemischter Salat",
+      desc: "Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing",
+      price: 6.50,
+      ingredients: ["Tomate", "Gurke", "Zwiebel", "Oliven", "Feta", "Dressing"],
+      allowDeselect: true,
+      allowedExtras: [],
+      canBeMeal: false
+    },
+    { id: "sauce-1", category: "Saucen & Dips", sortOrder: 30, name: "Tasty Soße (Cocktail)", desc: "Hausgemachte Cocktail-Burgersoße", price: 1.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "sauce-2", category: "Saucen & Dips", sortOrder: 31, name: "Secret Soße (Rauchig)", desc: "Hausgemachte rauchige Burgersoße", price: 1.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "sauce-3", category: "Saucen & Dips", sortOrder: 32, name: "Schmanddip", desc: "Frischer hausgemachter Schmanddip", price: 1.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "sauce-4", category: "Saucen & Dips", sortOrder: 33, name: "Ketchup", desc: "Portion Ketchup", price: 0.60, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "sauce-5", category: "Saucen & Dips", sortOrder: 34, name: "Mayo", desc: "Portion Mayonnaise", price: 0.60, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-1", category: "Getränke", sortOrder: 40, name: "Afri Cola 0,5l", desc: "Gekühlt 0,5l", price: 2.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-2", category: "Getränke", sortOrder: 41, name: "Afri Cola Zero 0,5l", desc: "Gekühlt, zuckerfrei 0,5l", price: 2.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-3", category: "Getränke", sortOrder: 42, name: "Paulaner Spezi 0,5l", desc: "Gekühlt 0,5l", price: 2.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-4", category: "Getränke", sortOrder: 43, name: "Bluna 0,5l", desc: "Gekühlt 0,5l", price: 2.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-5", category: "Getränke", sortOrder: 44, name: "Apfelschorle 0,5l", desc: "Gekühlt 0,5l", price: 2.50, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-6", category: "Getränke", sortOrder: 45, name: "Wasser medium 0,5l", desc: "Gekühlt 0,5l", price: 2.00, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false },
+    { id: "drink-7", category: "Getränke", sortOrder: 46, name: "Wasser still 0,5l", desc: "Gekühlt 0,5l", price: 2.00, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false }
+  ];
+
+  function isBlockedExtra(label) {
+    return BLOCKED_EXTRA_NAMES.has(String(label || "").trim().toLowerCase());
+  }
+
+  function isBlockedDeselect(label) {
+    const low = String(label || "").trim().toLowerCase();
+    return SAUCE_DIP_NAMES.has(low) || BLOCKED_DESELECT_NAMES.has(low);
+  }
+
+  function migrateMenu(rawMenu) {
+    const validExtraNames = new Set(DEFAULT_EXTRAS.map(e => e.name));
+    const baseMap = new Map(DEFAULT_MENU.map(item => [item.id, JSON.parse(JSON.stringify(item))]));
+    if (Array.isArray(rawMenu)) {
+      rawMenu.forEach(item => {
+        if (!item || !item.id) return;
+        const target = baseMap.get(item.id);
+        if (!target) return;
+        if (typeof item.price === "number" && !Number.isNaN(item.price)) target.price = item.price;
+        if (item.id === "special") {
+          if (item.name) target.name = item.name;
+          if (item.desc) target.desc = item.desc;
+        }
+        if (Array.isArray(item.allowedExtras)) {
+          target.allowedExtras = item.allowedExtras.filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
+        }
+        baseMap.set(item.id, target);
+      });
+    }
+    baseMap.forEach(target => {
+      target.allowedExtras = (target.allowedExtras || []).filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
+    });
+    return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+  }
+
+  let state = {
+    paused: false,
+    slotLimit: 2,
+    logoDataUrl: "",
+    features: { soundAlert: true, guestTracker: true, guestReply: true, autoPrint: false },
+    menu: migrateMenu(null),
+    orders: []
+  };
+  let knownOrderIds = new Set();
+  let cart = [];
+  let selectedSlot = "";
+  let activeCustomItem = null;
+  let adminUnlocked = false;
+  let pendingAdminAction = null;
+
+  const isTabletMode = new URLSearchParams(window.location.search).get("view") === "tablet";
+  if (isTabletMode) {
+    document.getElementById("staffNav").classList.add("visible");
+  }
+
+  let audioCtx = null;
+  let keepAliveAudioEl = null;
+  let chimeWavDataUrl = "";
+
+  function buildWavDataUrl(sampleRate, samples) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+    const bytes = new Uint8Array(buffer);
+    let bin = "";
+    for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+    return "data:audio/wav;base64," + btoa(bin);
+  }
+
+  function getChimeWavUrl() {
+    if (chimeWavDataUrl) return chimeWavDataUrl;
+    const sr = 22050;
+    const notes = [880, 1174.66, 880, 1318.51];
+    const stepSamples = Math.floor(sr * 0.16);
+    const noteSamples = Math.floor(sr * 0.28);
+    const totalSamples = stepSamples * (notes.length - 1) + noteSamples + Math.floor(sr * 0.05);
+    const buf = new Float32Array(totalSamples);
+    notes.forEach((freq, idx) => {
+      const start = idx * stepSamples;
+      for (let i = 0; i < noteSamples; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.015)) * Math.exp(-t * 9.5);
+        const phase = (t * freq) % 1;
+        const tri = 4 * Math.abs(phase - 0.5) - 1;
+        buf[start + i] += tri * env * 0.65;
+      }
+    });
+    chimeWavDataUrl = buildWavDataUrl(sr, buf);
+    return chimeWavDataUrl;
+  }
+
+  function startAudioKeepAlive() {
+    try {
+      if (!keepAliveAudioEl) {
+        const silentBuf = new Float32Array(22050);
+        for (let i = 0; i < silentBuf.length; i++) silentBuf[i] = (i % 2 === 0 ? 0.00003 : -0.00003);
+        keepAliveAudioEl = new Audio(buildWavDataUrl(22050, silentBuf));
+        keepAliveAudioEl.loop = true;
+        keepAliveAudioEl.volume = 0.02;
+      }
+      if (keepAliveAudioEl.paused) keepAliveAudioEl.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  function requestSystemNotificationPermission() {
+    try {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  function triggerSystemNotification(title, body) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        const n = new Notification(title, { body, tag: "fft-kitchen-alert", renotify: true, silent: false });
+        n.onclick = () => { try { window.focus(); } catch (e) {} n.close(); };
+      }
+    } catch (e) {}
+  }
+
+  function unlockAndGetAudioCtx() {
+    startAudioKeepAlive();
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playAlertChime() {
+    startAudioKeepAlive();
+    try {
+      const a = new Audio(getChimeWavUrl());
+      a.volume = 1.0;
+      a.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  document.addEventListener("pointerdown", () => {
+    unlockAndGetAudioCtx();
+    const isKitchenVisible = !document.getElementById("viewKitchen").classList.contains("hidden");
+    if (isKitchenVisible || isTabletMode) requestSystemNotificationPermission();
+  }, { passive: true });
+
+  setInterval(() => {
+    if (!state.features || state.features.soundAlert === false) return;
+    const isKitchenVisible = !document.getElementById("viewKitchen").classList.contains("hidden");
+    if (!isKitchenVisible && !isTabletMode) return;
+    const truckFilter = document.getElementById("kitchenTruckFilter") ? document.getElementById("kitchenTruckFilter").value : "ALL";
+    const needsAlert = (state.orders || []).some(o => (truckFilter === "ALL" || o.truck === truckFilter) && (o.status === "new" || Boolean(o.hasUnreadGuestReply)));
+    if (needsAlert) playAlertChime();
+  }, 15000);
+
+  document.getElementById("btnTestSound").onclick = () => {
+    unlockAndGetAudioCtx();
+    requestSystemNotificationPermission();
+    playAlertChime();
+    triggerSystemNotification("FusionFoodTruck Leitstand", "Ton & Benachrichtigung sind aktiv!");
+  };
+
+  function renderEmblem() {
+    const wrap = document.getElementById("headerEmblem");
+    if (!wrap) return;
+    if (state.logoDataUrl) {
+      wrap.innerHTML = `<img src="${state.logoDataUrl}" alt="FusionFoodTruck — Best Burger in Town" />`;
+    } else {
+      wrap.innerHTML = `<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:0.74rem;font-weight:800;color:var(--ral-6018);">FFT</span>`;
+    }
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  let isSyncingToCloud = false;
+  let isPollingCloud = false;
+
+  function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+    if (typeof AbortController === "undefined") return fetch(url, options);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+  }
+
+  async function syncToFirebase() {
+    saveLocal();
+    isSyncingToCloud = true;
+    try {
+      await fetchWithTimeout(`${DB_URL}/appState.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      }, 6000);
+      document.getElementById("syncDot").className = "dot-live";
+      document.getElementById("syncText").textContent = "Live Sync";
+    } catch (e) {
+      document.getElementById("syncDot").className = "dot-local";
+      document.getElementById("syncText").textContent = "Lokal";
+    } finally {
+      isSyncingToCloud = false;
+    }
+  }
+
+  function renderAllViews() {
+    (state.orders || []).forEach(o => knownOrderIds.add(o.id));
+    renderEmblem();
+    updatePauseUI();
+    renderMenu();
+    renderGuestTracker();
+    renderOrders();
+    renderAdmin();
+    updateCartBar();
+  }
+
+  async function finalizeStripeReturnIfPresent() {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("stripe_session_id");
+    const canceled = params.get("stripe_cancel");
+
+    if (canceled) {
+      try { sessionStorage.removeItem(PENDING_STRIPE_KEY); } catch (e) {}
+      window.history.replaceState({}, document.title, window.location.pathname + (isTabletMode ? "?view=tablet" : ""));
+      alert("Die Stripe-Zahlung wurde abgebrochen. Es wurde keine Bestellung übermittelt.");
+      return;
+    }
+
+    if (!sessionId) return;
+
+    try {
+      const verifyRes = await fetchWithTimeout(`/.netlify/functions/verify-checkout?session_id=${encodeURIComponent(sessionId)}`, {}, 8000);
+      const verifyData = await verifyRes.json();
+
+      let pendingOrder = null;
+      try {
+        const rawPending = sessionStorage.getItem(PENDING_STRIPE_KEY);
+        if (rawPending) pendingOrder = JSON.parse(rawPending);
+      } catch (e) {}
+
+      window.history.replaceState({}, document.title, window.location.pathname + (isTabletMode ? "?view=tablet" : ""));
+
+      if (!verifyRes.ok || !verifyData || !verifyData.paid) {
+        alert((verifyData && verifyData.error) || "Zahlung über Stripe konnte nicht bestätigt werden.");
+        return;
+      }
+
+      if (pendingOrder && pendingOrder.id) {
+        const exists = (state.orders || []).some(o => o.id === pendingOrder.id);
+        if (!exists) {
+          const confirmedOrder = {
+            ...pendingOrder,
+            paidOnline: true,
+            stripeSessionId: sessionId,
+            status: "new",
+            createdAt: new Date().toISOString()
+          };
+          state.orders.unshift(confirmedOrder);
+          knownOrderIds.add(confirmedOrder.id);
+          try { localStorage.setItem("fft_guest_active_order_id", confirmedOrder.id); } catch (e) {}
+          await syncToFirebase();
+          renderOrders(true);
+          renderGuestTracker();
+        }
+        try { sessionStorage.removeItem(PENDING_STRIPE_KEY); } catch (e) {}
+        alert(`Stripe-Zahlung erfolgreich! Bestellung ${pendingOrder.id} für ${pendingOrder.slot} Uhr (${pendingOrder.location}) wurde an den Leitstand übermittelt.`);
+      } else {
+        alert("Stripe-Zahlung erfolgreich bestätigt.");
+      }
+    } catch (e) {
+      alert("Fehler beim Prüfen der Stripe-Zahlung.");
+    }
+  }
+
+  async function loadInitialState() {
+    try {
+      const localRaw = localStorage.getItem(STORAGE_KEY);
+      if (localRaw) {
+        const parsed = JSON.parse(localRaw);
+        state = {
+          ...state,
+          ...parsed,
+          features: { ...state.features, ...(parsed.features || {}) },
+          logoDataUrl: parsed.logoDataUrl || "",
+          menu: migrateMenu(parsed.menu)
+        };
+      }
+    } catch (e) {}
+
+    initLocationSelectors();
+    renderAllViews();
+    if (isTabletMode) showSection("viewKitchen");
+
+    try {
+      const res = await fetchWithTimeout(`${DB_URL}/appState.json`, { cache: "no-store" }, 5000);
+      if (res.ok) {
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          state = {
+            ...state,
+            ...remote,
+            features: { ...state.features, ...(remote.features || {}) },
+            logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
+            menu: migrateMenu(remote.menu || state.menu),
+            orders: Array.isArray(remote.orders) ? remote.orders : state.orders
+          };
+          saveLocal();
+          document.getElementById("syncDot").className = "dot-live";
+          document.getElementById("syncText").textContent = "Live Sync";
+          renderAllViews();
+        }
+      }
+    } catch (e) {}
+
+    await finalizeStripeReturnIfPresent();
+    setInterval(pollFirebaseUpdates, 8000);
+  }
+
+  async function pollFirebaseUpdates() {
+    if (isSyncingToCloud || isPollingCloud || document.hidden) return;
+    isPollingCloud = true;
+    try {
+      const res = await fetchWithTimeout(`${DB_URL}/appState.json`, { cache: "no-store" }, 5000);
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (!remote || typeof remote !== "object") return;
+      const incomingOrders = Array.isArray(remote.orders) ? remote.orders : [];
+      const newlyArrived = incomingOrders.filter(o => !knownOrderIds.has(o.id) && o.status === "new");
+      incomingOrders.forEach(o => knownOrderIds.add(o.id));
+
+      state = {
+        ...state,
+        ...remote,
+        features: { ...state.features, ...(remote.features || {}) },
+        logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
+        menu: migrateMenu(remote.menu || state.menu),
+        orders: incomingOrders
+      };
+      saveLocal();
+      updatePauseUI();
+      renderMenu();
+      renderGuestTracker();
+      renderOrders();
+
+      const isKitchenActive = !document.getElementById("viewKitchen").classList.contains("hidden");
+      if (newlyArrived.length > 0 && (isKitchenActive || isTabletMode)) {
+        if (!state.features || state.features.soundAlert !== false) playAlertChime();
+        const first = newlyArrived[0];
+        triggerSystemNotification(`🍔 Neue Bestellung (${first.slot} Uhr)`, `${first.id} · ${first.customerName} (${first.truck})`);
+        if (state.features && state.features.autoPrint) printOrderBon(first);
+      }
+    } catch (e) {
+    } finally {
+      isPollingCloud = false;
+    }
+  }
+
+  function updatePauseUI() {
+    const paused = Boolean(state.paused);
+    document.getElementById("pauseBanner").classList.toggle("hidden", !paused);
+    const kBtn = document.getElementById("btnTogglePause");
+    if (kBtn) {
+      kBtn.classList.toggle("active", paused);
+      kBtn.textContent = paused ? "✅ NOT-AUS AUFHEBEN (Freigeben)" : "🛑 NOT-AUS (Annahme stoppen)";
+    }
+    const aBtn = document.getElementById("btnAdminTogglePause");
+    const aTxt = document.getElementById("adminPauseStatusText");
+    if (aBtn) {
+      aBtn.classList.toggle("active", paused);
+      aBtn.textContent = paused ? "✅ NOT-AUS AKTIV — Hier klicken zum Freigeben" : "🛑 NOT-AUS: Bestellannahme stoppen";
+    }
+    if (aTxt) {
+      aTxt.textContent = paused ? "Status: NOT-AUS AKTIV (Keine Vorbestellungen möglich)" : "Status: Online-Annahme aktiv";
+      aTxt.style.color = paused ? "#ff8787" : "var(--ok)";
+    }
+  }
+
+  function renderGuestTracker() {
+    const box = document.getElementById("guestLiveTracker");
+    if (!box) return;
+    if (!state.features || !state.features.guestTracker) {
+      box.classList.add("hidden");
+      return;
+    }
+    const activeId = localStorage.getItem("fft_guest_active_order_id");
+    if (!activeId) {
+      box.classList.add("hidden");
+      return;
+    }
+    const order = (state.orders || []).find(o => o.id === activeId);
+    if (!order || order.status === "done") {
+      box.classList.add("hidden");
+      return;
+    }
+
+    const statusMap = {
+      new: { badge: "⏳ Eingegangen — Warte auf Bestätigung vom Truck", ready: false },
+      confirmed: { badge: "👍 Bestätigt vom Truck — Vorbereitung läuft", ready: false },
+      prep: { badge: "🔥 Dein Burger liegt frisch auf dem Grill!", ready: false },
+      ready: { badge: "✅ ABHOLBEREIT AM TRUCK! Komm gerne vor.", ready: true }
+    };
+    const st = statusMap[order.status] || statusMap.new;
+    box.classList.toggle("ready", st.ready);
+    box.classList.remove("hidden");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div>
+          <div style="font-size:0.75rem;text-transform:uppercase;font-weight:800;color:var(--ral-6018);">Deine Live-Bestellung · ${order.id}</div>
+          <div style="font-size:1.08rem;font-weight:800;margin:4px 0;">${st.badge}</div>
+          <div style="font-size:0.82rem;color:var(--muted);">Abholzeit: <strong>${order.slot} Uhr</strong> · ${order.location}</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="dismissGuestTrackerBtn" title="Ausblenden">✕</button>
+      </div>
+    `;
+
+    const dismissBtn = document.getElementById("dismissGuestTrackerBtn");
+    if (dismissBtn) {
+      dismissBtn.onclick = () => {
+        localStorage.removeItem("fft_guest_active_order_id");
+        box.classList.add("hidden");
+      };
+    }
+  }
+
+  function printOrderBon(order) {
+    if (!order) return;
+    const area = document.getElementById("thermalPrintArea");
+    if (!area) return;
+    const itemsLines = (order.items || []).map(it => {
+      const qty = Number(it.quantity || 1);
+      const blocks = [];
+      if (it.removed && it.removed.length) {
+        blocks.push(`<div style="margin-top:3px;padding:2px 4px;border-left:3px solid #000;font-size:12.5px;font-weight:bold;">[-] OHNE: ${escapeHtml(it.removed.join(", "))}</div>`);
+      }
+      const addedParts = [];
+      if (it.extras && it.extras.length) addedParts.push(it.extras.join(", "));
+      if (it.freeSauce) addedParts.push(`Soße: ${it.freeSauce}`);
+      if (it.sauceSwapNote) addedParts.push(it.sauceSwapNote);
+      if (addedParts.length) {
+        blocks.push(`<div style="margin-top:3px;padding:2px 4px;font-size:12.5px;font-weight:bold;">[+] EXTRA: ${escapeHtml(addedParts.join(" · "))}</div>`);
+      }
+      if (it.isMeal) {
+        const sideLabel = it.isChilliCheeseUpgrade ? "CHILLI CHEESE FRIES (+2€)" : "Pommes";
+        blocks.push(`<div style="margin-top:4px;padding:3px 5px;border:2px solid #000;font-size:13px;font-weight:bold;text-transform:uppercase;">*** MENÜ: ${escapeHtml(sideLabel)} + ${escapeHtml(it.drink)} ***</div>`);
+      }
+      if (it.customNote) {
+        blocks.push(`<div style="margin-top:3px;padding:2px 4px;border-top:1px dotted #000;font-size:12px;font-weight:bold;">WUNSCH: ${escapeHtml(it.customNote)}</div>`);
+      }
+      return `<div style="margin-bottom:7px;padding-bottom:4px;border-bottom:1px dotted #000;">
+        <div style="font-size:15.5px;font-weight:bold;letter-spacing:0.2px;">${qty}x ${escapeHtml(it.name)}</div>
+        ${blocks.length ? `<div style="padding-left:4px;margin-top:2px;">${blocks.join("")}</div>` : ""}
+      </div>`;
+    }).join("");
+
+    area.innerHTML = `
+      <div style="font-size:18px;font-weight:bold;border-bottom:2px solid #000;padding-bottom:3px;margin-bottom:4px;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
+      <div style="font-size:13px;"><strong>${escapeHtml(order.id)}</strong> · ${escapeHtml(order.truck)}</div>
+      <div style="font-size:14px;margin-bottom:5px;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? ` (${escapeHtml(order.customerPhone)})` : ""}</div>
+      <div style="border-top:2px solid #000;padding-top:5px;margin:4px 0;">${itemsLines}</div>
+      <div style="font-size:13px;font-weight:bold;margin-top:4px;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
+    `;
+    window.print();
+  }
+
+  function initLocationSelectors() {
+    const daySel = document.getElementById("daySelect");
+    const locSel = document.getElementById("locationSelect");
+    const days = [
+      { val: 2, text: "Dienstag" },
+      { val: 3, text: "Mittwoch" },
+      { val: 4, text: "Donnerstag" },
+      { val: 5, text: "Freitag" }
+    ];
+    const nowDay = new Date().getDay();
+    const defaultDay = SCHEDULE[nowDay] ? nowDay : 2;
+    daySel.innerHTML = days.map(d => `<option value="${d.val}" ${d.val === defaultDay ? "selected" : ""}>${d.text}</option>`).join("");
+
+    function fillLocs() {
+      const list = SCHEDULE[Number(daySel.value)] || SCHEDULE[2];
+      locSel.innerHTML = list.map(l => `<option value="${l.id}" data-truck="${l.truck}">${l.label}</option>`).join("");
+      updateTruckBanner();
+    }
+    function updateTruckBanner() {
+      const opt = locSel.options[locSel.selectedIndex];
+      const truck = opt ? opt.getAttribute("data-truck") : "Truck 1";
+      document.getElementById("activeTruckInfo").textContent = `Zugehörig: ${truck}`;
+    }
+    daySel.onchange = fillLocs;
+    locSel.onchange = updateTruckBanner;
+    fillLocs();
+  }
+
+  function formatEur(val) {
+    return `${Number(val || 0).toFixed(2).replace(".", ",")} €`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderMenu() {
+    document.getElementById("pauseBanner").classList.toggle("hidden", !state.paused);
+    const container = document.getElementById("menuContainer");
+    const categories = ["Wochenspecial", "Burger", "Kids Burger", "Beilagen", "Saucen & Dips", "Getränke"];
+    container.innerHTML = "";
+
+    categories.forEach(cat => {
+      const items = state.menu.filter(i => i.category === cat).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      if (!items.length) return;
+
+      const heading = document.createElement("div");
+      heading.className = "cat-heading";
+      heading.innerHTML = `<h2 class="font-display">${cat}</h2>`;
+      container.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "grid-menu";
+
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = `card ${item.id === "special" ? "special-card" : ""}`;
+        const specialBadge = item.id === "special" ? `<div class="badge-special">Wochenspecial</div>` : "";
+        card.innerHTML = `
+          <div>
+            ${specialBadge}
+            <div class="card-title">${item.name}</div>
+            <p class="card-desc">${item.desc || ""}</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">${formatEur(item.price)}</span>
+            <button class="btn btn-primary btn-sm" data-open-item="${item.id}">Auswählen</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    });
+
+    container.querySelectorAll("[data-open-item]").forEach(btn => {
+      btn.onclick = () => openCustomizer(btn.getAttribute("data-open-item"));
+    });
+  }
+
+  function openCustomizer(itemId) {
+    if (state.paused) {
+      alert("Aktuell ist vor Ort am Truck extrem viel los (Not-Aus aktiv). Online-Vorbestellungen sind vorübergehend pausiert.");
+      return;
+    }
+    const item = state.menu.find(m => m.id === itemId);
+    if (!item) return;
+    activeCustomItem = {
+      item,
+      removed: new Set(),
+      extras: new Set(),
+      freeSauce: item.hasFreeSauce ? FREE_SAUCE_CHOICES[0] : "",
+      sauceSwapChoice: "",
+      sauceSwapPrice: 0,
+      quantity: 1,
+      customNote: "",
+      isMeal: false,
+      isChilliCheeseUpgrade: false,
+      drink: DRINK_OPTIONS[0]
+    };
+    document.getElementById("modalQtyValue").textContent = "1";
+    document.getElementById("modalQtyMinus").onclick = () => {
+      if (activeCustomItem && activeCustomItem.quantity > 1) {
+        activeCustomItem.quantity -= 1;
+        document.getElementById("modalQtyValue").textContent = String(activeCustomItem.quantity);
+        recalcModalPrice();
+      }
+    };
+    document.getElementById("modalQtyPlus").onclick = () => {
+      if (activeCustomItem && activeCustomItem.quantity < 20) {
+        activeCustomItem.quantity += 1;
+        document.getElementById("modalQtyValue").textContent = String(activeCustomItem.quantity);
+        recalcModalPrice();
+      }
+    };
+
+    const customNoteBox = document.getElementById("modalCustomNoteBox");
+    const customNoteInput = document.getElementById("modalCustomNoteInput");
+    const hideCustomNote = item.category === "Saucen & Dips" || item.category === "Getränke";
+    customNoteBox.classList.toggle("hidden", hideCustomNote);
+    customNoteInput.value = "";
+    customNoteInput.oninput = () => { activeCustomItem.customNote = customNoteInput.value; };
+
+    document.getElementById("modalBadge").innerHTML = item.id === "special" ? `<span class="badge-special">Wochenspecial</span>` : "";
+    document.getElementById("modalTitle").textContent = item.name;
+    document.getElementById("modalDesc").textContent = item.desc || "";
+
+    const noDeselectNote = document.getElementById("modalNoDeselectNote");
+    const ingSec = document.getElementById("modalIngredientsSection");
+    const ingList = document.getElementById("modalIngredientsList");
+    const ingredients = (item.ingredients || []).filter(ing => !isBlockedDeselect(ing));
+
+    if (item.allowDeselect === false || ingredients.length === 0) {
+      noDeselectNote.classList.toggle("hidden", item.allowDeselect !== false);
+      ingSec.classList.add("hidden");
+    } else {
+      noDeselectNote.classList.add("hidden");
+      ingSec.classList.remove("hidden");
+      ingList.innerHTML = ingredients.map(ing => `
+        <label class="opt-row" style="cursor:pointer;">
+          <span>Ohne ${ing}</span>
+          <input type="checkbox" data-ing="${ing}" />
+        </label>
+      `).join("");
+      ingList.querySelectorAll("[data-ing]").forEach(cb => {
+        cb.onchange = () => {
+          const val = cb.getAttribute("data-ing");
+          if (cb.checked) activeCustomItem.removed.add(val);
+          else activeCustomItem.removed.delete(val);
+          recalcModalPrice();
+        };
+      });
+    }
+
+    const extSec = document.getElementById("modalExtrasSection");
+    const extList = document.getElementById("modalExtrasList");
+    const allowedExtraNames = (item.allowedExtras || []).filter(ex => !isBlockedExtra(ex));
+    const availableExtras = DEFAULT_EXTRAS.filter(e => allowedExtraNames.includes(e.name));
+
+    if (!availableExtras.length) {
+      extSec.classList.add("hidden");
+    } else {
+      extSec.classList.remove("hidden");
+      extList.innerHTML = availableExtras.map(ex => `
+        <label class="opt-row" style="cursor:pointer;">
+          <span>+ ${ex.name}</span>
+          <span><strong>${ex.price === 0 ? "0,00 €" : "+" + formatEur(ex.price)}</strong> <input type="checkbox" data-extra-name="${ex.name}" data-extra-price="${ex.price}" style="margin-left:8px;" /></span>
+        </label>
+      `).join("");
+      extList.querySelectorAll("[data-extra-name]").forEach(cb => {
+        cb.onchange = () => {
+          const name = cb.getAttribute("data-extra-name");
+          const price = Number(cb.getAttribute("data-extra-price"));
+          if (cb.checked) activeCustomItem.extras.add(JSON.stringify({ name, price }));
+          else activeCustomItem.extras.delete(JSON.stringify({ name, price }));
+          recalcModalPrice();
+        };
+      });
+    }
+
+    const freeSauceBox = document.getElementById("modalFreeSauceBox");
+    const freeSauceSel = document.getElementById("modalFreeSauceSelect");
+    if (item.hasFreeSauce) {
+      freeSauceBox.classList.remove("hidden");
+      freeSauceSel.innerHTML = FREE_SAUCE_CHOICES.map(s => `<option value="${s}">${s}</option>`).join("");
+      freeSauceSel.onchange = () => { activeCustomItem.freeSauce = freeSauceSel.value; };
+    } else {
+      freeSauceBox.classList.add("hidden");
+    }
+
+    const swapBox = document.getElementById("modalSauceSwapBox");
+    const swapLabel = document.getElementById("modalSauceSwapLabel");
+    const swapSel = document.getElementById("modalSauceSwapSelect");
+    if (item.sauceSwap && Array.isArray(item.sauceSwap.options)) {
+      swapBox.classList.remove("hidden");
+      swapLabel.textContent = item.sauceSwap.label;
+      const swapPrice = Number(item.sauceSwap.price || 0);
+      const priceTag = swapPrice > 0 ? ` (+${formatEur(swapPrice)})` : " (0,00 €)";
+      swapSel.innerHTML = `<option value="">${item.sauceSwap.defaultOption}</option>` + item.sauceSwap.options.map(s => `<option value="${s}">${s}${priceTag}</option>`).join("");
+      swapSel.onchange = () => {
+        activeCustomItem.sauceSwapChoice = swapSel.value;
+        activeCustomItem.sauceSwapPrice = swapSel.value ? swapPrice : 0;
+        recalcModalPrice();
+      };
+    } else {
+      swapBox.classList.add("hidden");
+    }
+
+    const mealSec = document.getElementById("modalMealSection");
+    const mealCheck = document.getElementById("modalMealCheck");
+    const mealDrinkBox = document.getElementById("modalMealDrinkBox");
+    const mealDrinkSel = document.getElementById("modalMealDrinkSelect");
+    const mealCcfCheck = document.getElementById("modalMealCcfCheck");
+
+    mealSec.classList.toggle("hidden", !item.canBeMeal);
+    mealCheck.checked = false;
+    mealCcfCheck.checked = false;
+    mealDrinkBox.classList.add("hidden");
+    mealDrinkSel.innerHTML = DRINK_OPTIONS.map(d => `<option value="${d}">${d}</option>`).join("");
+
+    mealCheck.onchange = () => {
+      activeCustomItem.isMeal = mealCheck.checked;
+      if (!mealCheck.checked) {
+        activeCustomItem.isChilliCheeseUpgrade = false;
+        mealCcfCheck.checked = false;
+      }
+      mealDrinkBox.classList.toggle("hidden", !mealCheck.checked);
+      recalcModalPrice();
+    };
+    mealCcfCheck.onchange = () => {
+      activeCustomItem.isChilliCheeseUpgrade = mealCcfCheck.checked;
+      recalcModalPrice();
+    };
+    mealDrinkSel.onchange = () => { activeCustomItem.drink = mealDrinkSel.value; };
+
+    recalcModalPrice();
+    document.getElementById("customModal").classList.remove("hidden");
+  }
+
+  function recalcModalPrice() {
+    if (!activeCustomItem) return;
+    let total = Number(activeCustomItem.item.price || 0);
+    activeCustomItem.extras.forEach(raw => { total += Number(JSON.parse(raw).price || 0); });
+    total += Number(activeCustomItem.sauceSwapPrice || 0);
+    if (activeCustomItem.isMeal) total += 5.0 + (activeCustomItem.isChilliCheeseUpgrade ? 2.0 : 0.0);
+    document.getElementById("modalTotalPrice").textContent = formatEur(total * Number(activeCustomItem.quantity || 1));
+  }
+
+  document.getElementById("closeCustomModal").onclick = () => document.getElementById("customModal").classList.add("hidden");
+
+  document.getElementById("addCustomizedToCart").onclick = () => {
+    if (!activeCustomItem) return;
+    const extrasArr = Array.from(activeCustomItem.extras).map(s => JSON.parse(s));
+    const unitPrice =
+      Number(activeCustomItem.item.price || 0) +
+      extrasArr.reduce((sum, e) => sum + Number(e.price || 0), 0) +
+      Number(activeCustomItem.sauceSwapPrice || 0) +
+      (activeCustomItem.isMeal ? (5.0 + (activeCustomItem.isChilliCheeseUpgrade ? 2.0 : 0.0)) : 0);
+
+    let sauceSwapNote = "";
+    if (activeCustomItem.sauceSwapChoice) {
+      sauceSwapNote = Number(activeCustomItem.sauceSwapPrice || 0) > 0
+        ? `Statt Mayo: ${activeCustomItem.sauceSwapChoice}`
+        : `Soße gewechselt: ${activeCustomItem.sauceSwapChoice}`;
+    }
+
+    const allowNote = activeCustomItem.item.category !== "Saucen & Dips" && activeCustomItem.item.category !== "Getränke";
+    cart.push({
+      id: `${activeCustomItem.item.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: activeCustomItem.item.name,
+      quantity: Number(activeCustomItem.quantity || 1),
+      unitPrice,
+      removed: Array.from(activeCustomItem.removed),
+      extras: extrasArr.map(e => e.name),
+      freeSauce: activeCustomItem.freeSauce || "",
+      sauceSwapNote,
+      customNote: allowNote ? (activeCustomItem.customNote || "").trim() : "",
+      isMeal: activeCustomItem.isMeal,
+      isChilliCheeseUpgrade: Boolean(activeCustomItem.isMeal && activeCustomItem.isChilliCheeseUpgrade),
+      drink: activeCustomItem.isMeal ? activeCustomItem.drink : ""
+    });
+
+    document.getElementById("customModal").classList.add("hidden");
+    updateCartBar();
+  };
+
+  function updateCartBar() {
+    const bar = document.getElementById("cartBar");
+    if (!cart.length) {
+      bar.classList.add("hidden");
+      return;
+    }
+    const totalCount = cart.reduce((acc, c) => acc + Number(c.quantity || 1), 0);
+    const sum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+    document.getElementById("cartSummaryText").textContent = `${totalCount} Artikel · ${formatEur(sum)}`;
+    bar.classList.remove("hidden");
+  }
+
+  const CUSTOMER_PROFILE_KEY = "fft_customer_profile_v1";
+
+  function prefillCustomerProfile() {
+    try {
+      const raw = localStorage.getItem(CUSTOMER_PROFILE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const nameInp = document.getElementById("customerNameInput");
+      const phoneInp = document.getElementById("customerPhoneInput");
+      if (saved && saved.name && !nameInp.value) nameInp.value = saved.name;
+      if (saved && saved.phone && !phoneInp.value) phoneInp.value = saved.phone;
+      if (saved && (saved.name || saved.phone)) document.getElementById("clearSavedCustomerBtn").classList.remove("hidden");
+    } catch (e) {}
+  }
+
+  document.getElementById("clearSavedCustomerBtn").onclick = () => {
+    try { localStorage.removeItem(CUSTOMER_PROFILE_KEY); } catch (e) {}
+    document.getElementById("customerNameInput").value = "";
+    document.getElementById("customerPhoneInput").value = "";
+    document.getElementById("clearSavedCustomerBtn").classList.add("hidden");
+  };
+
+  function initPwaSupport() {
+    const baseUrl = window.location.href.split("?")[0];
+    const iconSvg = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%230f1110%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22472%22%20height%3D%22472%22%20rx%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%2361991a%22%20stroke-width%3D%2220%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2C%20Impact%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%22156%22%20fill%3D%22%2361991a%22%3EFFT%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22375%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2238%22%20letter-spacing%3D%224%22%20fill%3D%22%23f5f6f4%22%3EBEST%20BURGER%3C/text%3E%3C/svg%3E";
+    const manifestObj = {
+      name: "FusionFoodTruck — Best Burger in Town",
+      short_name: "FusionFoodTruck",
+      start_url: baseUrl,
+      display: "standalone",
+      background_color: "#0f1110",
+      theme_color: "#61991a",
+      icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml" }, { src: iconSvg, sizes: "512x512", type: "image/svg+xml" }]
+    };
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (!isIos) {
+      try {
+        document.getElementById("pwaManifestLink").setAttribute("href", "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj)));
+      } catch (e) {}
+    }
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const dismissed = localStorage.getItem("fft_pwa_banner_dismissed") === "1";
+    const banner = document.getElementById("pwaInstallBanner");
+    const installBtn = document.getElementById("btnTriggerPwaInstall");
+    if (isStandalone || isTabletMode) return;
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!dismissed && banner) banner.classList.remove("hidden");
+    });
+    if (!dismissed && banner && /android|iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      banner.classList.remove("hidden");
+    }
+    if (installBtn) {
+      installBtn.onclick = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          alert("Über das Browser-Menü „Zum Startbildschirm / Home-Bildschirm hinzufügen“ speichern.");
+        }
+      };
+    }
+    document.getElementById("btnDismissPwaBanner").onclick = () => {
+      banner.classList.add("hidden");
+      try { localStorage.setItem("fft_pwa_banner_dismissed", "1"); } catch (e) {}
+    };
+  }
+  initPwaSupport();
+
+  document.getElementById("cartBar").onclick = () => {
+    if (state.paused) return alert("Vorbestellungen sind aktuell pausiert.");
+    document.getElementById("confirmLocationCheck").checked = false;
+    prefillCustomerProfile();
+    renderCheckout();
+    document.getElementById("checkoutModal").classList.remove("hidden");
+  };
+
+  document.getElementById("closeCheckoutModal").onclick = () => document.getElementById("checkoutModal").classList.add("hidden");
+
+  function buildSlots() {
+    const slots = [];
+    const now = new Date();
+    const start = new Date(now.getTime() + 15 * 60000);
+    start.setMinutes(Math.ceil(start.getMinutes() / 10) * 10, 0, 0);
+    for (let i = 0; i < 12; i++) {
+      const t = new Date(start.getTime() + i * 10 * 60000);
+      slots.push(`${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`);
+    }
+    return slots;
+  }
+
+  function renderCheckout() {
+    const list = document.getElementById("checkoutItemsList");
+    list.innerHTML = cart.map((c, idx) => {
+      const qty = Number(c.quantity || 1);
+      const notes = [];
+      if (c.removed.length) notes.push(`Ohne: ${c.removed.join(", ")}`);
+      if (c.extras.length) notes.push(`Extras: ${c.extras.join(", ")}`);
+      if (c.freeSauce) notes.push(`Soße: ${c.freeSauce}`);
+      if (c.sauceSwapNote) notes.push(c.sauceSwapNote);
+      if (c.isMeal) notes.push(`Menü (${c.isChilliCheeseUpgrade ? "Chilli Cheese Fries" : "Pommes"} + ${c.drink})`);
+      if (c.customNote) notes.push(`Wunsch: ${c.customNote}`);
+      return `<div class="opt-row" style="gap:8px;">
+        <div style="flex:1;">
+          <strong>${qty}× ${c.name}</strong> (${formatEur(c.unitPrice * qty)})
+          ${notes.length ? `<div style="font-size:0.78rem;color:var(--muted);">${notes.join(" · ")}</div>` : ""}
+        </div>
+        <div class="row-flex" style="gap:4px;">
+          <button type="button" class="btn btn-sm" data-dec-cart="${idx}">−</button>
+          <button type="button" class="btn btn-sm" data-inc-cart="${idx}">+</button>
+          <button type="button" class="btn btn-danger btn-sm" data-remove-cart="${idx}">✕</button>
+        </div>
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-dec-cart]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.getAttribute("data-dec-cart"));
+        if ((cart[i].quantity || 1) > 1) cart[i].quantity -= 1;
+        else cart.splice(i, 1);
+        updateCartBar();
+        if (!cart.length) document.getElementById("checkoutModal").classList.add("hidden");
+        else renderCheckout();
+      };
+    });
+    list.querySelectorAll("[data-inc-cart]").forEach(btn => {
+      btn.onclick = () => {
+        const i = Number(btn.getAttribute("data-inc-cart"));
+        if ((cart[i].quantity || 1) < 20) cart[i].quantity = (cart[i].quantity || 1) + 1;
+        updateCartBar();
+        renderCheckout();
+      };
+    });
+    list.querySelectorAll("[data-remove-cart]").forEach(btn => {
+      btn.onclick = () => {
+        cart.splice(Number(btn.getAttribute("data-remove-cart")), 1);
+        updateCartBar();
+        if (!cart.length) document.getElementById("checkoutModal").classList.add("hidden");
+        else renderCheckout();
+      };
+    });
+
+    const daySel = document.getElementById("daySelect");
+    const locSel = document.getElementById("locationSelect");
+    const dayLabel = daySel.options[daySel.selectedIndex].textContent;
+    const locOpt = locSel.options[locSel.selectedIndex];
+    const truck = locOpt.getAttribute("data-truck");
+    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt.textContent} (${truck})`;
+
+    const limit = Number(state.slotLimit || 2);
+    const slotGrid = document.getElementById("slotGrid");
+    slotGrid.innerHTML = buildSlots().map(slot => {
+      const count = state.orders.filter(o => o.truck === truck && o.slot === slot && o.status !== "done").length;
+      const isFull = count >= limit;
+      const activeClass = !isFull && selectedSlot === slot ? "selected" : "";
+      return `<button type="button" class="slot-btn ${isFull ? "full" : activeClass}" ${isFull ? "disabled" : ""} data-slot="${slot}">
+        ${slot}<br><span style="font-size:0.7rem;">${isFull ? "Voll" : `${count}/${limit}`}</span>
+      </button>`;
+    }).join("");
+
+    slotGrid.querySelectorAll("[data-slot]:not([disabled])").forEach(btn => {
+      btn.onclick = () => { selectedSlot = btn.getAttribute("data-slot"); renderCheckout(); };
+    });
+
+    const sum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+    document.getElementById("checkoutTotalText").textContent = `Gesamt: ${formatEur(sum)}`;
+  }
+
+  document.getElementById("submitOrderBtn").onclick = async () => {
+    const btn = document.getElementById("submitOrderBtn");
+    const name = document.getElementById("customerNameInput").value.trim();
+    const phone = document.getElementById("customerPhoneInput").value.trim();
+    const locConfirmed = document.getElementById("confirmLocationCheck").checked;
+    const privacyConfirmed = document.getElementById("confirmPrivacyCheck").checked;
+
+    if (state.paused) return alert("Vorbestellungen sind aktuell wegen Not-Aus pausiert.");
+    if (!cart.length) return;
+    if (!selectedSlot) return alert("Bitte wähle einen 10-Minuten-Abholslot aus.");
+    if (!locConfirmed) return alert("Bitte bestätige den ausgewählten Abholstandort & Wochentag.");
+    if (!name) return alert("Bitte gib deinen Namen als Pflichtfeld an.");
+    if (!phone || phone.replace(/\D/g, "").length < 6) return alert("Bitte gib eine gültige Handynummer an.");
+    if (!privacyConfirmed) return alert("Bitte bestätige die Datenschutz- und Impressumshinweise.");
+
+    const daySel = document.getElementById("daySelect");
+    const locSel = document.getElementById("locationSelect");
+    const dayLabel = daySel.options[daySel.selectedIndex].textContent;
+    const locOpt = locSel.options[locSel.selectedIndex];
+    const truck = locOpt.getAttribute("data-truck");
+    const locationLabel = `${dayLabel} · ${locOpt.textContent}`;
+    const total = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+
+    const draftOrder = {
+      id: `FFT-${Date.now().toString().slice(-5)}`,
+      truck,
+      location: locationLabel,
+      slot: selectedSlot,
+      customerName: name,
+      customerPhone: phone,
+      paymentMethod: "Stripe Checkout",
+      paidOnline: false,
+      items: [...cart],
+      total,
+      status: "new"
+    };
+
+    try {
+      if (document.getElementById("rememberCustomerCheck").checked) {
+        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify({ name, phone }));
+      }
+      sessionStorage.setItem(PENDING_STRIPE_KEY, JSON.stringify(draftOrder));
+    } catch (e) {}
+
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = "Weiterleitung zu Stripe...";
+
+    try {
+      const res = await fetchWithTimeout("/.netlify/functions/create-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId: draftOrder.id,
+          truck: draftOrder.truck,
+          location: draftOrder.location,
+          slot: draftOrder.slot,
+          customerName: draftOrder.customerName,
+          customerPhone: draftOrder.customerPhone,
+          items: draftOrder.items,
+          origin: window.location.origin
+        })
+      }, 10000);
+
+      const data = await res.json();
+      if (!res.ok || !data || !data.url) {
+        throw new Error((data && data.error) || "Stripe Checkout konnte nicht gestartet werden.");
+      }
+
+      window.location.href = data.url;
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = oldText;
+      alert(`Stripe-Checkout Fehler: ${err.message || err}`);
+    }
+  };
+
+  let lastOrdersRenderSig = "";
+
+  function renderOrders(forceRebuild = false) {
+    const truckFilter = document.getElementById("kitchenTruckFilter").value;
+    const statusFilter = document.getElementById("kitchenStatusFilter").value;
+    const list = document.getElementById("ordersList");
+
+    const visibleOrders = state.orders.filter(o => {
+      if (truckFilter !== "ALL" && o.truck !== truckFilter) return false;
+      if (statusFilter === "ACTIVE") return o.status !== "done";
+      if (statusFilter === "DONE") return o.status === "done";
+      return true;
+    });
+
+    const sig = JSON.stringify({
+      truckFilter,
+      statusFilter,
+      orders: visibleOrders.map(o => ({ id: o.id, status: o.status, slot: o.slot, truck: o.truck, total: o.total }))
+    });
+    if (!forceRebuild && sig === lastOrdersRenderSig && list.children.length > 0) return;
+    lastOrdersRenderSig = sig;
+
+    if (!visibleOrders.length) {
+      list.innerHTML = `<p style="color:var(--muted);">Keine Bestellungen für die gewählte Filter-Ansicht.</p>`;
+      return;
+    }
+
+    list.innerHTML = visibleOrders.map(o => {
+      const statusClass = o.status === "done" ? "status-done" : (o.status === "new" ? "status-new" : ((o.status === "prep" || o.status === "ready") ? "status-prep" : ""));
+      const statusBadge = o.status === "ready"
+        ? `<span class="badge-pay" style="background:rgba(46,164,79,0.35);margin-left:6px;">ABHOLBEREIT ✅</span>`
+        : (o.status === "confirmed"
+          ? `<span class="badge-pay" style="margin-left:6px;">BESTÄTIGT 👍</span>`
+          : (o.status === "new" ? `<span class="badge-special" style="margin-left:6px;">NEU · UNBESTÄTIGT</span>` : ""));
+
+      return `
+      <div class="order-card ${statusClass}">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div>
+            <strong style="font-size:1.05rem;">${o.slot} Uhr · ${o.id} · ${o.truck}</strong>
+            <span class="badge-pay" style="margin-left:6px;">STRIPE BEZAHLT</span>
+            ${statusBadge}
+          </div>
+          <span style="font-size:0.82rem;color:var(--muted);">${o.location}</span>
+        </div>
+        <div style="margin:6px 0;font-size:0.92rem;">Kunde: <strong>${o.customerName}</strong> · Tel: <a href="tel:${o.customerPhone}" style="color:var(--ral-6018);font-weight:700;">${o.customerPhone || "-"}</a></div>
+        <ul style="margin:6px 0 10px;padding-left:18px;font-size:0.92rem;line-height:1.45;">
+          ${(o.items || []).map(it => {
+            const sub = [];
+            if (it.removed && it.removed.length) sub.push(`OHNE: ${it.removed.join(", ")}`);
+            if (it.extras && it.extras.length) sub.push(`EXTRAS: ${it.extras.join(", ")}`);
+            if (it.freeSauce) sub.push(`SOßE: ${it.freeSauce}`);
+            if (it.sauceSwapNote) sub.push(it.sauceSwapNote.toUpperCase());
+            if (it.isMeal) sub.push(`MENÜ (${it.isChilliCheeseUpgrade ? "CHILLI CHEESE FRIES" : "Pommes"} + ${it.drink})`);
+            if (it.customNote) sub.push(`EXTRA WUNSCH: ${it.customNote}`);
+            const qtyPrefix = `${Number(it.quantity || 1)}× `;
+            return `<li><strong>${qtyPrefix}${it.name}</strong>${sub.length ? ` — <span style="color:var(--accent);font-weight:700;">${sub.join(" | ")}</span>` : ""}</li>`;
+          }).join("")}
+        </ul>
+        <div class="row-flex" style="justify-content:space-between;margin-top:8px;">
+          <strong style="font-size:1rem;">${formatEur(o.total)}</strong>
+          <div class="row-flex">
+            <button class="btn btn-sm" data-print-order="${o.id}">🖨️ Bon</button>
+            <button class="btn btn-sm ${o.status === "confirmed" ? "active" : ""}" data-confirm-order="${o.id}">Bestätigen 👍</button>
+            <button class="btn btn-sm ${o.status === "prep" ? "active" : ""}" data-prep-order="${o.id}">${o.status === "prep" ? "In Arbeit 🔥" : "In Arbeit"}</button>
+            <button class="btn btn-primary btn-sm" data-ready-order="${o.id}">${o.status === "ready" ? "Abholbereit gemeldet ✅" : "Abholbereit ✅"}</button>
+            <button class="btn btn-sm" data-done-order="${o.id}">${o.status === "done" ? "Abgeholt ✓" : "Abgeholt"}</button>
+            <button class="btn btn-danger btn-sm" data-del-order="${o.id}">✕</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-print-order]").forEach(btn => {
+      btn.onclick = () => { const ord = state.orders.find(x => x.id === btn.getAttribute("data-print-order")); if (ord) printOrderBon(ord); };
+    });
+    list.querySelectorAll("[data-confirm-order]").forEach(btn => {
+      btn.onclick = async () => {
+        const ord = state.orders.find(x => x.id === btn.getAttribute("data-confirm-order"));
+        if (ord) { ord.hasUnreadGuestReply = false; ord.status = "confirmed"; }
+        renderOrders(); renderGuestTracker(); await syncToFirebase();
+      };
+    });
+    list.querySelectorAll("[data-prep-order]").forEach(btn => {
+      btn.onclick = async () => {
+        const ord = state.orders.find(x => x.id === btn.getAttribute("data-prep-order"));
+        if (ord) { ord.hasUnreadGuestReply = false; ord.status = ord.status === "prep" ? "confirmed" : "prep"; }
+        renderOrders(); renderGuestTracker(); await syncToFirebase();
+      };
+    });
+    list.querySelectorAll("[data-ready-order]").forEach(btn => {
+      btn.onclick = async () => {
+        const ord = state.orders.find(x => x.id === btn.getAttribute("data-ready-order"));
+        if (ord) { ord.hasUnreadGuestReply = false; ord.status = "ready"; }
+        renderOrders(); renderGuestTracker(); await syncToFirebase();
+      };
+    });
+    list.querySelectorAll("[data-done-order]").forEach(btn => {
+      btn.onclick = async () => {
+        const ord = state.orders.find(x => x.id === btn.getAttribute("data-done-order"));
+        if (ord) { ord.hasUnreadGuestReply = false; ord.status = ord.status === "done" ? "ready" : "done"; }
+        renderOrders(); renderGuestTracker(); await syncToFirebase();
+      };
+    });
+    list.querySelectorAll("[data-del-order]").forEach(btn => {
+      btn.onclick = async () => {
+        if (!confirm("Bestellung wirklich aus dem Leitstand löschen?")) return;
+        state.orders = state.orders.filter(x => x.id !== btn.getAttribute("data-del-order"));
+        renderOrders(); renderGuestTracker(); await syncToFirebase();
+      };
+    });
+  }
+
+  document.getElementById("kitchenTruckFilter").onchange = renderOrders;
+  document.getElementById("kitchenStatusFilter").onchange = renderOrders;
+
+  function renderAdmin() {
+    updatePauseUI();
+    const f = state.features || {};
+    document.getElementById("toggleSoundAlert").checked = f.soundAlert !== false;
+    document.getElementById("toggleGuestTracker").checked = f.guestTracker !== false;
+    document.getElementById("toggleAutoPrint").checked = Boolean(f.autoPrint);
+    document.getElementById("adminSlotLimit").value = state.slotLimit || 2;
+    const sp = state.menu.find(m => m.id === "special");
+    if (sp) {
+      document.getElementById("specialTitleInput").value = sp.name || "";
+      document.getElementById("specialPriceInput").value = sp.price || "";
+      document.getElementById("specialDescInput").value = sp.desc || "";
+    }
+    const baseUrl = window.location.href.split("?")[0];
+    document.getElementById("qrTargetUrl").textContent = baseUrl;
+    document.getElementById("tabletTargetUrl").textContent = `${baseUrl}?view=tablet`;
+
+    const list = document.getElementById("adminMenuList");
+    list.innerHTML = state.menu.map(item => {
+      const activeExtras = new Set(item.allowedExtras || []);
+      const isDrinkOrSauce = item.category === "Getränke" || item.category === "Saucen & Dips";
+      const extrasBadgesHtml = isDrinkOrSauce
+        ? `<div style="font-size:0.75rem;color:var(--muted);width:100%;margin-top:2px;">Keine Extras für diese Kategorie</div>`
+        : `<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--border);">
+            ${DEFAULT_EXTRAS.map(ex => {
+              const checked = activeExtras.has(ex.name);
+              const priceHint = ex.price > 0 ? ` (+${formatEur(ex.price)})` : "";
+              return `<label style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-size:0.76rem;cursor:pointer;border:1px solid ${checked ? "var(--ral-6018)" : "var(--border)"};background:${checked ? "var(--ral-6018-soft)" : "var(--surface)"};color:${checked ? "#fff" : "var(--muted)"};">
+                <input type="checkbox" data-toggle-extra-item="${item.id}" data-extra-name="${escapeHtml(ex.name)}" ${checked ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
+                <span>${escapeHtml(ex.name)}${priceHint}</span>
+              </label>`;
+            }).join("")}
+          </div>`;
+
+      return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;">
+        <div style="flex:1;min-width:200px;"><strong>${item.name}</strong><div style="font-size:0.75rem;color:var(--muted);">${item.category}</div></div>
+        <div class="row-flex">
+          <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:92px;" />
+          <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Preis speichern</button>
+        </div>
+        ${extrasBadgesHtml}
+      </div>`;
+    }).join("");
+
+    list.querySelectorAll("[data-save-price]").forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.getAttribute("data-save-price");
+        const val = parseFloat(String(list.querySelector(`[data-price-id="${id}"]`).value).replace(",", "."));
+        if (Number.isNaN(val) || val < 0) return;
+        const target = state.menu.find(m => m.id === id);
+        if (target) target.price = val;
+        renderMenu();
+        await syncToFirebase();
+        alert("Preis aktualisiert.");
+      };
+    });
+
+    list.querySelectorAll("[data-toggle-extra-item]").forEach(cb => {
+      cb.onchange = async () => {
+        const target = state.menu.find(m => m.id === cb.getAttribute("data-toggle-extra-item"));
+        if (!target) return;
+        const set = new Set(target.allowedExtras || []);
+        const extraName = cb.getAttribute("data-extra-name");
+        if (cb.checked) set.add(extraName);
+        else set.delete(extraName);
+        target.allowedExtras = DEFAULT_EXTRAS.map(e => e.name).filter(n => set.has(n));
+        renderAdmin();
+        renderMenu();
+        await syncToFirebase();
+      };
+    });
+  }
+
+  document.getElementById("btnSaveSlotLimit").onclick = async () => {
+    const val = parseInt(document.getElementById("adminSlotLimit").value, 10);
+    if (!val || val < 1) return;
+    state.slotLimit = val;
+    await syncToFirebase();
+    alert(`Slot-Limit auf ${val} Bestellungen pro 10 Minuten gesetzt.`);
+  };
+
+  document.getElementById("btnSaveSpecial").onclick = async () => {
+    const sp = state.menu.find(m => m.id === "special");
+    if (!sp) return;
+    sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
+    const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
+    if (!Number.isNaN(p) && p > 0) sp.price = p;
+    sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
+    renderMenu();
+    await syncToFirebase();
+    alert("Wochenspecial gespeichert.");
+  };
+
+  async function toggleEmergencyPause() {
+    state.paused = !state.paused;
+    updatePauseUI();
+    renderMenu();
+    await syncToFirebase();
+  }
+  document.getElementById("btnTogglePause").onclick = toggleEmergencyPause;
+  document.getElementById("btnAdminTogglePause").onclick = toggleEmergencyPause;
+
+  function bindFeatureSwitch(elId, featureKey) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.onchange = async () => {
+      state.features = { ...(state.features || {}), [featureKey]: el.checked };
+      renderGuestTracker();
+      renderOrders();
+      await syncToFirebase();
+    };
+  }
+  bindFeatureSwitch("toggleSoundAlert", "soundAlert");
+  bindFeatureSwitch("toggleGuestTracker", "guestTracker");
+  bindFeatureSwitch("toggleAutoPrint", "autoPrint");
+
+  document.getElementById("logoFileInput").onchange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      state.logoDataUrl = reader.result;
+      renderEmblem();
+      await syncToFirebase();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  function openLegal(type) {
+    const titleEl = document.getElementById("legalModalTitle");
+    const bodyEl = document.getElementById("legalModalBody");
+    if (type === "impressum") {
+      titleEl.textContent = "Impressum";
+      bodyEl.innerHTML = `<p><strong>Angaben gemäß § 5 DDG:</strong><br>Fusion Foodtruck GbR<br>Inhaber: Thomas & Verena<br>73450 Neresheim, Deutschland</p><p><strong>Kontakt:</strong><br>Web: www.fusionfoodtruck.de<br>E-Mail: info@fusionfoodtruck.de</p>`;
+    } else {
+      titleEl.textContent = "Datenschutzhinweise (Vorbestell-App)";
+      bodyEl.innerHTML = `<p><strong>1. Verantwortlicher</strong><br>Fusion Foodtruck GbR, 73450 Neresheim (www.fusionfoodtruck.de).</p><p><strong>2. Zahlung & Daten</strong><br>Die Online-Zahlung erfolgt über Stripe. Bestelldaten werden zur Zubereitung und Ausgabe im Leitstand verarbeitet.</p>`;
+    }
+    document.getElementById("legalModal").classList.remove("hidden");
+  }
+
+  document.getElementById("openImpressumBtn").onclick = () => openLegal("impressum");
+  document.getElementById("openPrivacyBtn").onclick = () => openLegal("privacy");
+  document.getElementById("inlinePrivacyLink").onclick = () => openLegal("privacy");
+  document.getElementById("closeLegalModal").onclick = () => document.getElementById("legalModal").classList.add("hidden");
+
+  function showSection(secId) {
+    ["viewShop", "viewKitchen", "viewAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== secId));
+    document.getElementById("navShop").classList.toggle("active", secId === "viewShop");
+    document.getElementById("navKitchen").classList.toggle("active", secId === "viewKitchen");
+    document.getElementById("navAdmin").classList.toggle("active", secId === "viewAdmin");
+  }
+
+  function closePinModal() {
+    document.getElementById("pinInputMount").innerHTML = "";
+    document.getElementById("pinModal").classList.add("hidden");
+  }
+
+  function requestPin(actionFn) {
+    if (adminUnlocked) return actionFn();
+    pendingAdminAction = actionFn;
+    document.getElementById("pinInputMount").innerHTML = `<input type="tel" inputmode="numeric" autocomplete="one-time-code" id="pinInput" maxlength="6" placeholder="PIN" style="width:100%;-webkit-text-security:disc;" />`;
+    document.getElementById("pinModal").classList.remove("hidden");
+    const inp = document.getElementById("pinInput");
+    if (inp) inp.focus();
+  }
+
+  document.getElementById("cancelPinBtn").onclick = () => { pendingAdminAction = null; closePinModal(); };
+  document.getElementById("confirmPinBtn").onclick = () => {
+    const val = (document.getElementById("pinInput").value || "").trim();
+    if (val === ADMIN_PIN) {
+      adminUnlocked = true;
+      document.getElementById("staffNav").classList.add("visible");
+      closePinModal();
+      const fn = pendingAdminAction;
+      pendingAdminAction = null;
+      if (fn) fn();
+    } else {
+      alert("Falsche PIN.");
+    }
+  };
+
+  document.getElementById("navShop").onclick = () => showSection("viewShop");
+  document.getElementById("navKitchen").onclick = () => showSection("viewKitchen");
+  document.getElementById("navAdmin").onclick = () => requestPin(() => { renderAdmin(); showSection("viewAdmin"); });
+
+  let pressTimer = null;
+  const brandTrigger = document.getElementById("brandTrigger");
+  brandTrigger.onpointerdown = () => {
+    pressTimer = setTimeout(() => requestPin(() => { renderAdmin(); showSection("viewAdmin"); }), 3000);
+  };
+  brandTrigger.onpointerup = () => clearTimeout(pressTimer);
+  brandTrigger.onpointerleave = () => clearTimeout(pressTimer);
+
+  loadInitialState();
+})();
+</script>
+<div id="thermalPrintArea"></div>
+</body>
+</html>
