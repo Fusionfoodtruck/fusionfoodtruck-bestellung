@@ -546,7 +546,8 @@
   }
   @media print {
     html, body {
-      width: 72mm !important;
+      width: 100% !important;
+      max-width: 100% !important;
       height: auto !important;
       min-height: 0 !important;
       max-height: none !important;
@@ -561,16 +562,18 @@
     #thermalPrintArea {
       display: block !important;
       position: static !important;
-      width: 72mm !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 100% !important;
       height: auto !important;
       min-height: 0 !important;
       margin: 0 !important;
-      padding: 1.5mm 2.5mm 2mm !important;
+      padding: 2mm 3mm 3mm !important;
       color: #000 !important;
       background: #fff !important;
-      font-family: 'Courier New', monospace !important;
-      font-size: 13px !important;
-      line-height: 1.24 !important;
+      font-family: 'Courier New', Courier, monospace !important;
+      font-size: 17px !important;
+      line-height: 1.3 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
       page-break-after: avoid !important;
@@ -598,7 +601,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.40 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.41 Stripe</div>
     </div>
   </div>
 
@@ -1817,34 +1820,34 @@
       const qty = Number(it.quantity || 1);
       const blocks = [];
       if (it.removed && it.removed.length) {
-        blocks.push(`<div style="margin-top:3px;padding:2px 4px;border-left:3px solid #000;font-size:12.5px;font-weight:bold;">[-] OHNE: ${escapeHtml(it.removed.join(", "))}</div>`);
+        blocks.push(`<div style="margin-top:4px;padding:2px 6px;border-left:4px solid #000;font-size:16px;font-weight:bold;">[-] OHNE: ${escapeHtml(it.removed.join(", "))}</div>`);
       }
       const addedParts = [];
       if (it.extras && it.extras.length) addedParts.push(it.extras.join(", "));
       if (it.freeSauce) addedParts.push(`Soße: ${it.freeSauce}`);
       if (it.sauceSwapNote) addedParts.push(it.sauceSwapNote);
       if (addedParts.length) {
-        blocks.push(`<div style="margin-top:3px;padding:2px 4px;font-size:12.5px;font-weight:bold;">[+] EXTRA: ${escapeHtml(addedParts.join(" · "))}</div>`);
+        blocks.push(`<div style="margin-top:4px;padding:2px 6px;font-size:16px;font-weight:bold;">[+] EXTRA: ${escapeHtml(addedParts.join(" · "))}</div>`);
       }
       if (it.isMeal) {
         const sideLabel = it.isChilliCheeseUpgrade ? "CHILLI CHEESE FRIES (+2€)" : "Pommes";
-        blocks.push(`<div style="margin-top:4px;padding:3px 5px;border:2px solid #000;font-size:13px;font-weight:bold;text-transform:uppercase;">*** MENÜ: ${escapeHtml(sideLabel)} + ${escapeHtml(it.drink)} ***</div>`);
+        blocks.push(`<div style="margin-top:5px;padding:4px 6px;border:2px solid #000;font-size:16.5px;font-weight:bold;text-transform:uppercase;">*** MENÜ: ${escapeHtml(sideLabel)} + ${escapeHtml(it.drink)} ***</div>`);
       }
       if (it.customNote) {
-        blocks.push(`<div style="margin-top:3px;padding:2px 4px;border-top:1px dotted #000;font-size:12px;font-weight:bold;">WUNSCH: ${escapeHtml(it.customNote)}</div>`);
+        blocks.push(`<div style="margin-top:4px;padding:2px 6px;border-top:1px dotted #000;font-size:15.5px;font-weight:bold;">WUNSCH: ${escapeHtml(it.customNote)}</div>`);
       }
-      return `<div style="margin-bottom:7px;padding-bottom:4px;border-bottom:1px dotted #000;">
-        <div style="font-size:15.5px;font-weight:bold;letter-spacing:0.2px;">${qty}x ${escapeHtml(it.name)}</div>
+      return `<div style="margin-bottom:9px;padding-bottom:6px;border-bottom:1px dashed #000;">
+        <div style="font-size:20px;font-weight:bold;letter-spacing:0.2px;">${qty}x ${escapeHtml(it.name)}</div>
         ${blocks.length ? `<div style="padding-left:4px;margin-top:2px;">${blocks.join("")}</div>` : ""}
       </div>`;
     }).join("");
 
     area.innerHTML = `
-      <div style="font-size:18px;font-weight:bold;border-bottom:2px solid #000;padding-bottom:3px;margin-bottom:4px;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
-      <div style="font-size:13px;"><strong>${escapeHtml(order.id)}</strong> · ${escapeHtml(order.truck)}</div>
-      <div style="font-size:14px;margin-bottom:5px;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? ` (${escapeHtml(order.customerPhone)})` : ""}</div>
-      <div style="border-top:2px solid #000;padding-top:5px;margin:4px 0;">${itemsLines}</div>
-      <div style="font-size:13px;font-weight:bold;margin-top:4px;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
+      <div style="font-size:23px;font-weight:bold;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:6px;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
+      <div style="font-size:16.5px;"><strong>${escapeHtml(order.id)}</strong> · ${escapeHtml(order.truck)}</div>
+      <div style="font-size:17.5px;margin-bottom:6px;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? ` (${escapeHtml(order.customerPhone)})` : ""}</div>
+      <div style="border-top:3px solid #000;padding-top:6px;margin:5px 0;">${itemsLines}</div>
+      <div style="font-size:17px;font-weight:bold;margin-top:6px;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
     `;
     window.print();
   }
