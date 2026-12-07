@@ -539,47 +539,61 @@
     border-top: 1px solid var(--border);
   }
 
+  :root {
+    --bon-scale: 1;
+  }
   #thermalPrintArea { display: none; }
   @page {
-    size: 72mm 297mm;
+    size: 72mm auto;
     margin: 0mm;
   }
   @media print {
+    @page {
+      size: 72mm auto;
+      margin: 0mm;
+    }
     html, body {
       width: 72mm !important;
       max-width: 72mm !important;
-      height: auto !important;
+      height: fit-content !important;
       min-height: 0 !important;
       max-height: none !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #fff !important;
-      overflow: visible !important;
+      overflow: hidden !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-    header.topbar, main.container, .cart-bar, .modal-backdrop {
+    header.topbar, main.container, .cart-bar, .modal-backdrop, script, link, style {
       display: none !important;
     }
     #thermalPrintArea {
       display: block !important;
       position: static !important;
+      float: left !important;
       box-sizing: border-box !important;
       width: 72mm !important;
       max-width: 72mm !important;
-      height: auto !important;
+      height: fit-content !important;
       min-height: 0 !important;
+      max-height: none !important;
       margin: 0 !important;
-      padding: 1mm 1.5mm 3mm !important;
+      padding: 1mm 1.5mm 1mm !important;
       color: #000 !important;
       background: #fff !important;
       font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 14pt !important;
-      line-height: 1.25 !important;
+      font-size: calc(14pt * var(--bon-scale, 1)) !important;
+      line-height: 1.22 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
       page-break-after: avoid !important;
       break-after: avoid !important;
+    }
+    #thermalPrintArea > :last-child {
+      margin-bottom: 0 !important;
+      padding-bottom: 0 !important;
+      border-bottom: none !important;
     }
     #thermalPrintArea * {
       color: #000 !important;
@@ -603,7 +617,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.44 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.45 Stripe</div>
     </div>
   </div>
 
@@ -786,6 +800,15 @@
             <input type="text" id="printerIpInput" placeholder="10.231.137.182" style="width:100%;margin-top:4px;" />
           </label>
           <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway" style="align-self:flex-end;">Druck-Ziel speichern</button>
+        </div>
+        <div class="row-flex" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);justify-content:space-between;">
+          <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">
+            Bon-Schriftgröße: <strong id="bonFontScaleLabel" style="color:#fff;">100%</strong>
+            <div class="row-flex" style="gap:10px;margin-top:6px;">
+              <input type="range" id="bonFontScaleRange" min="75" max="135" step="5" value="100" style="flex:1;accent-color:var(--ral-6018);cursor:pointer;" />
+              <button type="button" class="btn btn-sm" id="btnResetBonFontScale">100% Standard</button>
+            </div>
+          </label>
         </div>
       </div>
     </details>
@@ -1366,7 +1389,8 @@
       autoPrint: false,
       usePrintGateway: false,
       printGatewayUrl: "http://10.231.137.100:8765/print",
-      printerIp: "10.231.137.182"
+      printerIp: "10.231.137.182",
+      bonFontScale: 100
     },
     schedule: migrateSchedule(null),
     menu: migrateMenu(null),
@@ -1515,6 +1539,15 @@
     triggerSystemNotification("FusionFoodTruck Leitstand", "Ton & Benachrichtigung sind aktiv!");
   };
 
+  function applyBonFontScale() {
+    const pct = Math.max(75, Math.min(135, Number((state.features && state.features.bonFontScale) || 100)));
+    document.documentElement.style.setProperty("--bon-scale", String(pct / 100));
+    const lbl = document.getElementById("bonFontScaleLabel");
+    const rng = document.getElementById("bonFontScaleRange");
+    if (lbl) lbl.textContent = `${pct}%`;
+    if (rng && Number(rng.value) !== pct) rng.value = String(pct);
+  }
+
   function renderEmblem() {
     const wrap = document.getElementById("headerEmblem");
     if (!wrap) return;
@@ -1560,6 +1593,7 @@
 
   function renderAllViews() {
     (state.orders || []).forEach(o => knownOrderIds.add(o.id));
+    applyBonFontScale();
     renderEmblem();
     refreshLocationDropdowns();
     updatePauseUI();
@@ -1818,38 +1852,42 @@
 
     const area = document.getElementById("thermalPrintArea");
     if (!area) return;
+    applyBonFontScale();
+    const s = Math.max(0.75, Math.min(1.35, Number((state.features && state.features.bonFontScale) || 100) / 100));
+    const pt = (base) => `${(base * s).toFixed(1)}pt`;
+
     const itemsLines = (order.items || []).map(it => {
       const qty = Number(it.quantity || 1);
       const blocks = [];
       if (it.removed && it.removed.length) {
-        blocks.push(`<div style="margin-top:4px;padding:2px 6px;border-left:4px solid #000;font-size:15pt;font-weight:bold;line-height:1.2;">[-] OHNE: ${escapeHtml(it.removed.join(", "))}</div>`);
+        blocks.push(`<div style="margin-top:3px;padding:2px 5px;border-left:3.5px solid #000;font-size:${pt(14.5)};font-weight:bold;line-height:1.2;">[-] OHNE: ${escapeHtml(it.removed.join(", "))}</div>`);
       }
       const addedParts = [];
       if (it.extras && it.extras.length) addedParts.push(it.extras.join(", "));
       if (it.freeSauce) addedParts.push(`Soße: ${it.freeSauce}`);
       if (it.sauceSwapNote) addedParts.push(it.sauceSwapNote);
       if (addedParts.length) {
-        blocks.push(`<div style="margin-top:4px;padding:2px 6px;font-size:15pt;font-weight:bold;line-height:1.2;">[+] EXTRA: ${escapeHtml(addedParts.join(" · "))}</div>`);
+        blocks.push(`<div style="margin-top:3px;padding:2px 5px;font-size:${pt(14.5)};font-weight:bold;line-height:1.2;">[+] EXTRA: ${escapeHtml(addedParts.join(" · "))}</div>`);
       }
       if (it.isMeal) {
         const sideLabel = it.isChilliCheeseUpgrade ? "CHILLI CHEESE FRIES (+2€)" : "Pommes";
-        blocks.push(`<div style="margin-top:5px;padding:4px 6px;border:2.5px solid #000;font-size:15pt;font-weight:900;text-transform:uppercase;line-height:1.2;">*** MENÜ: ${escapeHtml(sideLabel)} + ${escapeHtml(it.drink)} ***</div>`);
+        blocks.push(`<div style="margin-top:4px;padding:3px 5px;border:2px solid #000;font-size:${pt(14.5)};font-weight:900;text-transform:uppercase;line-height:1.2;">*** MENÜ: ${escapeHtml(sideLabel)} + ${escapeHtml(it.drink)} ***</div>`);
       }
       if (it.customNote) {
-        blocks.push(`<div style="margin-top:4px;padding:2px 6px;border-top:1.5px dotted #000;font-size:14.5pt;font-weight:bold;line-height:1.2;">WUNSCH: ${escapeHtml(it.customNote)}</div>`);
+        blocks.push(`<div style="margin-top:3px;padding:2px 5px;border-top:1.5px dotted #000;font-size:${pt(14)};font-weight:bold;line-height:1.2;">WUNSCH: ${escapeHtml(it.customNote)}</div>`);
       }
-      return `<div style="margin-bottom:10px;padding-bottom:7px;border-bottom:2px dashed #000;">
-        <div style="font-size:18.5pt;font-weight:900;line-height:1.15;">${qty}x ${escapeHtml(it.name)}</div>
+      return `<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:2px dashed #000;">
+        <div style="font-size:${pt(18)};font-weight:900;line-height:1.15;">${qty}x ${escapeHtml(it.name)}</div>
         ${blocks.length ? `<div style="margin-top:3px;">${blocks.join("")}</div>` : ""}
       </div>`;
     }).join("");
 
     area.innerHTML = `
-      <div style="font-size:21pt;font-weight:900;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:6px;line-height:1.15;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
-      <div style="font-size:14pt;font-weight:bold;line-height:1.25;">${escapeHtml(order.id)} · ${escapeHtml(order.truck)}</div>
-      <div style="font-size:15.5pt;margin-bottom:7px;line-height:1.25;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? `<br>Tel: ${escapeHtml(order.customerPhone)}` : ""}</div>
-      <div style="border-top:3px solid #000;padding-top:7px;margin:6px 0;">${itemsLines}</div>
-      <div style="font-size:15.5pt;font-weight:900;margin-top:7px;line-height:1.25;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
+      <div style="font-size:${pt(19)};font-weight:900;white-space:nowrap;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:5px;line-height:1.15;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
+      <div style="font-size:${pt(13.5)};font-weight:bold;line-height:1.22;">${escapeHtml(order.id)} · ${escapeHtml(order.truck)}</div>
+      <div style="font-size:${pt(15)};margin-bottom:6px;line-height:1.22;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? `<br>Tel: ${escapeHtml(order.customerPhone)}` : ""}</div>
+      <div style="border-top:3px solid #000;padding-top:6px;margin:5px 0;">${itemsLines}</div>
+      <div style="font-size:${pt(15)};font-weight:900;margin-top:6px;line-height:1.22;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
     `;
     window.print();
   }
@@ -2635,6 +2673,7 @@
     document.getElementById("togglePrintGateway").checked = Boolean(f.usePrintGateway);
     document.getElementById("printGatewayUrlInput").value = f.printGatewayUrl || "http://10.231.137.100:8765/print";
     document.getElementById("printerIpInput").value = f.printerIp || "10.231.137.182";
+    applyBonFontScale();
     document.getElementById("adminSlotLimit").value = state.slotLimit || 2;
     const sp = state.menu.find(m => m.id === "special");
     if (sp) {
@@ -2773,6 +2812,27 @@
     await syncToFirebase();
     alert("Print-Gateway-Einstellungen gespeichert.");
   };
+
+  const bonScaleRange = document.getElementById("bonFontScaleRange");
+  if (bonScaleRange) {
+    bonScaleRange.oninput = () => {
+      state.features = { ...(state.features || {}), bonFontScale: Number(bonScaleRange.value) };
+      applyBonFontScale();
+    };
+    bonScaleRange.onchange = async () => {
+      state.features = { ...(state.features || {}), bonFontScale: Number(bonScaleRange.value) };
+      applyBonFontScale();
+      await syncToFirebase();
+    };
+  }
+  const btnResetBonScale = document.getElementById("btnResetBonFontScale");
+  if (btnResetBonScale) {
+    btnResetBonScale.onclick = async () => {
+      state.features = { ...(state.features || {}), bonFontScale: 100 };
+      applyBonFontScale();
+      await syncToFirebase();
+    };
+  }
 
   document.getElementById("logoFileInput").onchange = (e) => {
     const file = e.target.files && e.target.files[0];
