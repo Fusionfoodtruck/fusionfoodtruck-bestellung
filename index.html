@@ -456,9 +456,92 @@
     color: #ffe28a;
   }
 
+  /* Admin Accordion Struktur */
+  details.admin-accordion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  details.admin-accordion[open] {
+    border-color: rgba(97, 153, 26, 0.55);
+  }
+  details.admin-accordion > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.03), transparent);
+    user-select: none;
+  }
+  details.admin-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.admin-accordion > summary:hover {
+    background: rgba(97, 153, 26, 0.1);
+  }
+  .acc-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .acc-subtitle {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+  .acc-chevron {
+    font-size: 0.85rem;
+    color: var(--ral-6018);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  details.admin-accordion[open] > summary .acc-chevron {
+    transform: rotate(180deg);
+  }
+  .admin-accordion-body {
+    padding: 4px 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .admin-cat-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .admin-cat-group > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--ral-6018);
+    user-select: none;
+  }
+  .admin-cat-group > summary::-webkit-details-marker {
+    display: none;
+  }
+  .admin-cat-group-body {
+    padding: 8px 12px 12px;
+    border-top: 1px solid var(--border);
+  }
+
   #thermalPrintArea { display: none; }
   @page {
-    size: 80mm 140mm;
+    size: 80mm auto;
     margin: 0;
   }
   @media print {
@@ -466,10 +549,11 @@
       width: 72mm !important;
       height: auto !important;
       min-height: 0 !important;
+      max-height: none !important;
       margin: 0 !important;
       padding: 0 !important;
       background: #fff !important;
-      overflow: hidden !important;
+      overflow: visible !important;
     }
     header.topbar, main.container, .cart-bar, .modal-backdrop {
       display: none !important;
@@ -478,13 +562,15 @@
       display: block !important;
       position: static !important;
       width: 72mm !important;
+      height: auto !important;
+      min-height: 0 !important;
       margin: 0 !important;
-      padding: 2mm 3mm 3mm !important;
+      padding: 1.5mm 2.5mm 2mm !important;
       color: #000 !important;
       background: #fff !important;
       font-family: 'Courier New', monospace !important;
       font-size: 13px !important;
-      line-height: 1.28 !important;
+      line-height: 1.24 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
       page-break-after: avoid !important;
@@ -512,7 +598,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.37 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.40 Stripe</div>
     </div>
   </div>
 
@@ -593,88 +679,153 @@
   </section>
 
   <section id="viewAdmin" class="hidden">
-    <h2 class="font-display" style="margin:0 0 14px;font-size:1.5rem;">ADMIN & QR (PIN 1705)</h2>
-
-    <div class="admin-panel">
-      <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
-        <h3 style="margin:0;">Truck-Zuordnung & Standorte (Routenplan)</h3>
-        <button type="button" class="btn btn-sm" id="btnResetScheduleDefaults">Standard-Tourenplan wiederherstellen</button>
+    <div class="row-flex" style="justify-content:space-between;margin-bottom:14px;">
+      <h2 class="font-display" style="margin:0;font-size:1.5rem;">ADMIN & QR (PIN 1705)</h2>
+      <div class="row-flex" style="gap:6px;">
+        <button type="button" class="btn btn-sm" id="btnExpandAllAdmin">Alle aufklappen</button>
+        <button type="button" class="btn btn-sm" id="btnCollapseAllAdmin">Alle zuklappen</button>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;margin-bottom:12px;">
-        Lege fest, welcher Foodtruck an welchem Tag & Standort steht (oder stelle einen Standort vorübergehend auf „Ausgesetzt“). Neue Bestellungen landen automatisch im Leitstand des zugewiesenen Trucks.
-      </p>
-      <div id="adminScheduleList"></div>
     </div>
 
-    <div class="admin-panel">
-      <h3 style="margin-top:0;">Not-Aus, Signalton & Live-Status</h3>
-      <div class="row-flex" style="margin-bottom:14px;">
-        <button class="btn btn-notaus" id="btnAdminTogglePause">🛑 NOT-AUS: Bestellannahme stoppen</button>
-        <span id="adminPauseStatusText" style="font-size:0.84rem;color:var(--muted);font-weight:700;">Status: Online-Annahme aktiv</span>
-      </div>
+    <details class="admin-accordion" open>
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🛑</span>
+          <div>
+            <div>Not-Aus, Slots & Wochenspecial</div>
+            <span class="acc-subtitle">Bestellannahme pausieren, 10-Min.-Slot-Limit & aktuelles Wochenspecial</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body">
+        <div class="row-flex" style="margin-top:12px;margin-bottom:14px;">
+          <button class="btn btn-notaus" id="btnAdminTogglePause">🛑 NOT-AUS: Bestellannahme stoppen</button>
+          <span id="adminPauseStatusText" style="font-size:0.84rem;color:var(--muted);font-weight:700;">Status: Online-Annahme aktiv</span>
+        </div>
 
-      <label class="switch-row">
-        <span>Akustischen Signalton im Leitstand aktivieren (wiederholt alle 15 Sek. bei neuen Bestellungen)</span>
-        <input type="checkbox" id="toggleSoundAlert" checked />
-      </label>
-      <label class="switch-row">
-        <span>Live-Status-Tracker beim Gast anzeigen (Eingegangen / Bestätigt / In Arbeit / Abholbereit)</span>
-        <input type="checkbox" id="toggleGuestTracker" checked />
-      </label>
-      <label class="switch-row">
-        <span>Auto-Bon-Druck (Epson TM-T20III) im Leitstand bei neu eingehender Bestellung auslösen</span>
-        <input type="checkbox" id="toggleAutoPrint" />
-      </label>
-      <label class="switch-row">
-        <span>Direkten Print-Gateway im Truck-Netz verwenden (umgeht Android-Druckdialog)</span>
-        <input type="checkbox" id="togglePrintGateway" />
-      </label>
-      <div class="row-flex" style="margin-top:8px;margin-bottom:4px;">
-        <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">Print-Gateway URL (im Truck-Netz):
-          <input type="text" id="printGatewayUrlInput" placeholder="http://10.231.137.100:8765/print" style="width:100%;margin-top:4px;" />
+        <div class="row-flex" style="margin-bottom:14px;padding-top:10px;border-top:1px solid var(--border);">
+          <label style="font-size:0.88rem;font-weight:700;">Max. Bestellungen pro 10-Min.-Slot:
+            <input type="number" id="adminSlotLimit" min="1" max="20" style="width:76px;margin-left:6px;" />
+          </label>
+          <button class="btn btn-primary btn-sm" id="btnSaveSlotLimit">Slot-Limit speichern</button>
+        </div>
+
+        <div style="padding-top:10px;border-top:1px solid var(--border);">
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;">Wochenspecial bearbeiten:</div>
+          <div class="row-flex">
+            <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel (z. B. Pulled Duck Burger)" style="min-width:240px;flex:1;" />
+            <input type="number" id="specialPriceInput" step="0.10" placeholder="Preis €" style="width:95px;" />
+            <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;flex:2;" />
+            <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="admin-accordion">
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🚚</span>
+          <div>
+            <div>Standorte & Truck-Routenplan</div>
+            <span class="acc-subtitle">Truck 1 / Truck 2 pro Wochentag zuweisen oder Standorte aussetzen</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body">
+        <div class="row-flex" style="justify-content:space-between;margin-top:12px;margin-bottom:8px;">
+          <p style="font-size:0.82rem;color:var(--muted);margin:0;flex:1;">
+            Lege fest, welcher Foodtruck an welchem Tag & Standort steht. Neue Bestellungen landen automatisch im Leitstand des zugewiesenen Trucks.
+          </p>
+          <button type="button" class="btn btn-sm" id="btnResetScheduleDefaults">Standard-Tourenplan wiederherstellen</button>
+        </div>
+        <div id="adminScheduleList"></div>
+      </div>
+    </details>
+
+    <details class="admin-accordion">
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🖨️</span>
+          <div>
+            <div>Bondrucker (Epson TM-m30III), Ton & Live-Tracker</div>
+            <span class="acc-subtitle">Signalton, Auto-Bon-Druck, Drucker-IP (9100) & Gäste-Statusanzeige</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body" style="padding-top:12px;">
+        <label class="switch-row">
+          <span>Akustischen Signalton im Leitstand aktivieren (wiederholt alle 15 Sek. bei neuen Bestellungen)</span>
+          <input type="checkbox" id="toggleSoundAlert" checked />
         </label>
-        <label style="width:180px;font-size:0.84rem;color:var(--muted);">Drucker-IP (Port 9100):
-          <input type="text" id="printerIpInput" placeholder="10.231.137.182" style="width:100%;margin-top:4px;" />
+        <label class="switch-row">
+          <span>Live-Status-Tracker beim Gast anzeigen (Eingegangen / Bestätigt / In Arbeit / Abholbereit)</span>
+          <input type="checkbox" id="toggleGuestTracker" checked />
         </label>
-        <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway" style="align-self:flex-end;">Druck-Ziel speichern</button>
-      </div>
-    </div>
-
-    <div class="admin-panel">
-      <h3 style="margin-top:0;">Betrieb, Slots & Wochenspecial</h3>
-      <div class="row-flex" style="margin-bottom:12px;">
-        <label>Max. Bestellungen pro 10-Min.-Slot:
-          <input type="number" id="adminSlotLimit" min="1" max="20" style="width:76px;margin-left:6px;" />
+        <label class="switch-row">
+          <span>Auto-Bon-Druck (Epson TM-m30III) im Leitstand bei neu eingehender Bestellung auslösen</span>
+          <input type="checkbox" id="toggleAutoPrint" />
         </label>
-        <button class="btn btn-primary btn-sm" id="btnSaveSlotLimit">Slot-Limit speichern</button>
+        <label class="switch-row">
+          <span>Direkten Print-Gateway im Truck-Netz verwenden (umgeht Android-Druckdialog)</span>
+          <input type="checkbox" id="togglePrintGateway" />
+        </label>
+        <div class="row-flex" style="margin-top:10px;margin-bottom:4px;">
+          <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">Print-Gateway URL (im Truck-Netz):
+            <input type="text" id="printGatewayUrlInput" placeholder="http://10.231.137.100:8765/print" style="width:100%;margin-top:4px;" />
+          </label>
+          <label style="width:180px;font-size:0.84rem;color:var(--muted);">Drucker-IP (Port 9100):
+            <input type="text" id="printerIpInput" placeholder="10.231.137.182" style="width:100%;margin-top:4px;" />
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway" style="align-self:flex-end;">Druck-Ziel speichern</button>
+        </div>
       </div>
-      <div class="row-flex">
-        <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel (z. B. Pulled Duck Burger)" style="min-width:240px;" />
-        <input type="number" id="specialPriceInput" step="0.10" placeholder="Preis €" style="width:95px;" />
-        <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;" />
-        <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
-      </div>
-    </div>
+    </details>
 
-    <div class="admin-panel">
-      <h3 style="margin-top:0;">Speisekarte, Preise & Extras pro Produkt</h3>
-      <p style="font-size:0.82rem;color:var(--muted);margin-top:-6px;margin-bottom:12px;">
-        Wähle pro Produkt über die Häkchen aus, welche Extras für den Gast auswählbar (aktiv) sind.
-      </p>
-      <div id="adminMenuList"></div>
-    </div>
+    <details class="admin-accordion">
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🍔</span>
+          <div>
+            <div>Speisekarte, Preise & Extras</div>
+            <span class="acc-subtitle">Preise anpassen und wählbare Extras je Kategorie & Produkt festlegen</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body">
+        <p style="font-size:0.82rem;color:var(--muted);margin:12px 0;">
+          Öffne eine Kategorie und wähle pro Produkt über die Häkchen aus, welche Extras für den Gast auswählbar (aktiv) sind.
+        </p>
+        <div id="adminMenuList"></div>
+      </div>
+    </details>
 
-    <div class="admin-panel">
-      <h3 style="margin-top:0;">Logo & Links (Gäste & Tablet-Leitstand)</h3>
-      <div class="row-flex">
-        <input type="file" id="logoFileInput" accept="image/*" />
-        <span style="font-size:0.82rem;color:var(--muted);">Optionales eigenes Logo (PNG/JPG) für Header & Emblem</span>
+    <details class="admin-accordion">
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🔗</span>
+          <div>
+            <div>QR-Code Links & Logo</div>
+            <span class="acc-subtitle">Gäste-Bestelllink, Tablet-Leitstand-URL & eigenes Header-Emblem</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body" style="padding-top:12px;">
+        <div class="row-flex">
+          <input type="file" id="logoFileInput" accept="image/*" />
+          <span style="font-size:0.82rem;color:var(--muted);">Optionales eigenes Logo (PNG/JPG) für Header & Emblem</span>
+        </div>
+        <div style="margin-top:12px;font-size:0.85rem;color:var(--muted);line-height:1.7;">
+          <div>Universal-Link für Gäste (QR-Code): <code id="qrTargetUrl"></code></div>
+          <div>Direkt-Link für Tablet-Splitscreen (Leitstand): <code id="tabletTargetUrl"></code></div>
+        </div>
       </div>
-      <div style="margin-top:12px;font-size:0.85rem;color:var(--muted);line-height:1.6;">
-        <div>Universal-Link für Gäste (QR-Code): <code id="qrTargetUrl"></code></div>
-        <div>Direkt-Link für Tablet-Splitscreen (Leitstand): <code id="tabletTargetUrl"></code></div>
-      </div>
-    </div>
+    </details>
   </section>
 </main>
 
@@ -2491,30 +2642,46 @@
     document.getElementById("tabletTargetUrl").textContent = `${baseUrl}?view=tablet`;
 
     const list = document.getElementById("adminMenuList");
-    list.innerHTML = state.menu.map(item => {
-      const activeExtras = new Set(item.allowedExtras || []);
-      const isDrinkOrSauce = item.category === "Getränke" || item.category === "Saucen & Dips";
-      const extrasBadgesHtml = isDrinkOrSauce
-        ? `<div style="font-size:0.75rem;color:var(--muted);width:100%;margin-top:2px;">Keine Extras für diese Kategorie</div>`
-        : `<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--border);">
-            ${DEFAULT_EXTRAS.map(ex => {
-              const checked = activeExtras.has(ex.name);
-              const priceHint = ex.price > 0 ? ` (+${formatEur(ex.price)})` : "";
-              return `<label style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-size:0.76rem;cursor:pointer;border:1px solid ${checked ? "var(--ral-6018)" : "var(--border)"};background:${checked ? "var(--ral-6018-soft)" : "var(--surface)"};color:${checked ? "#fff" : "var(--muted)"};">
-                <input type="checkbox" data-toggle-extra-item="${item.id}" data-extra-name="${escapeHtml(ex.name)}" ${checked ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
-                <span>${escapeHtml(ex.name)}${priceHint}</span>
-              </label>`;
-            }).join("")}
-          </div>`;
+    const openCatSet = new Set(Array.from(list.querySelectorAll("details.admin-cat-group[open]")).map(d => d.getAttribute("data-cat")));
+    const adminCategories = ["Wochenspecial", "Burger", "Kids Burger", "Beilagen", "Saucen & Dips", "Getränke"];
 
-      return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;">
-        <div style="flex:1;min-width:200px;"><strong>${item.name}</strong><div style="font-size:0.75rem;color:var(--muted);">${item.category}</div></div>
-        <div class="row-flex">
-          <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:92px;" />
-          <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Preis speichern</button>
-        </div>
-        ${extrasBadgesHtml}
-      </div>`;
+    list.innerHTML = adminCategories.map((cat, cIdx) => {
+      const catItems = state.menu.filter(m => m.category === cat).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      if (!catItems.length) return "";
+      const isOpen = openCatSet.size > 0 ? openCatSet.has(cat) : (cIdx === 0);
+      const itemsHtml = catItems.map(item => {
+        const activeExtras = new Set(item.allowedExtras || []);
+        const isDrinkOrSauce = item.category === "Getränke" || item.category === "Saucen & Dips";
+        const extrasBadgesHtml = isDrinkOrSauce
+          ? `<div style="font-size:0.75rem;color:var(--muted);width:100%;margin-top:2px;">Keine Extras für diese Kategorie</div>`
+          : `<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--border);">
+              ${DEFAULT_EXTRAS.map(ex => {
+                const checked = activeExtras.has(ex.name);
+                const priceHint = ex.price > 0 ? ` (+${formatEur(ex.price)})` : "";
+                return `<label style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-size:0.76rem;cursor:pointer;border:1px solid ${checked ? "var(--ral-6018)" : "var(--border)"};background:${checked ? "var(--ral-6018-soft)" : "var(--surface)"};color:${checked ? "#fff" : "var(--muted)"};">
+                  <input type="checkbox" data-toggle-extra-item="${item.id}" data-extra-name="${escapeHtml(ex.name)}" ${checked ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
+                  <span>${escapeHtml(ex.name)}${priceHint}</span>
+                </label>`;
+              }).join("")}
+            </div>`;
+
+        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);">
+          <div style="flex:1;min-width:200px;"><strong>${escapeHtml(item.name)}</strong></div>
+          <div class="row-flex">
+            <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:92px;" />
+            <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Preis speichern</button>
+          </div>
+          ${extrasBadgesHtml}
+        </div>`;
+      }).join("");
+
+      return `<details class="admin-cat-group" data-cat="${escapeHtml(cat)}" ${isOpen ? "open" : ""}>
+        <summary>
+          <span>${escapeHtml(cat)} (${catItems.length})</span>
+          <span style="font-size:0.78rem;color:var(--muted);">Auf-/Zuklappen ▾</span>
+        </summary>
+        <div class="admin-cat-group-body">${itemsHtml}</div>
+      </details>`;
     }).join("");
 
     list.querySelectorAll("[data-save-price]").forEach(btn => {
@@ -2693,6 +2860,19 @@
   document.getElementById("navShop").onclick = () => showSection("viewShop");
   document.getElementById("navKitchen").onclick = () => showSection("viewKitchen");
   document.getElementById("navAdmin").onclick = () => showSection("viewAdmin");
+
+  const btnExpandAll = document.getElementById("btnExpandAllAdmin");
+  const btnCollapseAll = document.getElementById("btnCollapseAllAdmin");
+  if (btnExpandAll) {
+    btnExpandAll.onclick = () => {
+      document.querySelectorAll("#viewAdmin details.admin-accordion").forEach(d => d.open = true);
+    };
+  }
+  if (btnCollapseAll) {
+    btnCollapseAll.onclick = () => {
+      document.querySelectorAll("#viewAdmin details.admin-accordion").forEach(d => d.open = false);
+    };
+  }
 
   loadInitialState();
 })();
