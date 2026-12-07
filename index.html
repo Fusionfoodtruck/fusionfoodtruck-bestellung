@@ -60,7 +60,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    cursor: pointer;
     user-select: none;
   }
   .emblem-wrap {
@@ -418,6 +417,45 @@
     cursor: pointer;
   }
 
+  .schedule-day-group {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .schedule-day-title {
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: var(--ral-6018);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .schedule-slot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 6px;
+  }
+  .schedule-slot-row:last-child { margin-bottom: 0; }
+  .truck-override-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(245, 183, 0, 0.18);
+    border: 1px solid rgba(245, 183, 0, 0.55);
+    color: #ffe28a;
+  }
+
   #thermalPrintArea { display: none; }
   @page {
     size: 80mm 140mm;
@@ -474,7 +512,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.34 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.36 Stripe</div>
     </div>
   </div>
 
@@ -556,6 +594,17 @@
 
   <section id="viewAdmin" class="hidden">
     <h2 class="font-display" style="margin:0 0 14px;font-size:1.5rem;">ADMIN & QR (PIN 1705)</h2>
+
+    <div class="admin-panel">
+      <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
+        <h3 style="margin:0;">Truck-Zuordnung & Standorte (Routenplan)</h3>
+        <button type="button" class="btn btn-sm" id="btnResetScheduleDefaults">Standard-Tourenplan wiederherstellen</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0;margin-bottom:12px;">
+        Lege fest, welcher Foodtruck an welchem Tag & Standort steht (oder stelle einen Standort vorübergehend auf „Ausgesetzt“). Neue Bestellungen landen automatisch im Leitstand des zugewiesenen Trucks.
+      </p>
+      <div id="adminScheduleList"></div>
+    </div>
 
     <div class="admin-panel">
       <h3 style="margin-top:0;">Not-Aus, Signalton & Live-Status</h3>
@@ -760,8 +809,8 @@
 
 <div class="modal-backdrop hidden" id="pinModal">
   <div class="modal" style="max-width:360px;">
-    <h3 style="margin-top:0;">Admin-Zugang (PIN)</h3>
-    <p style="font-size:0.85rem;color:var(--muted);">Bitte 4-stellige PIN eingeben.</p>
+    <h3 id="pinModalTitle" style="margin-top:0;">Team-Zugang (PIN)</h3>
+    <p style="font-size:0.85rem;color:var(--muted);">Bitte 4-stellige PIN eingeben (Leitstand & Admin).</p>
     <div id="pinInputMount" style="margin-bottom:12px;"></div>
     <div class="row-flex" style="justify-content:flex-end;">
       <button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button>
@@ -773,8 +822,9 @@
 <script>
 (function () {
   const ADMIN_PIN = "1705";
+  const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
-  const STORAGE_KEY = "fft_state_v3_34_stripe";
+  const STORAGE_KEY = "fft_state_v3_36_stripe";
   const PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1";
 
   const SAUCE_DIP_NAMES = new Set([
@@ -832,7 +882,7 @@
     "Wasser still 0,5l"
   ];
 
-  const SCHEDULE = {
+  const DEFAULT_SCHEDULE = {
     2: [
       { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1" },
       { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
@@ -1081,6 +1131,27 @@
     { id: "drink-7", category: "Getränke", sortOrder: 46, name: "Wasser still 0,5l", desc: "Gekühlt 0,5l", price: 2.00, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false }
   ];
 
+  function migrateSchedule(rawSched) {
+    const base = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    if (!rawSched || typeof rawSched !== "object") return base;
+    Object.keys(base).forEach(dayKey => {
+      const savedDay = rawSched[dayKey];
+      if (!Array.isArray(savedDay)) return;
+      base[dayKey] = base[dayKey].map(defItem => {
+        const found = savedDay.find(x => x && x.id === defItem.id);
+        if (found && (found.truck === "Truck 1" || found.truck === "Truck 2" || found.truck === "OFF")) {
+          return {
+            ...defItem,
+            label: (typeof found.label === "string" && found.label.trim()) ? found.label.trim() : defItem.label,
+            truck: found.truck
+          };
+        }
+        return defItem;
+      });
+    });
+    return base;
+  }
+
   function isBlockedExtra(label) {
     return BLOCKED_EXTRA_NAMES.has(String(label || "").trim().toLowerCase());
   }
@@ -1120,6 +1191,7 @@
     slotLimit: 2,
     logoDataUrl: "",
     features: { soundAlert: true, guestTracker: true, guestReply: true, autoPrint: false },
+    schedule: migrateSchedule(null),
     menu: migrateMenu(null),
     orders: []
   };
@@ -1128,10 +1200,17 @@
   let selectedSlot = "";
   let activeCustomItem = null;
   let adminUnlocked = false;
+  try {
+    adminUnlocked = sessionStorage.getItem(STAFF_UNLOCK_KEY) === "1";
+  } catch (e) {}
   let pendingAdminAction = null;
 
   const isTabletMode = new URLSearchParams(window.location.search).get("view") === "tablet";
-  if (isTabletMode) {
+  if (!isTabletMode) {
+    adminUnlocked = false;
+    try { sessionStorage.removeItem(STAFF_UNLOCK_KEY); } catch (e) {}
+  }
+  if (isTabletMode && adminUnlocked) {
     document.getElementById("staffNav").classList.add("visible");
   }
 
@@ -1145,7 +1224,7 @@
     const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
     writeStr(0, "RIFF");
     view.setUint32(4, 36 + samples.length * 2, true);
-    writeStr(8, "WAVE");
+    view.setUint32(8, 0x45564157, true);
     writeStr(12, "fmt ");
     view.setUint32(16, 16, true);
     view.setUint16(20, 1, true);
@@ -1238,11 +1317,12 @@
 
   document.addEventListener("pointerdown", () => {
     unlockAndGetAudioCtx();
-    const isKitchenVisible = !document.getElementById("viewKitchen").classList.contains("hidden");
-    if (isKitchenVisible || isTabletMode) requestSystemNotificationPermission();
+    const isKitchenVisible = adminUnlocked && !document.getElementById("viewKitchen").classList.contains("hidden");
+    if (isKitchenVisible || (isTabletMode && adminUnlocked)) requestSystemNotificationPermission();
   }, { passive: true });
 
   setInterval(() => {
+    if (!adminUnlocked) return;
     if (!state.features || state.features.soundAlert === false) return;
     const isKitchenVisible = !document.getElementById("viewKitchen").classList.contains("hidden");
     if (!isKitchenVisible && !isTabletMode) return;
@@ -1304,11 +1384,14 @@
   function renderAllViews() {
     (state.orders || []).forEach(o => knownOrderIds.add(o.id));
     renderEmblem();
+    refreshLocationDropdowns();
     updatePauseUI();
     renderMenu();
     renderGuestTracker();
-    renderOrders();
-    renderAdmin();
+    if (adminUnlocked) {
+      renderOrders();
+      renderAdmin();
+    }
     updateCartBar();
   }
 
@@ -1357,7 +1440,7 @@
           knownOrderIds.add(confirmedOrder.id);
           try { localStorage.setItem("fft_guest_active_order_id", confirmedOrder.id); } catch (e) {}
           await syncToFirebase();
-          renderOrders(true);
+          if (adminUnlocked) renderOrders(true);
           renderGuestTracker();
         }
         try { sessionStorage.removeItem(PENDING_STRIPE_KEY); } catch (e) {}
@@ -1380,6 +1463,7 @@
           ...parsed,
           features: { ...state.features, ...(parsed.features || {}) },
           logoDataUrl: parsed.logoDataUrl || "",
+          schedule: migrateSchedule(parsed.schedule),
           menu: migrateMenu(parsed.menu)
         };
       }
@@ -1387,7 +1471,15 @@
 
     initLocationSelectors();
     renderAllViews();
-    if (isTabletMode) showSection("viewKitchen");
+
+    if (isTabletMode) {
+      if (adminUnlocked) {
+        showSection("viewKitchen");
+      } else {
+        showSection("viewShop");
+        requestPin(() => { renderOrders(true); showSection("viewKitchen"); });
+      }
+    }
 
     try {
       const res = await fetchWithTimeout(`${DB_URL}/appState.json`, { cache: "no-store" }, 5000);
@@ -1399,6 +1491,7 @@
             ...remote,
             features: { ...state.features, ...(remote.features || {}) },
             logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
+            schedule: migrateSchedule(remote.schedule || state.schedule),
             menu: migrateMenu(remote.menu || state.menu),
             orders: Array.isArray(remote.orders) ? remote.orders : state.orders
           };
@@ -1431,17 +1524,19 @@
         ...remote,
         features: { ...state.features, ...(remote.features || {}) },
         logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
+        schedule: migrateSchedule(remote.schedule || state.schedule),
         menu: migrateMenu(remote.menu || state.menu),
         orders: incomingOrders
       };
       saveLocal();
+      refreshLocationDropdowns();
       updatePauseUI();
       renderMenu();
       renderGuestTracker();
-      renderOrders();
+      if (adminUnlocked) renderOrders();
 
-      const isKitchenActive = !document.getElementById("viewKitchen").classList.contains("hidden");
-      if (newlyArrived.length > 0 && (isKitchenActive || isTabletMode)) {
+      const isKitchenActive = adminUnlocked && !document.getElementById("viewKitchen").classList.contains("hidden");
+      if (newlyArrived.length > 0 && (isKitchenActive || (isTabletMode && adminUnlocked))) {
         if (!state.features || state.features.soundAlert !== false) playAlertChime();
         const first = newlyArrived[0];
         triggerSystemNotification(`🍔 Neue Bestellung (${first.slot} Uhr)`, `${first.id} · ${first.customerName} (${first.truck})`);
@@ -1561,6 +1656,33 @@
     window.print();
   }
 
+  function refreshLocationDropdowns() {
+    const daySel = document.getElementById("daySelect");
+    const locSel = document.getElementById("locationSelect");
+    if (!daySel || !locSel || !daySel.value) return;
+    const prevId = locSel.value;
+    const sched = state.schedule || DEFAULT_SCHEDULE;
+    const allForDay = sched[Number(daySel.value)] || sched[2] || [];
+    const activeList = allForDay.filter(l => l.truck !== "OFF");
+
+    if (!activeList.length) {
+      locSel.innerHTML = `<option value="" data-truck="">Aktuell kein aktiver Standort an diesem Tag</option>`;
+      document.getElementById("activeTruckInfo").textContent = "Kein aktiver Standort";
+      document.getElementById("activeTruckInfo").style.color = "#ff8787";
+      return;
+    }
+
+    locSel.innerHTML = activeList.map(l => `<option value="${l.id}" data-truck="${l.truck}">${l.label}</option>`).join("");
+    if (prevId && activeList.some(l => l.id === prevId)) {
+      locSel.value = prevId;
+    }
+    const opt = locSel.options[locSel.selectedIndex];
+    const truck = opt ? opt.getAttribute("data-truck") : "Truck 1";
+    const infoEl = document.getElementById("activeTruckInfo");
+    infoEl.textContent = `Zugehörig: ${truck}`;
+    infoEl.style.color = "var(--ral-6018)";
+  }
+
   function initLocationSelectors() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
@@ -1571,22 +1693,13 @@
       { val: 5, text: "Freitag" }
     ];
     const nowDay = new Date().getDay();
-    const defaultDay = SCHEDULE[nowDay] ? nowDay : 2;
+    const sched = state.schedule || DEFAULT_SCHEDULE;
+    const defaultDay = sched[nowDay] ? nowDay : 2;
     daySel.innerHTML = days.map(d => `<option value="${d.val}" ${d.val === defaultDay ? "selected" : ""}>${d.text}</option>`).join("");
 
-    function fillLocs() {
-      const list = SCHEDULE[Number(daySel.value)] || SCHEDULE[2];
-      locSel.innerHTML = list.map(l => `<option value="${l.id}" data-truck="${l.truck}">${l.label}</option>`).join("");
-      updateTruckBanner();
-    }
-    function updateTruckBanner() {
-      const opt = locSel.options[locSel.selectedIndex];
-      const truck = opt ? opt.getAttribute("data-truck") : "Truck 1";
-      document.getElementById("activeTruckInfo").textContent = `Zugehörig: ${truck}`;
-    }
-    daySel.onchange = fillLocs;
-    locSel.onchange = updateTruckBanner;
-    fillLocs();
+    daySel.onchange = refreshLocationDropdowns;
+    locSel.onchange = refreshLocationDropdowns;
+    refreshLocationDropdowns();
   }
 
   function formatEur(val) {
@@ -1937,6 +2050,11 @@
 
   document.getElementById("cartBar").onclick = () => {
     if (state.paused) return alert("Vorbestellungen sind aktuell pausiert.");
+    const locSel = document.getElementById("locationSelect");
+    const locOpt = locSel.options[locSel.selectedIndex];
+    if (!locOpt || !locOpt.getAttribute("data-truck")) {
+      return alert("Bitte wähle einen aktiven Standort & Wochentag aus.");
+    }
     document.getElementById("confirmLocationCheck").checked = false;
     prefillCustomerProfile();
     renderCheckout();
@@ -2012,8 +2130,8 @@
     const locSel = document.getElementById("locationSelect");
     const dayLabel = daySel.options[daySel.selectedIndex].textContent;
     const locOpt = locSel.options[locSel.selectedIndex];
-    const truck = locOpt.getAttribute("data-truck");
-    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt.textContent} (${truck})`;
+    const truck = (locOpt && locOpt.getAttribute("data-truck")) || "Truck 1";
+    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} (${truck})`;
 
     const limit = Number(state.slotLimit || 2);
     const slotGrid = document.getElementById("slotGrid");
@@ -2053,7 +2171,8 @@
     const locSel = document.getElementById("locationSelect");
     const dayLabel = daySel.options[daySel.selectedIndex].textContent;
     const locOpt = locSel.options[locSel.selectedIndex];
-    const truck = locOpt.getAttribute("data-truck");
+    const truck = locOpt ? locOpt.getAttribute("data-truck") : "";
+    if (!truck) return alert("Für diesen Standort ist aktuell kein aktiver Truck zugewiesen.");
     const locationLabel = `${dayLabel} · ${locOpt.textContent}`;
     const total = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
 
@@ -2114,6 +2233,7 @@
   let lastOrdersRenderSig = "";
 
   function renderOrders(forceRebuild = false) {
+    if (!adminUnlocked) return;
     const truckFilter = document.getElementById("kitchenTruckFilter").value;
     const statusFilter = document.getElementById("kitchenStatusFilter").value;
     const list = document.getElementById("ordersList");
@@ -2227,7 +2347,88 @@
   document.getElementById("kitchenTruckFilter").onchange = renderOrders;
   document.getElementById("kitchenStatusFilter").onchange = renderOrders;
 
+  function renderScheduleAdmin() {
+    const container = document.getElementById("adminScheduleList");
+    if (!container) return;
+    const dayNames = { 2: "Dienstag", 3: "Mittwoch", 4: "Donnerstag", 5: "Freitag" };
+    const sched = state.schedule || DEFAULT_SCHEDULE;
+
+    container.innerHTML = [2, 3, 4, 5].map(dayNum => {
+      const items = sched[dayNum] || [];
+      const defItems = DEFAULT_SCHEDULE[dayNum] || [];
+      const rowsHtml = items.map(loc => {
+        const defMatch = defItems.find(d => d.id === loc.id);
+        const isChanged = defMatch && defMatch.truck !== loc.truck;
+        const badgeHtml = isChanged
+          ? `<span class="truck-override-badge">Geändert (Standard: ${escapeHtml(defMatch.truck)})</span>`
+          : "";
+        return `
+          <div class="schedule-slot-row">
+            <div style="flex:1;min-width:210px;">
+              <strong>${escapeHtml(loc.label)}</strong> ${badgeHtml}
+            </div>
+            <div class="row-flex" style="gap:8px;">
+              <select data-sched-day="${dayNum}" data-sched-id="${loc.id}" style="min-width:170px;font-weight:700;">
+                <option value="Truck 1" ${loc.truck === "Truck 1" ? "selected" : ""}>🟢 Foodtruck 1</option>
+                <option value="Truck 2" ${loc.truck === "Truck 2" ? "selected" : ""}>🟡 Foodtruck 2</option>
+                <option value="OFF" ${loc.truck === "OFF" ? "selected" : ""}>⛔ Standort ausgesetzt</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="schedule-day-group">
+          <div class="row-flex" style="justify-content:space-between;margin-bottom:8px;">
+            <div class="schedule-day-title" style="margin-bottom:0;">${dayNames[dayNum]}</div>
+            ${items.length === 2 ? `<button type="button" class="btn btn-sm" data-swap-day="${dayNum}" title="Truck 1 & Truck 2 an diesem Tag tauschen">⇄ Trucks an diesem Tag tauschen</button>` : ""}
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-sched-id]").forEach(sel => {
+      sel.onchange = async () => {
+        const dayNum = Number(sel.getAttribute("data-sched-day"));
+        const id = sel.getAttribute("data-sched-id");
+        const newTruck = sel.value;
+        const target = (state.schedule[dayNum] || []).find(x => x.id === id);
+        if (!target) return;
+        target.truck = newTruck;
+        refreshLocationDropdowns();
+        renderScheduleAdmin();
+        await syncToFirebase();
+      };
+    });
+
+    container.querySelectorAll("[data-swap-day]").forEach(btn => {
+      btn.onclick = async () => {
+        const dayNum = Number(btn.getAttribute("data-swap-day"));
+        const list = state.schedule[dayNum] || [];
+        if (list.length !== 2) return;
+        const tmp = list[0].truck;
+        list[0].truck = list[1].truck;
+        list[1].truck = tmp;
+        refreshLocationDropdowns();
+        renderScheduleAdmin();
+        await syncToFirebase();
+      };
+    });
+  }
+
+  document.getElementById("btnResetScheduleDefaults").onclick = async () => {
+    if (!confirm("Alle Standorte wieder auf den Standard-Tourenplan (Truck 1 & Truck 2) zurücksetzen?")) return;
+    state.schedule = migrateSchedule(null);
+    refreshLocationDropdowns();
+    renderScheduleAdmin();
+    await syncToFirebase();
+  };
+
   function renderAdmin() {
+    if (!adminUnlocked) return;
+    renderScheduleAdmin();
     updatePauseUI();
     const f = state.features || {};
     document.getElementById("toggleSoundAlert").checked = f.soundAlert !== false;
@@ -2374,10 +2575,22 @@
   document.getElementById("closeLegalModal").onclick = () => document.getElementById("legalModal").classList.add("hidden");
 
   function showSection(secId) {
+    if (secId === "viewKitchen" || secId === "viewAdmin") {
+      if (!isTabletMode) return;
+      if (!adminUnlocked) {
+        return requestPin(() => {
+          renderOrders(true);
+          renderAdmin();
+          showSection(secId);
+        });
+      }
+    }
     ["viewShop", "viewKitchen", "viewAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== secId));
     document.getElementById("navShop").classList.toggle("active", secId === "viewShop");
     document.getElementById("navKitchen").classList.toggle("active", secId === "viewKitchen");
     document.getElementById("navAdmin").classList.toggle("active", secId === "viewAdmin");
+    if (secId === "viewKitchen") renderOrders(true);
+    if (secId === "viewAdmin") renderAdmin();
   }
 
   function closePinModal() {
@@ -2386,12 +2599,21 @@
   }
 
   function requestPin(actionFn) {
+    if (!isTabletMode) return;
     if (adminUnlocked) return actionFn();
     pendingAdminAction = actionFn;
     document.getElementById("pinInputMount").innerHTML = `<input type="tel" inputmode="numeric" autocomplete="one-time-code" id="pinInput" maxlength="6" placeholder="PIN" style="width:100%;-webkit-text-security:disc;" />`;
     document.getElementById("pinModal").classList.remove("hidden");
     const inp = document.getElementById("pinInput");
-    if (inp) inp.focus();
+    if (inp) {
+      inp.focus();
+      inp.onkeydown = (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          document.getElementById("confirmPinBtn").click();
+        }
+      };
+    }
   }
 
   document.getElementById("cancelPinBtn").onclick = () => { pendingAdminAction = null; closePinModal(); };
@@ -2399,6 +2621,7 @@
     const val = (document.getElementById("pinInput").value || "").trim();
     if (val === ADMIN_PIN) {
       adminUnlocked = true;
+      try { sessionStorage.setItem(STAFF_UNLOCK_KEY, "1"); } catch (e) {}
       document.getElementById("staffNav").classList.add("visible");
       closePinModal();
       const fn = pendingAdminAction;
@@ -2411,15 +2634,9 @@
 
   document.getElementById("navShop").onclick = () => showSection("viewShop");
   document.getElementById("navKitchen").onclick = () => showSection("viewKitchen");
-  document.getElementById("navAdmin").onclick = () => requestPin(() => { renderAdmin(); showSection("viewAdmin"); });
+  document.getElementById("navAdmin").onclick = () => showSection("viewAdmin");
 
-  let pressTimer = null;
-  const brandTrigger = document.getElementById("brandTrigger");
-  brandTrigger.onpointerdown = () => {
-    pressTimer = setTimeout(() => requestPin(() => { renderAdmin(); showSection("viewAdmin"); }), 3000);
-  };
-  brandTrigger.onpointerup = () => clearTimeout(pressTimer);
-  brandTrigger.onpointerleave = () => clearTimeout(pressTimer);
+
 
   loadInitialState();
 })();
