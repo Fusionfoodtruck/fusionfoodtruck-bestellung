@@ -1637,6 +1637,70 @@
     }
   }
 
+  function buildEposXml(order) {
+    const esc = (s) => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    let body = "";
+    body += `<text smooth="true" font="font_a" width="2" height="2">ABHOLUNG: ${esc(order.slot)} UHR&#10;</text>`;
+    body += `<text width="1" height="1">${esc(order.id)} · ${esc(order.truck)}&#10;</text>`;
+    body += `<text width="1" height="1">Kunde: ${esc(order.customerName)}${order.customerPhone ? ` (${esc(order.customerPhone)})` : ""}&#10;</text>`;
+    body += `<text width="1" height="1">--------------------------------&#10;</text>`;
+
+    (order.items || []).forEach(it => {
+      const qty = Number(it.quantity || 1);
+      body += `<text em="true" width="2" height="1">${qty}x ${esc(it.name)}&#10;</text>`;
+      if (it.removed && it.removed.length) {
+        body += `<text width="1" height="1">  [-] OHNE: ${esc(it.removed.join(", "))}&#10;</text>`;
+      }
+      const extras = [];
+      if (it.extras && it.extras.length) extras.push(it.extras.join(", "));
+      if (it.freeSauce) extras.push(`Sosse: ${it.freeSauce}`);
+      if (it.sauceSwapNote) extras.push(it.sauceSwapNote);
+      if (extras.length) {
+        body += `<text width="1" height="1">  [+] EXTRA: ${esc(extras.join(" · "))}&#10;</text>`;
+      }
+      if (it.isMeal) {
+        const side = it.isChilliCheeseUpgrade ? "CHILLI CHEESE FRIES (+2EUR)" : "Pommes";
+        body += `<text em="true" width="1" height="2">  *** MENUE: ${esc(side)} + ${esc(it.drink)} ***&#10;</text>`;
+      }
+      if (it.customNote) {
+        body += `<text width="1" height="1">  WUNSCH: ${esc(it.customNote)}&#10;</text>`;
+      }
+      body += `<text width="1" height="1">--------------------------------&#10;</text>`;
+    });
+
+    body += `<text em="true" width="1" height="1">STRIPE BEZAHLT (${esc(formatEur(order.total))})&#10;&#10;</text>`;
+    body += `<feed line="3" /><cut type="feed" />`;
+
+    return `<?xml version="1.0" encoding="utf-8"?>` +
+      `<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">` +
+      `<s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}</epos-print></s:Body>` +
+      `</s:Envelope>`;
+  }
+
+  async function sendDirectEpos(ip, xmlPayload) {
+    const urls = [
+      `https://${ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=5000`,
+      `http://${ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=5000`
+    ];
+    for (const url of urls) {
+      try {
+        const res = await fetchWithTimeout(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/xml; charset=utf-8" },
+          body: xmlPayload
+        }, 3500);
+        if (res) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+
   async function printOrderBon(order) {
     if (!order) return;
     const f = state.features || {};
@@ -1656,8 +1720,13 @@
         }, 3000);
         if (res.ok) return;
       } catch (e) {
-        console.warn("Print-Gateway nicht erreichbar, nutze Browser-Druck-Fallback:", e);
+        console.warn("Print-Gateway nicht erreichbar, nutze Direktdruck/Fallback:", e);
       }
+    }
+
+    if (printerIp) {
+      const sent = await sendDirectEpos(printerIp, buildEposXml(order));
+      if (sent) return;
     }
 
     const area = document.getElementById("thermalPrintArea");
