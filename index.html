@@ -512,7 +512,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.36 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.37 Stripe</div>
     </div>
   </div>
 
@@ -625,6 +625,19 @@
         <span>Auto-Bon-Druck (Epson TM-T20III) im Leitstand bei neu eingehender Bestellung auslösen</span>
         <input type="checkbox" id="toggleAutoPrint" />
       </label>
+      <label class="switch-row">
+        <span>Direkten Print-Gateway im Truck-Netz verwenden (umgeht Android-Druckdialog)</span>
+        <input type="checkbox" id="togglePrintGateway" />
+      </label>
+      <div class="row-flex" style="margin-top:8px;margin-bottom:4px;">
+        <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">Print-Gateway URL (im Truck-Netz):
+          <input type="text" id="printGatewayUrlInput" placeholder="http://10.231.137.100:8765/print" style="width:100%;margin-top:4px;" />
+        </label>
+        <label style="width:180px;font-size:0.84rem;color:var(--muted);">Drucker-IP (Port 9100):
+          <input type="text" id="printerIpInput" placeholder="10.231.137.182" style="width:100%;margin-top:4px;" />
+        </label>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway" style="align-self:flex-end;">Druck-Ziel speichern</button>
+      </div>
     </div>
 
     <div class="admin-panel">
@@ -1190,7 +1203,15 @@
     paused: false,
     slotLimit: 2,
     logoDataUrl: "",
-    features: { soundAlert: true, guestTracker: true, guestReply: true, autoPrint: false },
+    features: {
+      soundAlert: true,
+      guestTracker: true,
+      guestReply: true,
+      autoPrint: false,
+      usePrintGateway: false,
+      printGatewayUrl: "http://10.231.137.100:8765/print",
+      printerIp: "10.231.137.182"
+    },
     schedule: migrateSchedule(null),
     menu: migrateMenu(null),
     orders: []
@@ -1616,8 +1637,29 @@
     }
   }
 
-  function printOrderBon(order) {
+  async function printOrderBon(order) {
     if (!order) return;
+    const f = state.features || {};
+    const gatewayUrl = String(f.printGatewayUrl || "").trim();
+    const printerIp = String(f.printerIp || "10.231.137.182").trim();
+
+    if (f.usePrintGateway && gatewayUrl) {
+      try {
+        const res = await fetchWithTimeout(gatewayUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            printerIp,
+            printerPort: 9100,
+            order
+          })
+        }, 3000);
+        if (res.ok) return;
+      } catch (e) {
+        console.warn("Print-Gateway nicht erreichbar, nutze Browser-Druck-Fallback:", e);
+      }
+    }
+
     const area = document.getElementById("thermalPrintArea");
     if (!area) return;
     const itemsLines = (order.items || []).map(it => {
@@ -2434,6 +2476,9 @@
     document.getElementById("toggleSoundAlert").checked = f.soundAlert !== false;
     document.getElementById("toggleGuestTracker").checked = f.guestTracker !== false;
     document.getElementById("toggleAutoPrint").checked = Boolean(f.autoPrint);
+    document.getElementById("togglePrintGateway").checked = Boolean(f.usePrintGateway);
+    document.getElementById("printGatewayUrlInput").value = f.printGatewayUrl || "http://10.231.137.100:8765/print";
+    document.getElementById("printerIpInput").value = f.printerIp || "10.231.137.182";
     document.getElementById("adminSlotLimit").value = state.slotLimit || 2;
     const sp = state.menu.find(m => m.id === "special");
     if (sp) {
@@ -2543,6 +2588,19 @@
   bindFeatureSwitch("toggleSoundAlert", "soundAlert");
   bindFeatureSwitch("toggleGuestTracker", "guestTracker");
   bindFeatureSwitch("toggleAutoPrint", "autoPrint");
+  bindFeatureSwitch("togglePrintGateway", "usePrintGateway");
+
+  document.getElementById("btnSavePrintGateway").onclick = async () => {
+    const gwUrl = document.getElementById("printGatewayUrlInput").value.trim();
+    const prIp = document.getElementById("printerIpInput").value.trim();
+    state.features = {
+      ...(state.features || {}),
+      printGatewayUrl: gwUrl || "http://10.231.137.100:8765/print",
+      printerIp: prIp || "10.231.137.182"
+    };
+    await syncToFirebase();
+    alert("Print-Gateway-Einstellungen gespeichert.");
+  };
 
   document.getElementById("logoFileInput").onchange = (e) => {
     const file = e.target.files && e.target.files[0];
@@ -2635,8 +2693,6 @@
   document.getElementById("navShop").onclick = () => showSection("viewShop");
   document.getElementById("navKitchen").onclick = () => showSection("viewKitchen");
   document.getElementById("navAdmin").onclick = () => showSection("viewAdmin");
-
-
 
   loadInitialState();
 })();
