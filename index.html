@@ -871,7 +871,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.57 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.58 Stripe</div>
     </div>
   </div>
 
@@ -944,7 +944,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.57</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.58</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -981,7 +981,7 @@
 
   <section id="viewAdmin" class="hidden">
     <div class="row-flex" style="justify-content:space-between;margin-bottom:14px;">
-      <h2 class="font-display" style="margin:0;font-size:1.5rem;">ADMIN & QR (PIN 17051705)</h2>
+      <h2 class="font-display" style="margin:0;font-size:1.5rem;">ADMIN & QR (TEAM-BEREICH)</h2>
       <div class="row-flex" style="gap:6px;">
         <button type="button" class="btn btn-sm" id="btnExpandAllAdmin">Alle aufklappen</button>
         <button type="button" class="btn btn-sm" id="btnCollapseAllAdmin">Alle zuklappen</button>
@@ -1434,7 +1434,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.57</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.58</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1459,14 +1459,13 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.57";
+  const APP_VERSION = "3.58";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
-    "Neu: Truck-spezifischer Not-Aus – Truck 1 und Truck 2 können jetzt unabhängig voneinander gesperrt und wieder freigegeben werden.",
-    "Neu: Genereller Ein-/Aus-Schalter für die gesamte App im Admin-Bereich inkl. frei editierbarem Offline-Hinweistext für Kunden.",
-    "Standard-Tourenplan & Zeitfenster: Truck 1 (Di Königsbronn, Do Heidenheim 11–13 Uhr, Fr Aalen), Truck 2 (Di Aalen, Mi Oberkochen, Do Neresheim, Fr Nattheim, CMT Stuttgart 11–20 Uhr)."
+    "Neu: Serverseitige PIN-Prüfung über Netlify – die Team-PIN steht nicht mehr im öffentlichen Quellcode der Webseite.",
+    "Truck-spezifischer Not-Aus – Truck 1 und Truck 2 lassen sich unabhängig voneinander sperren und freigeben.",
+    "Genereller Ein-/Aus-Schalter für die gesamte App im Admin-Bereich inkl. eigenem Offline-Hinweistext."
   ];
-  const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
   const STORAGE_KEY = "fft_state_v3_36_stripe";
@@ -4576,18 +4575,42 @@
   }
 
   document.getElementById("cancelPinBtn").onclick = () => { pendingAdminAction = null; closePinModal(); };
-  document.getElementById("confirmPinBtn").onclick = () => {
-    const val = (document.getElementById("pinInput").value || "").trim();
-    if (val === ADMIN_PIN) {
-      adminUnlocked = true;
-      try { sessionStorage.setItem(STAFF_UNLOCK_KEY, "1"); } catch (e) {}
-      document.getElementById("staffNav").classList.add("visible");
-      closePinModal();
-      const fn = pendingAdminAction;
-      pendingAdminAction = null;
-      if (fn) fn();
-    } else {
-      alert("Falsche PIN.");
+  document.getElementById("confirmPinBtn").onclick = async () => {
+    const btn = document.getElementById("confirmPinBtn");
+    const inp = document.getElementById("pinInput");
+    const val = (inp ? inp.value : "").trim();
+    if (!val) {
+      alert("Bitte PIN eingeben.");
+      return;
+    }
+    btn.disabled = true;
+    const oldTxt = btn.textContent;
+    btn.textContent = "Prüfe...";
+    try {
+      const res = await fetchWithTimeout("/.netlify/functions/verify-pin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: val })
+      }, 8000);
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (res.ok && data && data.valid === true) {
+        adminUnlocked = true;
+        try { sessionStorage.setItem(STAFF_UNLOCK_KEY, "1"); } catch (e) {}
+        document.getElementById("staffNav").classList.add("visible");
+        closePinModal();
+        const fn = pendingAdminAction;
+        pendingAdminAction = null;
+        if (fn) fn();
+      } else {
+        alert((data && data.error) || "Falsche PIN.");
+        if (inp) { inp.value = ""; inp.focus(); }
+      }
+    } catch (e) {
+      alert("PIN-Prüfung fehlgeschlagen. Bitte Internetverbindung prüfen oder kurz warten.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
     }
   };
 
