@@ -860,7 +860,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.54 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.56 Stripe</div>
     </div>
   </div>
 
@@ -932,7 +932,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.54</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.56</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -1032,7 +1032,7 @@
             <input type="time" id="cmtStartTimeInput" value="11:00" style="margin-left:4px;" />
           </label>
           <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Bis:
-            <input type="time" id="cmtEndTimeInput" value="18:00" style="margin-left:4px;" />
+            <input type="time" id="cmtEndTimeInput" value="20:00" style="margin-left:4px;" />
           </label>
           <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Liefergebühr (€, 0 = kostenlos):
             <input type="number" id="cmtDeliveryFeeInput" min="0" step="0.50" value="0.00" style="width:92px;margin-left:4px;" />
@@ -1403,7 +1403,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.54</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.56</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1428,12 +1428,12 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.54";
+  const APP_VERSION = "3.56";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
-    "Neu: Jederzeit weiter einkaufen – im Warenkorb gibt es jetzt oben & unten deutliche „Weiter einkaufen / Artikel hinzufügen“-Buttons.",
-    "Warenkorb-Sicherung bis zum Zahlungsabschluss: Auch nach einem Abbruch bei Stripe oder Neuladen bleiben alle Artikel erhalten, damit nichts verloren geht.",
-    "CMT Messe-Modus: Liefergebühr & „Kostenlos ab (€)“-Betrag frei einstellbar."
+    "Neu: Standard-Tourenplan angepasst – Truck 1 (Di Königsbronn, Do Heidenheim, Fr Aalen), Truck 2 (Di Aalen, Mi Oberkochen, Do Neresheim, Fr Nattheim, CMT Stuttgart immer Truck 2).",
+    "Standard-Zeitfenster: reguläre Standorte 11:00–19:00 Uhr, Heidenheim 11:00–13:00 Uhr, Stuttgart (CMT Messe) 11:00–20:00 Uhr.",
+    "Jederzeit weiter einkaufen – im Warenkorb gibt es oben & unten deutliche „Weiter einkaufen“-Buttons inkl. Warenkorb-Sicherung."
   ];
   const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
@@ -1499,20 +1499,19 @@
 
   const DEFAULT_SCHEDULE = {
     2: [
-      { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
-      { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
+      { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1", startTime: "11:00", endTime: "19:00" },
+      { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "19:00" }
     ],
     3: [
-      { id: "mi-oberkochen", label: "Oberkochen — Edeka", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
-      { id: "mi-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
+      { id: "mi-oberkochen", label: "Oberkochen — Edeka", truck: "Truck 2", startTime: "11:00", endTime: "19:00" }
     ],
     4: [
-      { id: "do-neresheim", label: "Neresheim — Härtsfeldcenter", truck: "Truck 2", startTime: "11:00", endTime: "18:00" },
-      { id: "do-heidenheim", label: "Heidenheim — HZ-Pressehaus", truck: "Truck 1", startTime: "11:00", endTime: "13:00" }
+      { id: "do-heidenheim", label: "Heidenheim — HZ-Pressehaus", truck: "Truck 1", startTime: "11:00", endTime: "13:00" },
+      { id: "do-neresheim", label: "Neresheim — Härtsfeldcenter", truck: "Truck 2", startTime: "11:00", endTime: "19:00" }
     ],
     5: [
-      { id: "fr-nattheim", label: "Nattheim — Kirchplatz", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
-      { id: "fr-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
+      { id: "fr-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 1", startTime: "11:00", endTime: "19:00" },
+      { id: "fr-nattheim", label: "Nattheim — Kirchplatz", truck: "Truck 2", startTime: "11:00", endTime: "19:00" }
     ]
   };
 
@@ -1778,7 +1777,7 @@
     label: "Stuttgart — CMT Messe",
     truck: "Truck 2",
     startTime: "11:00",
-    endTime: "18:00",
+    endTime: "20:00",
     deliveryFee: 0.00,
     freeDeliveryFrom: 0.00,
     deliveryPaused: false,
@@ -2763,7 +2762,7 @@
         label: cmt.label || "Stuttgart — CMT Messe",
         truck: "Truck 2",
         startTime: cmt.startTime || "11:00",
-        endTime: cmt.endTime || "18:00",
+        endTime: cmt.endTime || "20:00",
         isCmt: true
       });
     }
@@ -2852,7 +2851,7 @@
     const truck = opt ? opt.getAttribute("data-truck") : "Truck 1";
     const locObj = activeList.find(l => l.id === locSel.value) || activeList[0];
     const startT = (locObj && locObj.startTime) || "11:00";
-    const endT = (locObj && locObj.endTime) || "18:00";
+    const endT = (locObj && locObj.endTime) || "19:00";
     const infoEl = document.getElementById("activeTruckInfo");
     if (locObj && locObj.isCmt) {
       const delSt = getCmtDeliveryStatus(Number(daySel.value), "");
@@ -3356,7 +3355,7 @@
 
   function buildSlots(locObj, selectedDayNum) {
     const startMin = parseTimeToMinutes(locObj && locObj.startTime, 11 * 60);
-    const endMin = parseTimeToMinutes(locObj && locObj.endTime, 18 * 60);
+    const endMin = parseTimeToMinutes(locObj && locObj.endTime, 19 * 60);
     if (endMin < startMin) return [];
 
     let minAllowed = startMin;
@@ -3433,7 +3432,7 @@
     const locObj = getSelectedLocationObj();
     const truck = (locOpt && locOpt.getAttribute("data-truck")) || "Truck 1";
     const startT = (locObj && locObj.startTime) || "11:00";
-    const endT = (locObj && locObj.endTime) || "18:00";
+    const endT = (locObj && locObj.endTime) || "19:00";
 
     const limit = Number(state.slotLimit || 2);
     const slotGrid = document.getElementById("slotGrid");
@@ -3815,7 +3814,7 @@
       const rowsHtml = items.map(loc => {
         const defMatch = defItems.find(d => d.id === loc.id);
         const startT = loc.startTime || (defMatch && defMatch.startTime) || "11:00";
-        const endT = loc.endTime || (defMatch && defMatch.endTime) || "18:00";
+        const endT = loc.endTime || (defMatch && defMatch.endTime) || "19:00";
         const isChanged = defMatch && (defMatch.truck !== loc.truck || defMatch.startTime !== startT || defMatch.endTime !== endT);
         const badgeHtml = isChanged
           ? `<span class="truck-override-badge">Geändert</span>`
@@ -4020,7 +4019,7 @@
     if (!enEl || !daysWrap) return;
     enEl.checked = cmt.enabled;
     stEl.value = cmt.startTime || "11:00";
-    endEl.value = cmt.endTime || "18:00";
+    endEl.value = cmt.endTime || "20:00";
     feeEl.value = Number(cmt.deliveryFee || 0).toFixed(2);
     if (freeFromEl) freeFromEl.value = Number(cmt.freeDeliveryFrom || 0).toFixed(2);
     pauseEl.checked = cmt.deliveryPaused;
