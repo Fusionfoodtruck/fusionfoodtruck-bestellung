@@ -603,6 +603,97 @@
     }
   }
 
+
+  /* Header Warenkorb-Button (immer sichtbar beim Scrollen) */
+  .header-cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.84rem;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+  .header-cart-btn:hover {
+    border-color: var(--ral-6018);
+  }
+  .header-cart-btn.has-items {
+    background: var(--ral-6018);
+    border-color: var(--ral-6018);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(97, 153, 26, 0.35);
+  }
+  .header-cart-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-cart-btn.has-items .header-cart-badge {
+    background: #0f1110;
+    color: #fff;
+  }
+
+  /* Letzte Bestellungen (Schnell-Vorschlag) */
+  .recent-orders-box {
+    background: var(--surface);
+    border: 1px solid rgba(97, 153, 26, 0.45);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .recent-order-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* PWA Schritt-für-Schritt-Anleitung */
+  .pwa-step-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+  .pwa-step-box.highlight {
+    border-color: var(--ral-6018);
+    background: linear-gradient(145deg, rgba(97, 153, 26, 0.14), var(--surface-2) 70%);
+  }
+  .pwa-step-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .pwa-step-list li {
+    margin-bottom: 6px;
+  }
+
   @media (max-width: 720px) {
     header.topbar { padding: 8px 12px; }
     .brand-title { font-size: 0.95rem; }
@@ -617,12 +708,20 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.46 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.48 Stripe</div>
     </div>
   </div>
 
   <div class="row-flex">
     <span class="sync-pill" id="syncStatus"><span class="dot-local" id="syncDot"></span><span id="syncText">Lokal</span></span>
+    <button type="button" class="header-cart-btn" id="headerCartBtn" title="Warenkorb öffnen" aria-label="Warenkorb öffnen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="header-cart-badge" id="headerCartBadge">0</span>
+    </button>
     <nav class="staff-nav" id="staffNav">
       <button class="btn active" id="navShop">Speisekarte</button>
       <button class="btn" id="navKitchen">Leitstand</button>
@@ -650,6 +749,8 @@
       </div>
     </div>
 
+    <div id="recentOrdersBox" class="recent-orders-box hidden"></div>
+
     <div class="loc-bar">
       <div>
         <div style="font-size:0.76rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Standort & Truck wählen</div>
@@ -666,6 +767,8 @@
     <footer class="legal-footer">
       <div>Alle Burger mit Rinderpatty werden frisch gesmashed · Allergene & Zusatzstoffe gerne auf Anfrage am Truck.</div>
       <div class="row-flex">
+        <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
+        <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
         <a id="openPrivacyBtn">Datenschutz</a>
@@ -699,7 +802,7 @@
 
   <section id="viewAdmin" class="hidden">
     <div class="row-flex" style="justify-content:space-between;margin-bottom:14px;">
-      <h2 class="font-display" style="margin:0;font-size:1.5rem;">ADMIN & QR (PIN 1705)</h2>
+      <h2 class="font-display" style="margin:0;font-size:1.5rem;">ADMIN & QR (PIN 17051705)</h2>
       <div class="row-flex" style="gap:6px;">
         <button type="button" class="btn btn-sm" id="btnExpandAllAdmin">Alle aufklappen</button>
         <button type="button" class="btn btn-sm" id="btnCollapseAllAdmin">Alle zuklappen</button>
@@ -999,10 +1102,42 @@
   </div>
 </div>
 
+<div class="modal-backdrop hidden" id="pwaGuideModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;">📲 Als App auf dem Home-Bildschirm speichern</h3>
+      <button type="button" class="btn btn-sm" id="closePwaGuideModal">✕</button>
+    </div>
+    <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+      So hast du die FusionFoodTruck-App immer direkt als Icon auf deinem Smartphone – ohne App Store und mit schneller Vorbestellung.
+    </p>
+    <div id="pwaGuideIos" class="pwa-step-box">
+      <div style="font-weight:800;font-size:0.94rem;color:#fff;">🍎 iPhone & iPad (Safari)</div>
+      <ol class="pwa-step-list">
+        <li>Öffne diese Seite in <strong>Safari</strong>.</li>
+        <li>Tippe unten (oder oben) in der Leiste auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben <strong>⬆️</strong>).</li>
+        <li>Scrolle im Menü etwas nach unten und tippe auf <strong>„Zum Home-Bildschirm“</strong> (<strong>➕</strong>).</li>
+        <li>Tippe oben rechts auf <strong>„Hinzufügen“</strong> – fertig!</li>
+      </ol>
+    </div>
+    <div id="pwaGuideAndroid" class="pwa-step-box">
+      <div style="font-weight:800;font-size:0.94rem;color:#fff;">🤖 Android (Chrome)</div>
+      <ol class="pwa-step-list">
+        <li>Tippe oben rechts im Browser auf das <strong>Drei-Punkte-Menü</strong> (<strong>⋮</strong>).</li>
+        <li>Wähle <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.</li>
+        <li>Bestätige mit <strong>„Installieren“</strong> bzw. <strong>„Hinzufügen“</strong> – fertig!</li>
+      </ol>
+    </div>
+    <div class="row-flex" style="justify-content:flex-end;margin-top:10px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnClosePwaGuideOk">Verstanden</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop hidden" id="pinModal">
   <div class="modal" style="max-width:360px;">
     <h3 id="pinModalTitle" style="margin-top:0;">Team-Zugang (PIN)</h3>
-    <p style="font-size:0.85rem;color:var(--muted);">Bitte 4-stellige PIN eingeben (Leitstand & Admin).</p>
+    <p style="font-size:0.85rem;color:var(--muted);">Bitte 8-stellige PIN eingeben (Leitstand & Admin).</p>
     <div id="pinInputMount" style="margin-bottom:12px;"></div>
     <div class="row-flex" style="justify-content:flex-end;">
       <button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button>
@@ -1013,7 +1148,7 @@
 
 <script>
 (function () {
-  const ADMIN_PIN = "1705";
+  const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
   const STORAGE_KEY = "fft_state_v3_36_stripe";
@@ -1468,7 +1603,25 @@
     return chimeWavDataUrl;
   }
 
+  function isKitchenAudioAllowed() {
+    return Boolean(isTabletMode && adminUnlocked && (!state.features || state.features.soundAlert !== false));
+  }
+
+  function stopAudioKeepAlive() {
+    try {
+      if (keepAliveAudioEl) {
+        keepAliveAudioEl.pause();
+        keepAliveAudioEl.src = "";
+        keepAliveAudioEl = null;
+      }
+    } catch (e) {}
+  }
+
   function startAudioKeepAlive() {
+    // Niemals bei Kunden / auf dem iPhone-Sperrbildschirm starten (verhindert leeren "Now Playing"-Player)
+    if (!isKitchenAudioAllowed()) return;
+    const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIosDevice) return;
     try {
       if (!keepAliveAudioEl) {
         const silentBuf = new Float32Array(22050);
@@ -1499,6 +1652,7 @@
   }
 
   function unlockAndGetAudioCtx() {
+    if (!isKitchenAudioAllowed()) return null;
     startAudioKeepAlive();
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
@@ -1508,6 +1662,7 @@
   }
 
   function playAlertChime() {
+    if (!isKitchenAudioAllowed()) return;
     startAudioKeepAlive();
     try {
       const a = new Audio(getChimeWavUrl());
@@ -1517,6 +1672,7 @@
   }
 
   document.addEventListener("pointerdown", () => {
+    if (!isKitchenAudioAllowed()) return;
     unlockAndGetAudioCtx();
     const isKitchenVisible = adminUnlocked && !document.getElementById("viewKitchen").classList.contains("hidden");
     if (isKitchenVisible || (isTabletMode && adminUnlocked)) requestSystemNotificationPermission();
@@ -1592,6 +1748,176 @@
     }
   }
 
+
+  const RECENT_ORDERS_KEY = "fft_recent_orders_v1";
+
+  function loadRecentOrders() {
+    try {
+      const raw = localStorage.getItem(RECENT_ORDERS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecentOrder(order) {
+    if (!order || !Array.isArray(order.items) || !order.items.length) return;
+    try {
+      const existing = loadRecentOrders().filter(o => o && o.id !== order.id);
+      const entry = {
+        id: order.id,
+        createdAt: order.createdAt || new Date().toISOString(),
+        location: order.location || "",
+        total: Number(order.total || 0),
+        items: order.items.map(it => ({ ...it }))
+      };
+      existing.unshift(entry);
+      localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(existing.slice(0, 3)));
+    } catch (e) {}
+  }
+
+  function resolveRecentOrderWithCurrentMenu(savedOrder) {
+    const validItems = [];
+    const unavailableNames = [];
+    let currentTotal = 0;
+
+    (savedOrder.items || []).forEach(savedItem => {
+      const menuItem = (state.menu || []).find(m =>
+        (savedItem.menuId && m.id === savedItem.menuId) ||
+        (m.name && savedItem.name && m.name.toLowerCase() === savedItem.name.toLowerCase())
+      );
+      if (!menuItem) {
+        unavailableNames.push(savedItem.name || "Unbekannter Artikel");
+        return;
+      }
+
+      const allowedSet = new Set(menuItem.allowedExtras || []);
+      const validExtras = (savedItem.extras || []).filter(exName => allowedSet.has(exName));
+      const extrasSum = validExtras.reduce((sum, exName) => {
+        const found = DEFAULT_EXTRAS.find(e => e.name === exName);
+        return sum + (found ? Number(found.price || 0) : 0);
+      }, 0);
+
+      let swapPrice = 0;
+      let validSwapNote = "";
+      if (savedItem.sauceSwapNote && menuItem.sauceSwap) {
+        validSwapNote = savedItem.sauceSwapNote;
+        swapPrice = Number(menuItem.sauceSwap.price || 0);
+      }
+
+      const isMeal = Boolean(savedItem.isMeal && menuItem.canBeMeal);
+      const isCcf = Boolean(isMeal && savedItem.isChilliCheeseUpgrade);
+      const mealAdd = isMeal ? (5.0 + (isCcf ? 2.0 : 0.0)) : 0;
+      const unitPrice = Number(menuItem.price || 0) + extrasSum + swapPrice + mealAdd;
+      const qty = Math.max(1, Number(savedItem.quantity || 1));
+
+      currentTotal += unitPrice * qty;
+      validItems.push({
+        id: `${menuItem.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        menuId: menuItem.id,
+        name: menuItem.name,
+        quantity: qty,
+        unitPrice,
+        removed: Array.isArray(savedItem.removed) ? [...savedItem.removed] : [],
+        extras: validExtras,
+        freeSauce: menuItem.hasFreeSauce ? (savedItem.freeSauce || FREE_SAUCE_CHOICES[0]) : "",
+        sauceSwapNote: validSwapNote,
+        customNote: savedItem.customNote || "",
+        isMeal,
+        isChilliCheeseUpgrade: isCcf,
+        drink: isMeal ? (savedItem.drink || DRINK_OPTIONS[0]) : ""
+      });
+    });
+
+    return { validItems, unavailableNames, currentTotal };
+  }
+
+  function renderRecentOrders() {
+    const box = document.getElementById("recentOrdersBox");
+    if (!box) return;
+    if (isTabletMode) {
+      box.classList.add("hidden");
+      return;
+    }
+    const recent = loadRecentOrders();
+    if (!recent.length) {
+      box.classList.add("hidden");
+      return;
+    }
+
+    const cardsHtml = recent.map((ord, idx) => {
+      const resolved = resolveRecentOrderWithCurrentMenu(ord);
+      const dateStr = ord.createdAt
+        ? new Date(ord.createdAt).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })
+        : "";
+      const summaryLines = (ord.items || []).map(it => `${Number(it.quantity || 1)}× ${escapeHtml(it.name)}`).join(", ");
+      const priceDiff = Math.abs(resolved.currentTotal - Number(ord.total || 0)) > 0.009;
+      const warnParts = [];
+      if (resolved.unavailableNames.length) {
+        warnParts.push(`Nicht mehr verfügbar: ${escapeHtml(resolved.unavailableNames.join(", "))}`);
+      }
+      if (priceDiff && resolved.validItems.length) {
+        warnParts.push(`Aktueller Preis: ${formatEur(resolved.currentTotal)}`);
+      }
+
+      return `
+        <div class="recent-order-item">
+          <div style="flex:1;min-width:210px;">
+            <div style="font-size:0.76rem;color:var(--muted);font-weight:700;">${dateStr ? `${dateStr} · ` : ""}${escapeHtml(ord.id)}</div>
+            <div style="font-size:0.88rem;font-weight:700;color:#fff;margin-top:2px;">${summaryLines}</div>
+            ${warnParts.length ? `<div style="font-size:0.76rem;color:var(--accent);margin-top:3px;">${warnParts.join(" · ")}</div>` : ""}
+          </div>
+          <div class="row-flex" style="gap:8px;">
+            <strong style="font-size:0.9rem;">${formatEur(resolved.currentTotal)}</strong>
+            <button type="button" class="btn btn-primary btn-sm" data-reorder-idx="${idx}" ${resolved.validItems.length ? "" : "disabled"}>
+              ${resolved.validItems.length ? "Nochmal bestellen" : "Nicht verfügbar"}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="row-flex" style="justify-content:space-between;">
+        <div>
+          <div style="font-weight:800;font-size:0.94rem;color:#fff;">🔁 Deine letzten Bestellungen</div>
+          <div style="font-size:0.76rem;color:var(--muted);">Direkt mit aktuellen Preisen in den Warenkorb übernehmen.</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnClearRecentOrders" title="Verlauf löschen">Verlauf löschen</button>
+      </div>
+      ${cardsHtml}
+    `;
+    box.classList.remove("hidden");
+
+    const clearBtn = document.getElementById("btnClearRecentOrders");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        try { localStorage.removeItem(RECENT_ORDERS_KEY); } catch (e) {}
+        box.classList.add("hidden");
+      };
+    }
+
+    box.querySelectorAll("[data-reorder-idx]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.paused) return alert("Vorbestellungen sind aktuell pausiert.");
+        const idx = Number(btn.getAttribute("data-reorder-idx"));
+        const ord = recent[idx];
+        if (!ord) return;
+        const resolved = resolveRecentOrderWithCurrentMenu(ord);
+        if (!resolved.validItems.length) {
+          return alert("Leider sind die Artikel dieser Bestellung aktuell nicht mehr auf der Speisekarte.");
+        }
+        resolved.validItems.forEach(it => cart.push(it));
+        updateCartBar();
+        if (resolved.unavailableNames.length) {
+          alert(`Hinweis: Folgende Artikel sind nicht mehr verfügbar und wurden übersprungen: ${resolved.unavailableNames.join(", ")}`);
+        }
+        openCheckoutModal();
+      };
+    });
+  }
+
   function renderAllViews() {
     (state.orders || []).forEach(o => knownOrderIds.add(o.id));
     applyBonFontScale();
@@ -1600,6 +1926,7 @@
     updatePauseUI();
     renderMenu();
     renderGuestTracker();
+    renderRecentOrders();
     if (adminUnlocked) {
       renderOrders();
       renderAdmin();
@@ -1651,6 +1978,8 @@
           state.orders.unshift(confirmedOrder);
           knownOrderIds.add(confirmedOrder.id);
           try { localStorage.setItem("fft_guest_active_order_id", confirmedOrder.id); } catch (e) {}
+          saveRecentOrder(confirmedOrder);
+          renderRecentOrders();
           await syncToFirebase();
           if (adminUnlocked) renderOrders(true);
           renderGuestTracker();
@@ -2184,6 +2513,7 @@
     const allowNote = activeCustomItem.item.category !== "Saucen & Dips" && activeCustomItem.item.category !== "Getränke";
     cart.push({
       id: `${activeCustomItem.item.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      menuId: activeCustomItem.item.id,
       name: activeCustomItem.item.name,
       quantity: Number(activeCustomItem.quantity || 1),
       unitPrice,
@@ -2203,11 +2533,17 @@
 
   function updateCartBar() {
     const bar = document.getElementById("cartBar");
+    const headerBtn = document.getElementById("headerCartBtn");
+    const headerBadge = document.getElementById("headerCartBadge");
+    const totalCount = cart.reduce((acc, c) => acc + Number(c.quantity || 1), 0);
+
+    if (headerBadge) headerBadge.textContent = String(totalCount);
+    if (headerBtn) headerBtn.classList.toggle("has-items", totalCount > 0);
+
     if (!cart.length) {
       bar.classList.add("hidden");
       return;
     }
-    const totalCount = cart.reduce((acc, c) => acc + Number(c.quantity || 1), 0);
     const sum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
     document.getElementById("cartSummaryText").textContent = `${totalCount} Artikel · ${formatEur(sum)}`;
     bar.classList.remove("hidden");
@@ -2268,12 +2604,34 @@
     }
   }
 
+  function openPwaGuideModal() {
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const iosBox = document.getElementById("pwaGuideIos");
+    const androidBox = document.getElementById("pwaGuideAndroid");
+    if (iosBox) iosBox.classList.toggle("highlight", isIos);
+    if (androidBox) androidBox.classList.toggle("highlight", !isIos);
+    document.getElementById("pwaGuideModal").classList.remove("hidden");
+  }
+
+  document.getElementById("closePwaGuideModal").onclick = () => document.getElementById("pwaGuideModal").classList.add("hidden");
+  document.getElementById("btnClosePwaGuideOk").onclick = () => document.getElementById("pwaGuideModal").classList.add("hidden");
+  const pwaFooterBtn = document.getElementById("openPwaGuideFooterBtn");
+  if (pwaFooterBtn) pwaFooterBtn.onclick = openPwaGuideModal;
+
   function initPwaSupport() {
     applyPwaIcons();
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     const dismissed = localStorage.getItem("fft_pwa_banner_dismissed") === "1";
     const banner = document.getElementById("pwaInstallBanner");
     const installBtn = document.getElementById("btnTriggerPwaInstall");
+    const hintEl = document.getElementById("pwaInstallHint");
+
+    if (isIos && installBtn) {
+      installBtn.textContent = "Anleitung (iPhone)";
+      if (hintEl) hintEl.textContent = "In Safari auf Teilen (⬆️) → „Zum Home-Bildschirm“ → „Hinzufügen“ tippen.";
+    }
+
     if (isStandalone || isTabletMode) return;
     let deferredPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -2291,7 +2649,7 @@
           await deferredPrompt.userChoice;
           deferredPrompt = null;
         } else {
-          alert("Über das Browser-Menü „Zum Startbildschirm / Home-Bildschirm hinzufügen“ speichern.");
+          openPwaGuideModal();
         }
       };
     }
@@ -2302,8 +2660,11 @@
   }
   initPwaSupport();
 
-  document.getElementById("cartBar").onclick = () => {
+  function openCheckoutModal() {
     if (state.paused) return alert("Vorbestellungen sind aktuell pausiert.");
+    if (!cart.length) {
+      return alert("Dein Warenkorb ist noch leer. Wähle einfach einen Burger oder ein Getränk aus der Speisekarte aus.");
+    }
     const locSel = document.getElementById("locationSelect");
     const locOpt = locSel.options[locSel.selectedIndex];
     if (!locOpt || !locOpt.getAttribute("data-truck")) {
@@ -2313,7 +2674,10 @@
     prefillCustomerProfile();
     renderCheckout();
     document.getElementById("checkoutModal").classList.remove("hidden");
-  };
+  }
+
+  document.getElementById("cartBar").onclick = openCheckoutModal;
+  document.getElementById("headerCartBtn").onclick = openCheckoutModal;
 
   document.getElementById("closeCheckoutModal").onclick = () => document.getElementById("checkoutModal").classList.add("hidden");
 
@@ -2809,6 +3173,7 @@
     if (!el) return;
     el.onchange = async () => {
       state.features = { ...(state.features || {}), [featureKey]: el.checked };
+      if (featureKey === "soundAlert" && !el.checked) stopAudioKeepAlive();
       renderGuestTracker();
       renderOrders();
       await syncToFirebase();
@@ -2910,7 +3275,7 @@
     if (!isTabletMode) return;
     if (adminUnlocked) return actionFn();
     pendingAdminAction = actionFn;
-    document.getElementById("pinInputMount").innerHTML = `<input type="tel" inputmode="numeric" autocomplete="one-time-code" id="pinInput" maxlength="6" placeholder="PIN" style="width:100%;-webkit-text-security:disc;" />`;
+    document.getElementById("pinInputMount").innerHTML = `<input type="tel" inputmode="numeric" autocomplete="one-time-code" id="pinInput" maxlength="8" placeholder="PIN" style="width:100%;-webkit-text-security:disc;" />`;
     document.getElementById("pinModal").classList.remove("hidden");
     const inp = document.getElementById("pinInput");
     if (inp) {
