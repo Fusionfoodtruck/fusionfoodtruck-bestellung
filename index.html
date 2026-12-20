@@ -694,6 +694,69 @@
     margin-bottom: 6px;
   }
 
+
+  /* Ausverkauft-Zustand */
+  .card.sold-out-card {
+    opacity: 0.55;
+    border-color: rgba(224, 72, 60, 0.45);
+  }
+  .badge-soldout {
+    display: inline-block;
+    background: rgba(224, 72, 60, 0.22);
+    border: 1px solid var(--danger);
+    color: #ff9991;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+  input[type="time"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  input[type="time"]:focus {
+    outline: none;
+    border-color: var(--ral-6018);
+  }
+
+  /* Update-Banner (neue App-Version verfügbar) */
+  .update-banner {
+    background: linear-gradient(145deg, rgba(97, 153, 26, 0.28), var(--surface) 75%);
+    border: 2px solid var(--ral-6018);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .changelog-list {
+    margin: 10px 0 14px;
+    padding-left: 20px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .changelog-list li {
+    margin-bottom: 7px;
+  }
+
   @media (max-width: 720px) {
     header.topbar { padding: 8px 12px; }
     .brand-title { font-size: 0.95rem; }
@@ -708,7 +771,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.48 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.49 Stripe</div>
     </div>
   </div>
 
@@ -731,6 +794,17 @@
 </header>
 
 <main class="container">
+  <div id="updateAvailableBanner" class="update-banner hidden">
+    <div style="flex:1;min-width:210px;">
+      <div style="font-weight:800;font-size:0.94rem;color:#fff;" id="updateBannerTitle">🔄 Neue App-Version verfügbar!</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Tippe auf „Jetzt aktualisieren“, um die neuesten Funktionen und Preise zu laden.</div>
+    </div>
+    <div class="row-flex" style="gap:6px;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnReloadNewVersion">Jetzt aktualisieren</button>
+      <button type="button" class="btn btn-sm" id="btnDismissUpdateBanner" title="Später">✕</button>
+    </div>
+  </div>
+
   <section id="viewShop">
     <div id="pauseBanner" class="pause-banner hidden">
       🛑 NOT-AUS AKTIV: Aktuell ist vor Ort am Truck extrem viel los – Online-Vorbestellungen sind vorübergehend gestoppt! Bitte versuche es später nochmal oder komm direkt an den Truck.
@@ -768,6 +842,8 @@
       <div>Alle Burger mit Rinderpatty werden frisch gesmashed · Allergene & Zusatzstoffe gerne auf Anfrage am Truck.</div>
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
+        <span>·</span>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.49</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -1134,6 +1210,20 @@
   </div>
 </div>
 
+<div class="modal-backdrop hidden" id="changelogModal">
+  <div class="modal" style="max-width:480px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.49</h3>
+      <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
+    </div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
+    <ul class="changelog-list" id="changelogModalList"></ul>
+    <div class="row-flex" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnCloseChangelogOk">Super, verstanden!</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop hidden" id="pinModal">
   <div class="modal" style="max-width:360px;">
     <h3 id="pinModalTitle" style="margin-top:0;">Team-Zugang (PIN)</h3>
@@ -1148,6 +1238,13 @@
 
 <script>
 (function () {
+  const APP_VERSION = "3.49";
+  const SEEN_VERSION_KEY = "fft_seen_version_v1";
+  const APP_CHANGELOG = [
+    "Individuelle Abholzeiten pro Standort (Standard 11:00–18:00 Uhr, Heidenheim 11:00–13:00 Uhr) – im Admin-Bereich jederzeit änderbar.",
+    "Aktiv-/Ausverkauft-Haken für alle Produkte im Admin-Bereich: Ausverkaufte Artikel werden sofort in der Speisekarte gesperrt.",
+    "Automatische Update-Prüfung & Versions-Hinweis: Neue App-Versionen werden erkannt und können direkt aktualisiert werden."
+  ];
   const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
@@ -1211,20 +1308,20 @@
 
   const DEFAULT_SCHEDULE = {
     2: [
-      { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1" },
-      { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+      { id: "di-koenigsbronn", label: "Königsbronn — REWE", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
+      { id: "di-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
     ],
     3: [
-      { id: "mi-oberkochen", label: "Oberkochen — Edeka", truck: "Truck 1" },
-      { id: "mi-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+      { id: "mi-oberkochen", label: "Oberkochen — Edeka", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
+      { id: "mi-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
     ],
     4: [
-      { id: "do-neresheim", label: "Neresheim — Härtsfeldcenter", truck: "Truck 2" },
-      { id: "do-heidenheim", label: "Heidenheim — HZ-Pressehaus", truck: "Truck 1" }
+      { id: "do-neresheim", label: "Neresheim — Härtsfeldcenter", truck: "Truck 2", startTime: "11:00", endTime: "18:00" },
+      { id: "do-heidenheim", label: "Heidenheim — HZ-Pressehaus", truck: "Truck 1", startTime: "11:00", endTime: "13:00" }
     ],
     5: [
-      { id: "fr-nattheim", label: "Nattheim — Kirchplatz", truck: "Truck 1" },
-      { id: "fr-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2" }
+      { id: "fr-nattheim", label: "Nattheim — Kirchplatz", truck: "Truck 1", startTime: "11:00", endTime: "18:00" },
+      { id: "fr-aalen", label: "Aalen — Gentner-Areal / Westside", truck: "Truck 2", startTime: "11:00", endTime: "18:00" }
     ]
   };
 
@@ -1458,6 +1555,10 @@
     { id: "drink-7", category: "Getränke", sortOrder: 46, name: "Wasser still 0,5l", desc: "Gekühlt 0,5l", price: 2.00, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false }
   ];
 
+  function isValidTimeStr(t) {
+    return typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim());
+  }
+
   function migrateSchedule(rawSched) {
     const base = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
     if (!rawSched || typeof rawSched !== "object") return base;
@@ -1470,7 +1571,9 @@
           return {
             ...defItem,
             label: (typeof found.label === "string" && found.label.trim()) ? found.label.trim() : defItem.label,
-            truck: found.truck
+            truck: found.truck,
+            startTime: isValidTimeStr(found.startTime) ? found.startTime.trim() : defItem.startTime,
+            endTime: isValidTimeStr(found.endTime) ? found.endTime.trim() : defItem.endTime
           };
         }
         return defItem;
@@ -1497,6 +1600,7 @@
         const target = baseMap.get(item.id);
         if (!target) return;
         if (typeof item.price === "number" && !Number.isNaN(item.price)) target.price = item.price;
+        if (typeof item.active === "boolean") target.active = item.active;
         if (item.id === "special") {
           if (item.name) target.name = item.name;
           if (item.desc) target.desc = item.desc;
@@ -1508,6 +1612,7 @@
       });
     }
     baseMap.forEach(target => {
+      if (typeof target.active !== "boolean") target.active = true;
       target.allowedExtras = (target.allowedExtras || []).filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
     });
     return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
@@ -1787,8 +1892,8 @@
         (savedItem.menuId && m.id === savedItem.menuId) ||
         (m.name && savedItem.name && m.name.toLowerCase() === savedItem.name.toLowerCase())
       );
-      if (!menuItem) {
-        unavailableNames.push(savedItem.name || "Unbekannter Artikel");
+      if (!menuItem || menuItem.active === false) {
+        unavailableNames.push((savedItem.name || "Unbekannter Artikel") + (menuItem && menuItem.active === false ? " (ausverkauft)" : ""));
         return;
       }
 
@@ -2222,6 +2327,15 @@
     window.print();
   }
 
+  function getSelectedLocationObj() {
+    const daySel = document.getElementById("daySelect");
+    const locSel = document.getElementById("locationSelect");
+    if (!daySel || !locSel || !daySel.value) return null;
+    const sched = state.schedule || DEFAULT_SCHEDULE;
+    const list = sched[Number(daySel.value)] || [];
+    return list.find(l => l.id === locSel.value) || null;
+  }
+
   function refreshLocationDropdowns() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
@@ -2244,8 +2358,11 @@
     }
     const opt = locSel.options[locSel.selectedIndex];
     const truck = opt ? opt.getAttribute("data-truck") : "Truck 1";
+    const locObj = activeList.find(l => l.id === locSel.value) || activeList[0];
+    const startT = (locObj && locObj.startTime) || "11:00";
+    const endT = (locObj && locObj.endTime) || "18:00";
     const infoEl = document.getElementById("activeTruckInfo");
-    infoEl.textContent = `Zugehörig: ${truck}`;
+    infoEl.textContent = `Zugehörig: ${truck} · Abholung: ${startT}–${endT} Uhr`;
     infoEl.style.color = "var(--ral-6018)";
   }
 
@@ -2299,18 +2416,22 @@
       grid.className = "grid-menu";
 
       items.forEach(item => {
+        const isActive = item.active !== false;
         const card = document.createElement("div");
-        card.className = `card ${item.id === "special" ? "special-card" : ""}`;
+        card.className = `card ${item.id === "special" ? "special-card" : ""} ${!isActive ? "sold-out-card" : ""}`;
         const specialBadge = item.id === "special" ? `<div class="badge-special">Wochenspecial</div>` : "";
+        const soldOutBadge = !isActive ? `<div class="badge-soldout">Ausverkauft</div>` : "";
         card.innerHTML = `
           <div>
-            ${specialBadge}
+            ${specialBadge}${soldOutBadge}
             <div class="card-title">${item.name}</div>
             <p class="card-desc">${item.desc || ""}</p>
           </div>
           <div class="card-foot">
             <span class="price">${formatEur(item.price)}</span>
-            <button class="btn btn-primary btn-sm" data-open-item="${item.id}">Auswählen</button>
+            ${isActive
+              ? `<button class="btn btn-primary btn-sm" data-open-item="${item.id}">Auswählen</button>`
+              : `<button class="btn btn-sm" disabled>Ausverkauft</button>`}
           </div>
         `;
         grid.appendChild(card);
@@ -2331,6 +2452,10 @@
     }
     const item = state.menu.find(m => m.id === itemId);
     if (!item) return;
+    if (item.active === false) {
+      alert("Dieser Artikel ist aktuell leider ausverkauft.");
+      return;
+    }
     activeCustomItem = {
       item,
       removed: new Set(),
@@ -2681,14 +2806,34 @@
 
   document.getElementById("closeCheckoutModal").onclick = () => document.getElementById("checkoutModal").classList.add("hidden");
 
-  function buildSlots() {
-    const slots = [];
+  function parseTimeToMinutes(hhmm, fallbackMin) {
+    if (!isValidTimeStr(hhmm)) return fallbackMin;
+    const [h, m] = hhmm.trim().split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function minutesToHHMM(totalMin) {
+    const h = Math.floor(totalMin / 60) % 24;
+    const m = totalMin % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  }
+
+  function buildSlots(locObj, selectedDayNum) {
+    const startMin = parseTimeToMinutes(locObj && locObj.startTime, 11 * 60);
+    const endMin = parseTimeToMinutes(locObj && locObj.endTime, 18 * 60);
+    if (endMin < startMin) return [];
+
+    let minAllowed = startMin;
     const now = new Date();
-    const start = new Date(now.getTime() + 15 * 60000);
-    start.setMinutes(Math.ceil(start.getMinutes() / 10) * 10, 0, 0);
-    for (let i = 0; i < 12; i++) {
-      const t = new Date(start.getTime() + i * 10 * 60000);
-      slots.push(`${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`);
+    if (Number(selectedDayNum) === now.getDay()) {
+      const soonest = now.getHours() * 60 + now.getMinutes() + 15;
+      const roundedSoonest = Math.ceil(soonest / 10) * 10;
+      minAllowed = Math.max(startMin, roundedSoonest);
+    }
+
+    const slots = [];
+    for (let m = minAllowed; m <= endMin; m += 10) {
+      slots.push(minutesToHHMM(m));
     }
     return slots;
   }
@@ -2746,21 +2891,32 @@
 
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
+    const dayNum = Number(daySel.value);
     const dayLabel = daySel.options[daySel.selectedIndex].textContent;
     const locOpt = locSel.options[locSel.selectedIndex];
+    const locObj = getSelectedLocationObj();
     const truck = (locOpt && locOpt.getAttribute("data-truck")) || "Truck 1";
-    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} (${truck})`;
+    const startT = (locObj && locObj.startTime) || "11:00";
+    const endT = (locObj && locObj.endTime) || "18:00";
+    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} (${truck} · ${startT}–${endT} Uhr)`;
 
     const limit = Number(state.slotLimit || 2);
     const slotGrid = document.getElementById("slotGrid");
-    slotGrid.innerHTML = buildSlots().map(slot => {
-      const count = state.orders.filter(o => o.truck === truck && o.slot === slot && o.status !== "done").length;
-      const isFull = count >= limit;
-      const activeClass = !isFull && selectedSlot === slot ? "selected" : "";
-      return `<button type="button" class="slot-btn ${isFull ? "full" : activeClass}" ${isFull ? "disabled" : ""} data-slot="${slot}">
-        ${slot}<br><span style="font-size:0.7rem;">${isFull ? "Voll" : `${count}/${limit}`}</span>
-      </button>`;
-    }).join("");
+    const availableSlots = buildSlots(locObj, dayNum);
+    if (!availableSlots.includes(selectedSlot)) selectedSlot = "";
+
+    if (!availableSlots.length) {
+      slotGrid.innerHTML = `<div class="lock-note" style="grid-column:1 / -1;margin:0;">Für diesen Tag sind aktuell keine Abholzeiten mehr verfügbar (Abholung: ${startT}–${endT} Uhr). Bitte wähle ggf. einen anderen Wochentag.</div>`;
+    } else {
+      slotGrid.innerHTML = availableSlots.map(slot => {
+        const count = state.orders.filter(o => o.truck === truck && o.slot === slot && o.status !== "done").length;
+        const isFull = count >= limit;
+        const activeClass = !isFull && selectedSlot === slot ? "selected" : "";
+        return `<button type="button" class="slot-btn ${isFull ? "full" : activeClass}" ${isFull ? "disabled" : ""} data-slot="${slot}">
+          ${slot}<br><span style="font-size:0.7rem;">${isFull ? "Voll" : `${count}/${limit}`}</span>
+        </button>`;
+      }).join("");
+    }
 
     slotGrid.querySelectorAll("[data-slot]:not([disabled])").forEach(btn => {
       btn.onclick = () => { selectedSlot = btn.getAttribute("data-slot"); renderCheckout(); };
@@ -2976,17 +3132,25 @@
       const defItems = DEFAULT_SCHEDULE[dayNum] || [];
       const rowsHtml = items.map(loc => {
         const defMatch = defItems.find(d => d.id === loc.id);
-        const isChanged = defMatch && defMatch.truck !== loc.truck;
+        const startT = loc.startTime || (defMatch && defMatch.startTime) || "11:00";
+        const endT = loc.endTime || (defMatch && defMatch.endTime) || "18:00";
+        const isChanged = defMatch && (defMatch.truck !== loc.truck || defMatch.startTime !== startT || defMatch.endTime !== endT);
         const badgeHtml = isChanged
-          ? `<span class="truck-override-badge">Geändert (Standard: ${escapeHtml(defMatch.truck)})</span>`
+          ? `<span class="truck-override-badge">Geändert</span>`
           : "";
         return `
           <div class="schedule-slot-row">
-            <div style="flex:1;min-width:210px;">
+            <div style="flex:1;min-width:190px;">
               <strong>${escapeHtml(loc.label)}</strong> ${badgeHtml}
             </div>
             <div class="row-flex" style="gap:8px;">
-              <select data-sched-day="${dayNum}" data-sched-id="${loc.id}" style="min-width:170px;font-weight:700;">
+              <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">
+                Von <input type="time" value="${escapeHtml(startT)}" data-sched-start-day="${dayNum}" data-sched-start-id="${loc.id}" />
+              </label>
+              <label style="font-size:0.78rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;">
+                Bis <input type="time" value="${escapeHtml(endT)}" data-sched-end-day="${dayNum}" data-sched-end-id="${loc.id}" />
+              </label>
+              <select data-sched-day="${dayNum}" data-sched-id="${loc.id}" style="min-width:165px;font-weight:700;">
                 <option value="Truck 1" ${loc.truck === "Truck 1" ? "selected" : ""}>🟢 Foodtruck 1</option>
                 <option value="Truck 2" ${loc.truck === "Truck 2" ? "selected" : ""}>🟡 Foodtruck 2</option>
                 <option value="OFF" ${loc.truck === "OFF" ? "selected" : ""}>⛔ Standort ausgesetzt</option>
@@ -3015,6 +3179,32 @@
         const target = (state.schedule[dayNum] || []).find(x => x.id === id);
         if (!target) return;
         target.truck = newTruck;
+        refreshLocationDropdowns();
+        renderScheduleAdmin();
+        await syncToFirebase();
+      };
+    });
+
+    container.querySelectorAll("[data-sched-start-id]").forEach(inp => {
+      inp.onchange = async () => {
+        const dayNum = Number(inp.getAttribute("data-sched-start-day"));
+        const id = inp.getAttribute("data-sched-start-id");
+        const target = (state.schedule[dayNum] || []).find(x => x.id === id);
+        if (!target || !isValidTimeStr(inp.value)) return;
+        target.startTime = inp.value;
+        refreshLocationDropdowns();
+        renderScheduleAdmin();
+        await syncToFirebase();
+      };
+    });
+
+    container.querySelectorAll("[data-sched-end-id]").forEach(inp => {
+      inp.onchange = async () => {
+        const dayNum = Number(inp.getAttribute("data-sched-end-day"));
+        const id = inp.getAttribute("data-sched-end-id");
+        const target = (state.schedule[dayNum] || []).find(x => x.id === id);
+        if (!target || !isValidTimeStr(inp.value)) return;
+        target.endTime = inp.value;
         refreshLocationDropdowns();
         renderScheduleAdmin();
         await syncToFirebase();
@@ -3091,9 +3281,17 @@
               }).join("")}
             </div>`;
 
-        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);">
-          <div style="flex:1;min-width:200px;"><strong>${escapeHtml(item.name)}</strong></div>
-          <div class="row-flex">
+        const isActive = item.active !== false;
+        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);${!isActive ? "border-color:rgba(224,72,60,0.55);opacity:0.78;" : ""}">
+          <div style="flex:1;min-width:200px;">
+            <strong>${escapeHtml(item.name)}</strong>
+            ${!isActive ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">Ausverkauft</span>` : ""}
+          </div>
+          <div class="row-flex" style="gap:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-weight:700;border:1px solid ${isActive ? "var(--ral-6018)" : "var(--danger)"};background:${isActive ? "var(--ral-6018-soft)" : "rgba(224,72,60,0.16)"};color:${isActive ? "#fff" : "#ff9991"};">
+              <input type="checkbox" data-toggle-active-item="${item.id}" ${isActive ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
+              <span>${isActive ? "Aktiv" : "Ausverkauft"}</span>
+            </label>
             <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:92px;" />
             <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Preis speichern</button>
           </div>
@@ -3120,6 +3318,18 @@
         renderMenu();
         await syncToFirebase();
         alert("Preis aktualisiert.");
+      };
+    });
+
+    list.querySelectorAll("[data-toggle-active-item]").forEach(cb => {
+      cb.onchange = async () => {
+        const target = state.menu.find(m => m.id === cb.getAttribute("data-toggle-active-item"));
+        if (!target) return;
+        target.active = cb.checked;
+        renderAdmin();
+        renderMenu();
+        renderRecentOrders();
+        await syncToFirebase();
       };
     });
 
@@ -3321,6 +3531,96 @@
       document.querySelectorAll("#viewAdmin details.admin-accordion").forEach(d => d.open = false);
     };
   }
+
+
+  function openChangelogModal() {
+    const titleEl = document.getElementById("changelogModalTitle");
+    const listEl = document.getElementById("changelogModalList");
+    if (titleEl) titleEl.textContent = `✨ Neu in Version v${APP_VERSION}`;
+    if (listEl) {
+      listEl.innerHTML = APP_CHANGELOG.map(entry => `<li>${escapeHtml(entry)}</li>`).join("");
+    }
+    document.getElementById("changelogModal").classList.remove("hidden");
+    try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch (e) {}
+  }
+
+  const closeClBtn = document.getElementById("closeChangelogModal");
+  const okClBtn = document.getElementById("btnCloseChangelogOk");
+  const footerClBtn = document.getElementById("openChangelogFooterBtn");
+  if (closeClBtn) closeClBtn.onclick = () => document.getElementById("changelogModal").classList.add("hidden");
+  if (okClBtn) okClBtn.onclick = () => document.getElementById("changelogModal").classList.add("hidden");
+  if (footerClBtn) footerClBtn.onclick = openChangelogModal;
+
+  function checkAndShowChangelogOnUpgrade() {
+    try {
+      const seen = localStorage.getItem(SEEN_VERSION_KEY);
+      if (seen && seen !== APP_VERSION) {
+        openChangelogModal();
+      } else if (!seen) {
+        localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
+      }
+    } catch (e) {}
+  }
+
+  let updateBannerDismissed = false;
+
+  async function checkForAppUpdate() {
+    if (updateBannerDismissed || document.hidden) return;
+    if (window.location.protocol === "file:") return;
+    try {
+      const checkUrl = `${window.location.pathname}?_vcheck=${Date.now()}`;
+      const res = await fetchWithTimeout(checkUrl, { cache: "no-store" }, 5000);
+      if (!res.ok) return;
+      const text = await res.text();
+      const match = text.match(/const\s+APP_VERSION\s*=\s*"([^"]+)"/);
+      const remoteVersion = match && match[1] ? match[1].trim() : "";
+      if (remoteVersion && remoteVersion !== APP_VERSION) {
+        const banner = document.getElementById("updateAvailableBanner");
+        const title = document.getElementById("updateBannerTitle");
+        if (title) title.textContent = `🔄 Neue App-Version (v${remoteVersion}) verfügbar!`;
+        if (banner) banner.classList.remove("hidden");
+      }
+    } catch (e) {}
+  }
+
+  const btnReloadNewVer = document.getElementById("btnReloadNewVersion");
+  if (btnReloadNewVer) {
+    btnReloadNewVer.onclick = async () => {
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+      const params = new URLSearchParams(window.location.search);
+      params.set("_u", String(Date.now()));
+      window.location.replace(`${window.location.pathname}?${params.toString()}`);
+    };
+  }
+  const btnDismissUpd = document.getElementById("btnDismissUpdateBanner");
+  if (btnDismissUpd) {
+    btnDismissUpd.onclick = () => {
+      updateBannerDismissed = true;
+      document.getElementById("updateAvailableBanner").classList.add("hidden");
+    };
+  }
+
+  // Clean up cache-busting ?_u= param after update reload
+  try {
+    const curParams = new URLSearchParams(window.location.search);
+    if (curParams.has("_u")) {
+      curParams.delete("_u");
+      const cleanQs = curParams.toString();
+      window.history.replaceState({}, document.title, window.location.pathname + (cleanQs ? `?${cleanQs}` : ""));
+    }
+  } catch (e) {}
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkForAppUpdate();
+  });
+  setTimeout(checkForAppUpdate, 4000);
+  setInterval(checkForAppUpdate, 5 * 60 * 1000);
+  checkAndShowChangelogOnUpgrade();
 
   loadInitialState();
 })();
