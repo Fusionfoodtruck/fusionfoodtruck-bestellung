@@ -804,6 +804,47 @@
   .changelog-list li {
     margin-bottom: 7px;
   }
+  .btn-continue-shop {
+    width: 100%;
+    background: var(--ral-6018-soft);
+    border: 1.5px dashed var(--ral-6018);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    margin-bottom: 14px;
+  }
+  .btn-continue-shop:hover {
+    background: rgba(97, 153, 26, 0.28);
+    border-style: solid;
+  }
+  .cart-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 74px;
+    transform: translateX(-50%);
+    z-index: 55;
+    background: #141715;
+    color: #fff;
+    border: 1.5px solid var(--ral-6018);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   @media (max-width: 720px) {
     header.topbar { padding: 8px 12px; }
@@ -819,7 +860,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.53 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.54 Stripe</div>
     </div>
   </div>
 
@@ -891,7 +932,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.53</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.54</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -1164,6 +1205,7 @@
   <span id="cartSummaryText">0 Artikel · 0,00 €</span>
   <span>Warenkorb & Abholzeit →</span>
 </div>
+<div class="cart-toast hidden" id="cartToast"></div>
 
 <div class="modal-backdrop hidden" id="customModal">
   <div class="modal">
@@ -1244,7 +1286,8 @@
       <button class="btn btn-sm" id="closeCheckoutModal">✕</button>
     </div>
 
-    <div id="checkoutItemsList" style="margin:12px 0;"></div>
+    <div id="checkoutItemsList" style="margin:12px 0 10px;"></div>
+    <button type="button" class="btn-continue-shop" id="btnContinueShoppingTop">➕ Weiter einkaufen / noch etwas dazubestellen</button>
 
     <div style="font-weight:700;font-size:0.88rem;">Wähle deine Abholzeit aus</div>
     <div class="slot-grid" id="slotGrid"></div>
@@ -1305,9 +1348,12 @@
       <span>Ich habe die Hinweise zu <a id="inlinePrivacyLink" style="color:var(--ral-6018);text-decoration:underline;">Datenschutz & Impressum</a> zur Kenntnis genommen.</span>
     </label>
 
-    <div class="row-flex" style="justify-content:space-between;margin-top:14px;">
+    <div class="row-flex" style="justify-content:space-between;margin-top:14px;gap:10px;">
       <strong id="checkoutTotalText" style="font-size:1.15rem;">Gesamt: 0,00 €</strong>
-      <button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen & bestellen</button>
+      <div class="row-flex" style="gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="btn" id="btnContinueShoppingBottom">← Weiter einkaufen</button>
+        <button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen & bestellen</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1357,7 +1403,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.53</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.54</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1382,18 +1428,19 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.53";
+  const APP_VERSION = "3.54";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
-    "Neu im CMT Messe-Modus: Liefergebühr + optionaler Bestellwert „Kostenlos ab (€)“ im Admin-Bereich frei einstellbar.",
-    "Im Checkout wird automatisch berechnet, ob die Lieferung kostenlos ist – inkl. Hinweis, wie viel noch bis zur kostenlosen Lieferung fehlt.",
-    "CMT Stuttgart (Truck 2) für alle 7 Tage (Mo–So), Selbstabholung direkt am Truck oder Lieferung (Halle & Tor) sowie flexible Lieferpause."
+    "Neu: Jederzeit weiter einkaufen – im Warenkorb gibt es jetzt oben & unten deutliche „Weiter einkaufen / Artikel hinzufügen“-Buttons.",
+    "Warenkorb-Sicherung bis zum Zahlungsabschluss: Auch nach einem Abbruch bei Stripe oder Neuladen bleiben alle Artikel erhalten, damit nichts verloren geht.",
+    "CMT Messe-Modus: Liefergebühr & „Kostenlos ab (€)“-Betrag frei einstellbar."
   ];
   const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
   const STORAGE_KEY = "fft_state_v3_36_stripe";
   const PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1";
+  const CART_STORAGE_KEY = "fft_cart_draft_v1";
 
   const SAUCE_DIP_NAMES = new Set([
     "tasty soße", "secret soße", "schmand dip", "schmanddip",
@@ -1920,6 +1967,61 @@
   let cart = [];
   let selectedSlot = "";
   let selectedCmtFulfillment = "pickup";
+
+  function saveCartDraft() {
+    try {
+      if (!cart.length) {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } else {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({
+          cart,
+          selectedSlot,
+          selectedCmtFulfillment,
+          updatedAt: Date.now()
+        }));
+      }
+    } catch (e) {}
+  }
+
+  function restoreCartDraft() {
+    try {
+      const raw = localStorage.getItem(CART_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.cart) && parsed.cart.length) {
+        // Expire stale drafts older than 12 hours
+        if (!parsed.updatedAt || (Date.now() - parsed.updatedAt) < 12 * 60 * 60 * 1000) {
+          cart = parsed.cart;
+          if (typeof parsed.selectedSlot === "string") selectedSlot = parsed.selectedSlot;
+          if (parsed.selectedCmtFulfillment === "delivery" || parsed.selectedCmtFulfillment === "pickup") {
+            selectedCmtFulfillment = parsed.selectedCmtFulfillment;
+          }
+        } else {
+          localStorage.removeItem(CART_STORAGE_KEY);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function clearCartDraft() {
+    cart = [];
+    selectedSlot = "";
+    try { localStorage.removeItem(CART_STORAGE_KEY); } catch (e) {}
+  }
+
+  let cartToastTimer = null;
+  function showCartToast(msg) {
+    const el = document.getElementById("cartToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (cartToastTimer) clearTimeout(cartToastTimer);
+    cartToastTimer = setTimeout(() => {
+      el.classList.add("hidden");
+    }, 2800);
+  }
+
+  restoreCartDraft();
   let activeCustomItem = null;
   let adminUnlocked = false;
   try {
@@ -2328,9 +2430,23 @@
     const canceled = params.get("stripe_cancel");
 
     if (canceled) {
-      try { sessionStorage.removeItem(PENDING_STRIPE_KEY); } catch (e) {}
+      try {
+        const rawPending = sessionStorage.getItem(PENDING_STRIPE_KEY);
+        if (rawPending && !cart.length) {
+          const pend = JSON.parse(rawPending);
+          if (pend && Array.isArray(pend.items) && pend.items.length) {
+            cart = pend.items;
+            if (pend.slot) selectedSlot = pend.slot;
+            if (pend.fulfillmentType === "delivery" || pend.fulfillmentType === "pickup") {
+              selectedCmtFulfillment = pend.fulfillmentType;
+            }
+          }
+        }
+        sessionStorage.removeItem(PENDING_STRIPE_KEY);
+      } catch (e) {}
+      updateCartBar();
       window.history.replaceState({}, document.title, window.location.pathname + (isTabletMode ? "?view=tablet" : ""));
-      alert("Die Stripe-Zahlung wurde abgebrochen. Es wurde keine Bestellung übermittelt.");
+      alert("Die Stripe-Zahlung wurde abgebrochen. Dein Warenkorb bleibt gespeichert – du kannst einfach noch Artikel hinzufügen oder erneut bezahlen.");
       return;
     }
 
@@ -2373,6 +2489,8 @@
           renderGuestTracker();
         }
         try { sessionStorage.removeItem(PENDING_STRIPE_KEY); } catch (e) {}
+        clearCartDraft();
+        updateCartBar();
         alert(`Stripe-Zahlung erfolgreich! Bestellung ${pendingOrder.id} für ${pendingOrder.slot} Uhr (${pendingOrder.location}) wurde an den Leitstand übermittelt.`);
       } else {
         alert("Stripe-Zahlung erfolgreich bestätigt.");
@@ -3030,11 +3148,15 @@
       drink: activeCustomItem.isMeal ? activeCustomItem.drink : ""
     });
 
+    const addedName = activeCustomItem.item.name;
+    const addedQty = Number(activeCustomItem.quantity || 1);
     document.getElementById("customModal").classList.add("hidden");
     updateCartBar();
+    showCartToast(`✅ ${addedQty}× ${addedName} im Warenkorb — weiter einkaufen oder zur Kasse`);
   };
 
   function updateCartBar() {
+    saveCartDraft();
     const bar = document.getElementById("cartBar");
     const headerBtn = document.getElementById("headerCartBtn");
     const headerBadge = document.getElementById("headerCartBadge");
@@ -3186,7 +3308,39 @@
   document.getElementById("cartBar").onclick = openCheckoutModal;
   document.getElementById("headerCartBtn").onclick = openCheckoutModal;
 
-  document.getElementById("closeCheckoutModal").onclick = () => document.getElementById("checkoutModal").classList.add("hidden");
+  function closeCheckoutAndContinueShopping() {
+    saveCartDraft();
+    document.getElementById("checkoutModal").classList.add("hidden");
+    const shopView = document.getElementById("viewShop");
+    if (shopView && shopView.classList.contains("hidden")) {
+      showSection("viewShop");
+    }
+    const menuEl = document.getElementById("menuContainer");
+    if (menuEl) {
+      menuEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (cart.length) {
+      showCartToast("🍔 Warenkorb gespeichert — wähle einfach weitere Artikel aus");
+    }
+  }
+
+  document.getElementById("closeCheckoutModal").onclick = () => {
+    saveCartDraft();
+    document.getElementById("checkoutModal").classList.add("hidden");
+  };
+  document.getElementById("btnContinueShoppingTop").onclick = closeCheckoutAndContinueShopping;
+  document.getElementById("btnContinueShoppingBottom").onclick = closeCheckoutAndContinueShopping;
+  document.getElementById("checkoutModal").addEventListener("click", (e) => {
+    if (e.target && e.target.id === "checkoutModal") {
+      saveCartDraft();
+      document.getElementById("checkoutModal").classList.add("hidden");
+    }
+  });
+  document.getElementById("customModal").addEventListener("click", (e) => {
+    if (e.target && e.target.id === "customModal") {
+      document.getElementById("customModal").classList.add("hidden");
+    }
+  });
 
   function parseTimeToMinutes(hhmm, fallbackMin) {
     if (!isValidTimeStr(hhmm)) return fallbackMin;
@@ -3343,8 +3497,8 @@
         activeDeliveryFee = feeInfo.fee;
       }
 
-      optPickup.onchange = () => { selectedCmtFulfillment = "pickup"; renderCheckout(); };
-      optDelivery.onchange = () => { selectedCmtFulfillment = "delivery"; renderCheckout(); };
+      optPickup.onchange = () => { selectedCmtFulfillment = "pickup"; saveCartDraft(); renderCheckout(); };
+      optDelivery.onchange = () => { selectedCmtFulfillment = "delivery"; saveCartDraft(); renderCheckout(); };
       if (hallInp) hallInp.oninput = () => updateCheckoutConfirmSummary();
       if (gateInp) gateInp.oninput = () => updateCheckoutConfirmSummary();
     } else {
@@ -3388,7 +3542,7 @@
     }
 
     slotGrid.querySelectorAll("[data-slot]:not([disabled])").forEach(btn => {
-      btn.onclick = () => { selectedSlot = btn.getAttribute("data-slot"); renderCheckout(); };
+      btn.onclick = () => { selectedSlot = btn.getAttribute("data-slot"); saveCartDraft(); renderCheckout(); };
     });
 
     const grandTotal = itemsSum + activeDeliveryFee;
