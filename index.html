@@ -771,7 +771,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.49 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.50 Stripe</div>
     </div>
   </div>
 
@@ -843,7 +843,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.49</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.50</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -1004,9 +1004,14 @@
         <span class="acc-chevron">▼</span>
       </summary>
       <div class="admin-accordion-body">
-        <p style="font-size:0.82rem;color:var(--muted);margin:12px 0;">
-          Öffne eine Kategorie und wähle pro Produkt über die Häkchen aus, welche Extras für den Gast auswählbar (aktiv) sind.
+        <p style="font-size:0.82rem;color:var(--muted);margin:12px 0 10px;">
+          Öffne eine Kategorie, steuere die Verfügbarkeit getrennt für <strong>Truck 1</strong> &amp; <strong>Truck 2</strong>, passe Preise an oder aktiviere wählbare Extras.
         </p>
+        <div class="row-flex" style="margin-bottom:12px;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnReactivateAllProducts">✅ Alle Produkte aktivieren (beide Trucks)</button>
+          <button type="button" class="btn btn-sm" id="btnReactivateTruck1">🟢 Alle für Truck 1</button>
+          <button type="button" class="btn btn-sm" id="btnReactivateTruck2">🟡 Alle für Truck 2</button>
+        </div>
         <div id="adminMenuList"></div>
       </div>
     </details>
@@ -1213,7 +1218,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.49</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.50</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1238,12 +1243,12 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.49";
+  const APP_VERSION = "3.50";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
-    "Individuelle Abholzeiten pro Standort (Standard 11:00–18:00 Uhr, Heidenheim 11:00–13:00 Uhr) – im Admin-Bereich jederzeit änderbar.",
-    "Aktiv-/Ausverkauft-Haken für alle Produkte im Admin-Bereich: Ausverkaufte Artikel werden sofort in der Speisekarte gesperrt.",
-    "Automatische Update-Prüfung & Versions-Hinweis: Neue App-Versionen werden erkannt und können direkt aktualisiert werden."
+    "Ausverkauft-Status jetzt getrennt nach Foodtruck 1 & Foodtruck 2: Ist ein Artikel auf einem Truck leer, bleibt er am anderen Truck ganz normal bestellbar.",
+    "Schnell-Reset im Admin-Bereich: Mit einem Klick lassen sich alle Produkte für Truck 1, Truck 2 oder beide Trucks wieder aktivieren.",
+    "Individuelle Abholzeiten pro Standort (Standard 11:00–18:00 Uhr, Heidenheim 11:00–13:00 Uhr) & automatische Update-Prüfung."
   ];
   const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
@@ -1600,7 +1605,14 @@
         const target = baseMap.get(item.id);
         if (!target) return;
         if (typeof item.price === "number" && !Number.isNaN(item.price)) target.price = item.price;
-        if (typeof item.active === "boolean") target.active = item.active;
+        if (item.activeByTruck && typeof item.activeByTruck === "object") {
+          target.activeByTruck = {
+            "Truck 1": item.activeByTruck["Truck 1"] !== false,
+            "Truck 2": item.activeByTruck["Truck 2"] !== false
+          };
+        } else if (typeof item.active === "boolean") {
+          target.activeByTruck = { "Truck 1": item.active, "Truck 2": item.active };
+        }
         if (item.id === "special") {
           if (item.name) target.name = item.name;
           if (item.desc) target.desc = item.desc;
@@ -1612,7 +1624,15 @@
       });
     }
     baseMap.forEach(target => {
-      if (typeof target.active !== "boolean") target.active = true;
+      if (!target.activeByTruck || typeof target.activeByTruck !== "object") {
+        target.activeByTruck = { "Truck 1": true, "Truck 2": true };
+      } else {
+        target.activeByTruck = {
+          "Truck 1": target.activeByTruck["Truck 1"] !== false,
+          "Truck 2": target.activeByTruck["Truck 2"] !== false
+        };
+      }
+      target.active = target.activeByTruck["Truck 1"] || target.activeByTruck["Truck 2"];
       target.allowedExtras = (target.allowedExtras || []).filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
     });
     return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
@@ -1892,8 +1912,10 @@
         (savedItem.menuId && m.id === savedItem.menuId) ||
         (m.name && savedItem.name && m.name.toLowerCase() === savedItem.name.toLowerCase())
       );
-      if (!menuItem || menuItem.active === false) {
-        unavailableNames.push((savedItem.name || "Unbekannter Artikel") + (menuItem && menuItem.active === false ? " (ausverkauft)" : ""));
+      const activeTruck = getSelectedTruck();
+      const activeHere = menuItem ? isItemActiveForTruck(menuItem, activeTruck) : false;
+      if (!menuItem || !activeHere) {
+        unavailableNames.push((savedItem.name || "Unbekannter Artikel") + (menuItem && !activeHere ? ` (ausverkauft bei ${activeTruck})` : ""));
         return;
       }
 
@@ -2336,6 +2358,24 @@
     return list.find(l => l.id === locSel.value) || null;
   }
 
+  function getSelectedTruck() {
+    const locObj = getSelectedLocationObj();
+    if (locObj && (locObj.truck === "Truck 1" || locObj.truck === "Truck 2")) return locObj.truck;
+    const locSel = document.getElementById("locationSelect");
+    const opt = locSel && locSel.options[locSel.selectedIndex];
+    const t = opt ? opt.getAttribute("data-truck") : "";
+    return (t === "Truck 1" || t === "Truck 2") ? t : "Truck 1";
+  }
+
+  function isItemActiveForTruck(item, truck) {
+    if (!item) return false;
+    const t = (truck === "Truck 1" || truck === "Truck 2") ? truck : getSelectedTruck();
+    if (item.activeByTruck && typeof item.activeByTruck === "object") {
+      return item.activeByTruck[t] !== false;
+    }
+    return item.active !== false;
+  }
+
   function refreshLocationDropdowns() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
@@ -2380,8 +2420,13 @@
     const defaultDay = sched[nowDay] ? nowDay : 2;
     daySel.innerHTML = days.map(d => `<option value="${d.val}" ${d.val === defaultDay ? "selected" : ""}>${d.text}</option>`).join("");
 
-    daySel.onchange = refreshLocationDropdowns;
-    locSel.onchange = refreshLocationDropdowns;
+    const onLocationSelectionChanged = () => {
+      refreshLocationDropdowns();
+      renderMenu();
+      renderRecentOrders();
+    };
+    daySel.onchange = onLocationSelectionChanged;
+    locSel.onchange = onLocationSelectionChanged;
     refreshLocationDropdowns();
   }
 
@@ -2415,8 +2460,9 @@
       const grid = document.createElement("div");
       grid.className = "grid-menu";
 
+      const activeTruck = getSelectedTruck();
       items.forEach(item => {
-        const isActive = item.active !== false;
+        const isActive = isItemActiveForTruck(item, activeTruck);
         const card = document.createElement("div");
         card.className = `card ${item.id === "special" ? "special-card" : ""} ${!isActive ? "sold-out-card" : ""}`;
         const specialBadge = item.id === "special" ? `<div class="badge-special">Wochenspecial</div>` : "";
@@ -2452,8 +2498,9 @@
     }
     const item = state.menu.find(m => m.id === itemId);
     if (!item) return;
-    if (item.active === false) {
-      alert("Dieser Artikel ist aktuell leider ausverkauft.");
+    const activeTruck = getSelectedTruck();
+    if (!isItemActiveForTruck(item, activeTruck)) {
+      alert(`Dieser Artikel ist an diesem Standort (${activeTruck}) aktuell leider ausverkauft.`);
       return;
     }
     activeCustomItem = {
@@ -2947,6 +2994,14 @@
     const locOpt = locSel.options[locSel.selectedIndex];
     const truck = locOpt ? locOpt.getAttribute("data-truck") : "";
     if (!truck) return alert("Für diesen Standort ist aktuell kein aktiver Truck zugewiesen.");
+    const soldOutInCart = cart.filter(c => {
+      const m = (state.menu || []).find(x => (c.menuId && x.id === c.menuId) || x.name === c.name);
+      return m && !isItemActiveForTruck(m, truck);
+    });
+    if (soldOutInCart.length) {
+      const names = soldOutInCart.map(x => x.name).join(", ");
+      return alert(`Folgende Artikel in deinem Warenkorb sind an diesem Standort (${truck}) aktuell ausverkauft: ${names}. Bitte entferne sie aus dem Warenkorb.`);
+    }
     const locationLabel = `${dayLabel} · ${locOpt.textContent}`;
     const total = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
 
@@ -3281,18 +3336,28 @@
               }).join("")}
             </div>`;
 
-        const isActive = item.active !== false;
-        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);${!isActive ? "border-color:rgba(224,72,60,0.55);opacity:0.78;" : ""}">
-          <div style="flex:1;min-width:200px;">
-            <strong>${escapeHtml(item.name)}</strong>
-            ${!isActive ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">Ausverkauft</span>` : ""}
+        const activeT1 = isItemActiveForTruck(item, "Truck 1");
+        const activeT2 = isItemActiveForTruck(item, "Truck 2");
+        const bothOff = !activeT1 && !activeT2;
+        const statusHint = bothOff
+          ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">Beide ausverkauft</span>`
+          : (!activeT1
+            ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">Truck 1 leer</span>`
+            : (!activeT2 ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">Truck 2 leer</span>` : ""));
+        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);${bothOff ? "border-color:rgba(224,72,60,0.55);opacity:0.78;" : ""}">
+          <div style="flex:1;min-width:190px;">
+            <strong>${escapeHtml(item.name)}</strong>${statusHint}
           </div>
-          <div class="row-flex" style="gap:8px;">
-            <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-weight:700;border:1px solid ${isActive ? "var(--ral-6018)" : "var(--danger)"};background:${isActive ? "var(--ral-6018-soft)" : "rgba(224,72,60,0.16)"};color:${isActive ? "#fff" : "#ff9991"};">
-              <input type="checkbox" data-toggle-active-item="${item.id}" ${isActive ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
-              <span>${isActive ? "Aktiv" : "Ausverkauft"}</span>
+          <div class="row-flex" style="gap:6px;">
+            <label title="Verfügbarkeit auf Foodtruck 1" style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;cursor:pointer;font-size:0.78rem;font-weight:700;border:1px solid ${activeT1 ? "var(--ral-6018)" : "var(--danger)"};background:${activeT1 ? "var(--ral-6018-soft)" : "rgba(224,72,60,0.16)"};color:${activeT1 ? "#fff" : "#ff9991"};">
+              <input type="checkbox" data-toggle-active-item="${item.id}" data-toggle-active-truck="Truck 1" ${activeT1 ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
+              <span>🟢 Truck 1</span>
             </label>
-            <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:92px;" />
+            <label title="Verfügbarkeit auf Foodtruck 2" style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;cursor:pointer;font-size:0.78rem;font-weight:700;border:1px solid ${activeT2 ? "var(--ral-6018)" : "var(--danger)"};background:${activeT2 ? "var(--ral-6018-soft)" : "rgba(224,72,60,0.16)"};color:${activeT2 ? "#fff" : "#ff9991"};">
+              <input type="checkbox" data-toggle-active-item="${item.id}" data-toggle-active-truck="Truck 2" ${activeT2 ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
+              <span>🟡 Truck 2</span>
+            </label>
+            <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:86px;" />
             <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Preis speichern</button>
           </div>
           ${extrasBadgesHtml}
@@ -3324,8 +3389,13 @@
     list.querySelectorAll("[data-toggle-active-item]").forEach(cb => {
       cb.onchange = async () => {
         const target = state.menu.find(m => m.id === cb.getAttribute("data-toggle-active-item"));
+        const truckKey = cb.getAttribute("data-toggle-active-truck") || "Truck 1";
         if (!target) return;
-        target.active = cb.checked;
+        if (!target.activeByTruck || typeof target.activeByTruck !== "object") {
+          target.activeByTruck = { "Truck 1": true, "Truck 2": true };
+        }
+        target.activeByTruck[truckKey] = cb.checked;
+        target.active = target.activeByTruck["Truck 1"] || target.activeByTruck["Truck 2"];
         renderAdmin();
         renderMenu();
         renderRecentOrders();
@@ -3368,6 +3438,30 @@
     await syncToFirebase();
     alert("Wochenspecial gespeichert.");
   };
+
+  async function reactivateProductsFor(trucks) {
+    const label = trucks.length === 2 ? "beide Trucks" : trucks[0];
+    if (!confirm(`Alle Produkte auf der Speisekarte für ${label} wieder auf „Aktiv“ setzen?`)) return;
+    (state.menu || []).forEach(item => {
+      if (!item.activeByTruck || typeof item.activeByTruck !== "object") {
+        item.activeByTruck = { "Truck 1": true, "Truck 2": true };
+      }
+      trucks.forEach(t => { item.activeByTruck[t] = true; });
+      item.active = item.activeByTruck["Truck 1"] || item.activeByTruck["Truck 2"];
+    });
+    renderAdmin();
+    renderMenu();
+    renderRecentOrders();
+    await syncToFirebase();
+  }
+
+  const btnReactAll = document.getElementById("btnReactivateAllProducts");
+  const btnReactT1 = document.getElementById("btnReactivateTruck1");
+  const btnReactT2 = document.getElementById("btnReactivateTruck2");
+  if (btnReactAll) btnReactAll.onclick = () => reactivateProductsFor(["Truck 1", "Truck 2"]);
+  if (btnReactT1) btnReactT1.onclick = () => reactivateProductsFor(["Truck 1"]);
+  if (btnReactT2) btnReactT2.onclick = () => reactivateProductsFor(["Truck 2"]);
+
 
   async function toggleEmergencyPause() {
     state.paused = !state.paused;
