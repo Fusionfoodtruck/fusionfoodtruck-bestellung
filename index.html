@@ -727,9 +727,57 @@
     font-size: 0.84rem;
     font-weight: 700;
   }
-  input[type="time"]:focus {
+  input[type="time"]:focus, input[type="date"]:focus {
     outline: none;
     border-color: var(--ral-6018);
+  }
+  input[type="date"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .badge-delivery {
+    display: inline-block;
+    background: rgba(245, 183, 0, 0.22);
+    border: 1px solid var(--accent);
+    color: #ffe28a;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+  .delivery-callout {
+    background: rgba(245, 183, 0, 0.14);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin: 7px 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffe28a;
+  }
+  .day-pill-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .day-pill-check.blocked {
+    border-color: var(--danger);
+    background: rgba(224, 72, 60, 0.18);
+    color: #ff9991;
   }
 
   /* Update-Banner (neue App-Version verfügbar) */
@@ -771,7 +819,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.50 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.53 Stripe</div>
     </div>
   </div>
 
@@ -843,7 +891,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.50</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.53</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -917,6 +965,77 @@
             <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;flex:2;" />
             <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
           </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="admin-accordion" id="adminCmtAccordion">
+      <summary>
+        <div class="acc-title-wrap">
+          <span style="font-size:1.25rem;">🎪</span>
+          <div>
+            <div>Messe-Modus: CMT Stuttgart (Truck 2)</div>
+            <span class="acc-subtitle">7 Tage (Mo–So), Lieferung (Halle &amp; Tor), Liefergebühr &amp; Lieferpause</span>
+          </div>
+        </div>
+        <span class="acc-chevron">▼</span>
+      </summary>
+      <div class="admin-accordion-body" style="padding-top:12px;">
+        <label class="switch-row">
+          <span><strong>CMT Messe-Modus aktivieren</strong> (Standort „Stuttgart — CMT Messe“ fest auf Truck 2 · alle 7 Tage Mo–So buchbar)</span>
+          <input type="checkbox" id="toggleCmtEnabled" />
+        </label>
+
+        <div class="row-flex" style="margin:10px 0 12px;gap:10px;">
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Zeitfenster Von:
+            <input type="time" id="cmtStartTimeInput" value="11:00" style="margin-left:4px;" />
+          </label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Bis:
+            <input type="time" id="cmtEndTimeInput" value="18:00" style="margin-left:4px;" />
+          </label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Liefergebühr (€, 0 = kostenlos):
+            <input type="number" id="cmtDeliveryFeeInput" min="0" step="0.50" value="0.00" style="width:92px;margin-left:4px;" />
+          </label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Kostenlos ab (€, 0 = aus):
+            <input type="number" id="cmtFreeDeliveryFromInput" min="0" step="1.00" value="0.00" style="width:92px;margin-left:4px;" />
+          </label>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveCmtSettings">CMT-Einstellungen speichern</button>
+        </div>
+
+        <div style="padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-weight:800;font-size:0.88rem;margin-bottom:8px;">🚚 Lieferung aussetzen (Sofort, tageweise oder Zeitraum)</div>
+          <label class="switch-row">
+            <span>⛔ Lieferung <strong>sofort aussetzen</strong> (nur „Selbstabholung direkt am Truck“ möglich)</span>
+            <input type="checkbox" id="toggleCmtDeliveryPaused" />
+          </label>
+
+          <div style="margin:10px 0;">
+            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:6px;">Tageweise aussetzen (angehakte Wochentage = keine Lieferung):</div>
+            <div class="row-flex" id="cmtBlockedDaysWrap" style="gap:6px;"></div>
+          </div>
+
+          <div style="margin:12px 0 8px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;">
+            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:8px;">Zeitraum aussetzen (Datum Von–Bis und optional Uhrzeitfenster):</div>
+            <div class="row-flex" style="gap:8px;margin-bottom:8px;">
+              <label style="font-size:0.8rem;color:var(--muted);">Datum Von:
+                <input type="date" id="cmtPauseFromInput" style="margin-left:4px;" />
+              </label>
+              <label style="font-size:0.8rem;color:var(--muted);">Datum Bis:
+                <input type="date" id="cmtPauseToInput" style="margin-left:4px;" />
+              </label>
+            </div>
+            <div class="row-flex" style="gap:8px;">
+              <label style="font-size:0.8rem;color:var(--muted);">Optional Uhrzeit Von:
+                <input type="time" id="cmtPauseTimeFromInput" style="margin-left:4px;" />
+              </label>
+              <label style="font-size:0.8rem;color:var(--muted);">Uhrzeit Bis:
+                <input type="time" id="cmtPauseTimeToInput" style="margin-left:4px;" />
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveCmtPauseRange">Zeitraum speichern</button>
+              <button type="button" class="btn btn-sm" id="btnClearCmtPauseRange">Zeitraum löschen</button>
+            </div>
+          </div>
+          <div id="adminCmtStatusSummary" style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-top:6px;"></div>
         </div>
       </div>
     </details>
@@ -1130,12 +1249,32 @@
     <div style="font-weight:700;font-size:0.88rem;">Wähle deine Abholzeit aus</div>
     <div class="slot-grid" id="slotGrid"></div>
 
+    <div id="cmtFulfillmentBox" class="pay-box hidden" style="border-color:var(--ral-6018);">
+      <div style="font-weight:800;font-size:0.88rem;">🎪 CMT Stuttgart — Abholung oder Lieferung wählen</div>
+      <label class="pay-option">
+        <input type="radio" name="cmtFulfillment" id="cmtOptPickup" value="pickup" checked />
+        <span>🍔 Selbstabholung direkt am Truck</span>
+      </label>
+      <label class="pay-option" id="cmtOptDeliveryLabel">
+        <input type="radio" name="cmtFulfillment" id="cmtOptDelivery" value="delivery" />
+        <span id="cmtOptDeliveryText">🚚 Lieferung (Halle &amp; Tor — kostenlos)</span>
+      </label>
+      <div id="cmtDeliveryPausedNote" class="lock-note hidden" style="margin-top:8px;margin-bottom:0;"></div>
+      <div id="cmtDeliveryFields" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+        <div style="font-size:0.8rem;color:var(--accent);font-weight:700;margin-bottom:6px;">Pflichtangaben für die Lieferung auf dem Messegelände:</div>
+        <div class="row-flex">
+          <input type="text" id="cmtHallInput" placeholder="Halle * (z. B. Halle 1)" style="flex:1;min-width:140px;" />
+          <input type="text" id="cmtGateInput" placeholder="Tor * (z. B. Tor 3)" style="flex:1;min-width:140px;" />
+        </div>
+      </div>
+    </div>
+
     <div class="confirm-box">
-      <div style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Gewählter Abholort</div>
+      <div id="checkoutConfirmHeading" style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Gewählter Abholort &amp; Uhrzeit</div>
       <div id="checkoutLocationDisplay" style="font-weight:800;font-size:0.96rem;margin:3px 0 8px;color:#fff;"></div>
       <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;">
         <input type="checkbox" id="confirmLocationCheck" style="margin-top:3px;" />
-        <span>Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort & Wochentag abhole.</span>
+        <span id="confirmLocationLabelText">Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort, Wochentag &amp; zur gewählten Uhrzeit abhole.</span>
       </label>
     </div>
 
@@ -1218,7 +1357,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.50</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.53</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1243,12 +1382,12 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.50";
+  const APP_VERSION = "3.53";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
-    "Ausverkauft-Status jetzt getrennt nach Foodtruck 1 & Foodtruck 2: Ist ein Artikel auf einem Truck leer, bleibt er am anderen Truck ganz normal bestellbar.",
-    "Schnell-Reset im Admin-Bereich: Mit einem Klick lassen sich alle Produkte für Truck 1, Truck 2 oder beide Trucks wieder aktivieren.",
-    "Individuelle Abholzeiten pro Standort (Standard 11:00–18:00 Uhr, Heidenheim 11:00–13:00 Uhr) & automatische Update-Prüfung."
+    "Neu im CMT Messe-Modus: Liefergebühr + optionaler Bestellwert „Kostenlos ab (€)“ im Admin-Bereich frei einstellbar.",
+    "Im Checkout wird automatisch berechnet, ob die Lieferung kostenlos ist – inkl. Hinweis, wie viel noch bis zur kostenlosen Lieferung fehlt.",
+    "CMT Stuttgart (Truck 2) für alle 7 Tage (Mo–So), Selbstabholung direkt am Truck oder Lieferung (Halle & Tor) sowie flexible Lieferpause."
   ];
   const ADMIN_PIN = "17051705";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
@@ -1431,7 +1570,7 @@
     },
     {
       id: "tripple-cheese", category: "Burger", sortOrder: 9,
-      name: "Tripple-Cheese-Burger (Normal)",
+      name: "Tripple-Cheese-Burger",
       desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 1x Cheddar, 1x Gouda, 1x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip",
       price: 12.50,
       ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"],
@@ -1587,6 +1726,126 @@
     return base;
   }
 
+  const DEFAULT_CMT_MODE = {
+    enabled: false,
+    label: "Stuttgart — CMT Messe",
+    truck: "Truck 2",
+    startTime: "11:00",
+    endTime: "18:00",
+    deliveryFee: 0.00,
+    freeDeliveryFrom: 0.00,
+    deliveryPaused: false,
+    deliveryBlockedDays: [],
+    deliveryPauseFrom: "",
+    deliveryPauseTo: "",
+    deliveryPauseTimeFrom: "",
+    deliveryPauseTimeTo: ""
+  };
+
+  function isValidDateStr(d) {
+    return typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.trim());
+  }
+
+  function migrateCmtMode(raw) {
+    const base = JSON.parse(JSON.stringify(DEFAULT_CMT_MODE));
+    if (!raw || typeof raw !== "object") return base;
+    base.enabled = Boolean(raw.enabled);
+    if (typeof raw.label === "string" && raw.label.trim()) base.label = raw.label.trim();
+    base.truck = "Truck 2";
+    if (isValidTimeStr(raw.startTime)) base.startTime = raw.startTime.trim();
+    if (isValidTimeStr(raw.endTime)) base.endTime = raw.endTime.trim();
+    const fee = Number(raw.deliveryFee);
+    base.deliveryFee = (!Number.isNaN(fee) && fee >= 0) ? Math.round(fee * 100) / 100 : 0.00;
+    const freeFrom = Number(raw.freeDeliveryFrom);
+    base.freeDeliveryFrom = (!Number.isNaN(freeFrom) && freeFrom >= 0) ? Math.round(freeFrom * 100) / 100 : 0.00;
+    base.deliveryPaused = Boolean(raw.deliveryPaused);
+    base.deliveryBlockedDays = Array.isArray(raw.deliveryBlockedDays)
+      ? Array.from(new Set(raw.deliveryBlockedDays.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6)))
+      : [];
+    base.deliveryPauseFrom = isValidDateStr(raw.deliveryPauseFrom) ? raw.deliveryPauseFrom.trim() : "";
+    base.deliveryPauseTo = isValidDateStr(raw.deliveryPauseTo) ? raw.deliveryPauseTo.trim() : "";
+    base.deliveryPauseTimeFrom = isValidTimeStr(raw.deliveryPauseTimeFrom) ? raw.deliveryPauseTimeFrom.trim() : "";
+    base.deliveryPauseTimeTo = isValidTimeStr(raw.deliveryPauseTimeTo) ? raw.deliveryPauseTimeTo.trim() : "";
+    return base;
+  }
+
+  function calcCmtDeliveryFee(itemsSum, cmtObj) {
+    const cmt = migrateCmtMode(cmtObj || state.cmtMode);
+    const baseFee = Number(cmt.deliveryFee || 0);
+    const threshold = Number(cmt.freeDeliveryFrom || 0);
+    const sum = Number(itemsSum || 0);
+    if (baseFee <= 0) {
+      return { fee: 0, baseFee: 0, threshold, freeUnlocked: false, missingForFree: 0 };
+    }
+    if (threshold > 0 && sum >= threshold) {
+      return { fee: 0, baseFee, threshold, freeUnlocked: true, missingForFree: 0 };
+    }
+    const missing = (threshold > 0 && sum < threshold) ? Math.max(0, Math.round((threshold - sum) * 100) / 100) : 0;
+    return { fee: baseFee, baseFee, threshold, freeUnlocked: false, missingForFree: missing };
+  }
+
+  function getNextDateStrForWeekday(dayNum) {
+    const now = new Date();
+    const diff = (Number(dayNum) - now.getDay() + 7) % 7;
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    const y = target.getFullYear();
+    const m = String(target.getMonth() + 1).padStart(2, "0");
+    const d = String(target.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatDateDE(iso) {
+    if (!isValidDateStr(iso)) return "";
+    const [y, m, d] = iso.split("-");
+    return `${d}.${m}.${y}`;
+  }
+
+  function getCmtDeliveryStatus(selectedDayNum, selectedSlotTime) {
+    const cmt = migrateCmtMode(state.cmtMode);
+    if (cmt.deliveryPaused) {
+      return { allowed: false, reason: "Lieferung ist aktuell vorübergehend ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich." };
+    }
+    if (cmt.deliveryBlockedDays.includes(Number(selectedDayNum))) {
+      return { allowed: false, reason: "Lieferung ist an diesem Wochentag ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich." };
+    }
+    const hasDateRange = Boolean(cmt.deliveryPauseFrom || cmt.deliveryPauseTo);
+    const hasTimeRange = Boolean(cmt.deliveryPauseTimeFrom && cmt.deliveryPauseTimeTo);
+
+    let dateMatches = !hasDateRange;
+    if (hasDateRange) {
+      const targetIso = getNextDateStrForWeekday(selectedDayNum);
+      const fromIso = cmt.deliveryPauseFrom || "0000-01-01";
+      const toIso = cmt.deliveryPauseTo || "9999-12-31";
+      dateMatches = targetIso >= fromIso && targetIso <= toIso;
+    }
+
+    if (hasDateRange && dateMatches && !hasTimeRange) {
+      const rangeTxt = (cmt.deliveryPauseFrom && cmt.deliveryPauseTo)
+        ? `${formatDateDE(cmt.deliveryPauseFrom)} – ${formatDateDE(cmt.deliveryPauseTo)}`
+        : (cmt.deliveryPauseFrom ? `ab ${formatDateDE(cmt.deliveryPauseFrom)}` : `bis ${formatDateDE(cmt.deliveryPauseTo)}`);
+      return { allowed: false, reason: `Lieferung ist im Zeitraum (${rangeTxt}) ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich.` };
+    }
+
+    if (hasTimeRange && dateMatches) {
+      const checkTime = isValidTimeStr(selectedSlotTime) ? selectedSlotTime : "";
+      if (checkTime && checkTime >= cmt.deliveryPauseTimeFrom && checkTime <= cmt.deliveryPauseTimeTo) {
+        return { allowed: false, reason: `Lieferung ist von ${cmt.deliveryPauseTimeFrom} bis ${cmt.deliveryPauseTimeTo} Uhr ausgesetzt. Bitte wähle eine andere Uhrzeit oder Selbstabholung direkt am Truck.` };
+      }
+      if (!checkTime) {
+        const now = new Date();
+        if (Number(selectedDayNum) === now.getDay()) {
+          const curHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+          if (curHHMM >= cmt.deliveryPauseTimeFrom && curHHMM <= cmt.deliveryPauseTimeTo) {
+            return { allowed: true, hint: `Hinweis: Lieferung ist heute von ${cmt.deliveryPauseTimeFrom}–${cmt.deliveryPauseTimeTo} Uhr ausgesetzt.` };
+          }
+        }
+        return { allowed: true, hint: `Hinweis: Lieferung ist im Zeitfenster ${cmt.deliveryPauseTimeFrom}–${cmt.deliveryPauseTimeTo} Uhr ausgesetzt.` };
+      }
+    }
+
+    return { allowed: true, reason: "", hint: "" };
+  }
+
   function isBlockedExtra(label) {
     return BLOCKED_EXTRA_NAMES.has(String(label || "").trim().toLowerCase());
   }
@@ -1653,12 +1912,14 @@
       bonFontScale: 100
     },
     schedule: migrateSchedule(null),
+    cmtMode: migrateCmtMode(null),
     menu: migrateMenu(null),
     orders: []
   };
   let knownOrderIds = new Set();
   let cart = [];
   let selectedSlot = "";
+  let selectedCmtFulfillment = "pickup";
   let activeCustomItem = null;
   let adminUnlocked = false;
   try {
@@ -2132,6 +2393,7 @@
           features: { ...state.features, ...(parsed.features || {}) },
           logoDataUrl: parsed.logoDataUrl || "",
           schedule: migrateSchedule(parsed.schedule),
+          cmtMode: migrateCmtMode(parsed.cmtMode),
           menu: migrateMenu(parsed.menu)
         };
       }
@@ -2160,6 +2422,7 @@
             features: { ...state.features, ...(remote.features || {}) },
             logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
             schedule: migrateSchedule(remote.schedule || state.schedule),
+            cmtMode: migrateCmtMode(remote.cmtMode || state.cmtMode),
             menu: migrateMenu(remote.menu || state.menu),
             orders: Array.isArray(remote.orders) ? remote.orders : state.orders
           };
@@ -2193,6 +2456,7 @@
         features: { ...state.features, ...(remote.features || {}) },
         logoDataUrl: remote.logoDataUrl || state.logoDataUrl || "",
         schedule: migrateSchedule(remote.schedule || state.schedule),
+        cmtMode: migrateCmtMode(remote.cmtMode || state.cmtMode),
         menu: migrateMenu(remote.menu || state.menu),
         orders: incomingOrders
       };
@@ -2258,18 +2522,27 @@
       new: { badge: "⏳ Eingegangen — Warte auf Bestätigung vom Truck", ready: false },
       confirmed: { badge: "👍 Bestätigt vom Truck — Vorbereitung läuft", ready: false },
       prep: { badge: "🔥 Dein Burger liegt frisch auf dem Grill!", ready: false },
-      ready: { badge: "✅ ABHOLBEREIT AM TRUCK! Komm gerne vor.", ready: true }
+      ready: {
+        badge: order.fulfillmentType === "delivery"
+          ? `🚚 UNTERWEGS ZU HALLE ${escapeHtml(order.deliveryHall)} / TOR ${escapeHtml(order.deliveryGate)}!`
+          : "✅ ABHOLBEREIT AM TRUCK! Komm gerne vor.",
+        ready: true
+      }
     };
     const st = statusMap[order.status] || statusMap.new;
     box.classList.toggle("ready", st.ready);
     box.classList.remove("hidden");
 
+    const trackerLocLine = order.fulfillmentType === "delivery"
+      ? `Lieferzeit: <strong>${escapeHtml(order.slot)} Uhr</strong> · 🚚 Halle <strong>${escapeHtml(order.deliveryHall)}</strong>, Tor <strong>${escapeHtml(order.deliveryGate)}</strong> (${escapeHtml(order.location)})`
+      : `Abholzeit: <strong>${escapeHtml(order.slot)} Uhr</strong> · ${escapeHtml(order.location)}${order.isCmt ? " · Selbstabholung direkt am Truck" : ""}`;
+
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
         <div>
-          <div style="font-size:0.75rem;text-transform:uppercase;font-weight:800;color:var(--ral-6018);">Deine Live-Bestellung · ${order.id}</div>
+          <div style="font-size:0.75rem;text-transform:uppercase;font-weight:800;color:var(--ral-6018);">Deine Live-Bestellung · ${escapeHtml(order.id)}</div>
           <div style="font-size:1.08rem;font-weight:800;margin:4px 0;">${st.badge}</div>
-          <div style="font-size:0.82rem;color:var(--muted);">Abholzeit: <strong>${order.slot} Uhr</strong> · ${order.location}</div>
+          <div style="font-size:0.82rem;color:var(--muted);">${trackerLocLine}</div>
         </div>
         <button type="button" class="btn btn-sm" id="dismissGuestTrackerBtn" title="Ausblenden">✕</button>
       </div>
@@ -2339,22 +2612,51 @@
       </div>`;
     }).join("");
 
+    const isDelBon = order.fulfillmentType === "delivery";
+    const bonHeaderText = isDelBon
+      ? `LIEFERUNG: ${escapeHtml(order.slot)} UHR`
+      : `ABHOLUNG: ${escapeHtml(order.slot)} UHR`;
+    const bonFulfillmentBlock = isDelBon
+      ? `<div style="margin:5px 0 6px;padding:4px 6px;border:3px solid #000;font-size:${pt(16.5)};font-weight:900;line-height:1.2;">LIEFERUNG CMT:<br>HALLE: ${escapeHtml(order.deliveryHall)} · TOR: ${escapeHtml(order.deliveryGate)}</div>`
+      : (order.isCmt ? `<div style="margin:4px 0;font-size:${pt(14.5)};font-weight:900;">SELBSTABHOLUNG DIREKT AM TRUCK</div>` : "");
+    const bonDeliveryFeeLine = (isDelBon && Number(order.deliveryFee || 0) > 0)
+      ? `<div style="font-size:${pt(13.5)};font-weight:bold;margin-top:4px;">Inkl. Liefergebühr: ${formatEur(order.deliveryFee)}</div>`
+      : "";
+
     area.innerHTML = `
-      <div style="font-size:${pt(19)};font-weight:900;white-space:nowrap;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:5px;line-height:1.15;">ABHOLUNG: ${escapeHtml(order.slot)} UHR</div>
+      <div style="font-size:${pt(19)};font-weight:900;white-space:nowrap;border-bottom:3px solid #000;padding-bottom:4px;margin-bottom:5px;line-height:1.15;">${bonHeaderText}</div>
+      ${bonFulfillmentBlock}
       <div style="font-size:${pt(13.5)};font-weight:bold;line-height:1.22;">${escapeHtml(order.id)} · ${escapeHtml(order.truck)}</div>
       <div style="font-size:${pt(15)};margin-bottom:6px;line-height:1.22;">Kunde: <strong>${escapeHtml(order.customerName)}</strong>${order.customerPhone ? `<br>Tel: ${escapeHtml(order.customerPhone)}` : ""}</div>
       <div style="border-top:3px solid #000;padding-top:6px;margin:5px 0;">${itemsLines}</div>
+      ${bonDeliveryFeeLine}
       <div style="font-size:${pt(15)};font-weight:900;margin-top:6px;line-height:1.22;">STRIPE BEZAHLT (${formatEur(order.total)})</div>
     `;
     window.print();
   }
 
+  function getLocationsForDay(dayNum) {
+    const sched = state.schedule || DEFAULT_SCHEDULE;
+    const regular = (sched[Number(dayNum)] || []).filter(l => l.truck !== "OFF").map(l => ({ ...l, isCmt: false }));
+    const cmt = migrateCmtMode(state.cmtMode);
+    if (cmt.enabled) {
+      regular.push({
+        id: "cmt-stuttgart",
+        label: cmt.label || "Stuttgart — CMT Messe",
+        truck: "Truck 2",
+        startTime: cmt.startTime || "11:00",
+        endTime: cmt.endTime || "18:00",
+        isCmt: true
+      });
+    }
+    return regular;
+  }
+
   function getSelectedLocationObj() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
-    if (!daySel || !locSel || !daySel.value) return null;
-    const sched = state.schedule || DEFAULT_SCHEDULE;
-    const list = sched[Number(daySel.value)] || [];
+    if (!daySel || !locSel || daySel.value === "") return null;
+    const list = getLocationsForDay(Number(daySel.value));
     return list.find(l => l.id === locSel.value) || null;
   }
 
@@ -2376,14 +2678,46 @@
     return item.active !== false;
   }
 
+  function syncDaySelectOptions() {
+    const daySel = document.getElementById("daySelect");
+    if (!daySel) return;
+    const cmt = migrateCmtMode(state.cmtMode);
+    const days = cmt.enabled
+      ? [
+          { val: 1, text: "Montag" },
+          { val: 2, text: "Dienstag" },
+          { val: 3, text: "Mittwoch" },
+          { val: 4, text: "Donnerstag" },
+          { val: 5, text: "Freitag" },
+          { val: 6, text: "Samstag" },
+          { val: 0, text: "Sonntag" }
+        ]
+      : [
+          { val: 2, text: "Dienstag" },
+          { val: 3, text: "Mittwoch" },
+          { val: 4, text: "Donnerstag" },
+          { val: 5, text: "Freitag" }
+        ];
+    const prevVal = daySel.value !== "" ? Number(daySel.value) : null;
+    const nowDay = new Date().getDay();
+    const targetDay = (prevVal !== null && days.some(d => d.val === prevVal))
+      ? prevVal
+      : (days.some(d => d.val === nowDay) ? nowDay : days[0].val);
+    const sig = days.map(d => d.val).join(",");
+    if (daySel.getAttribute("data-days-sig") !== sig) {
+      daySel.innerHTML = days.map(d => `<option value="${d.val}" ${d.val === targetDay ? "selected" : ""}>${d.text}</option>`).join("");
+      daySel.setAttribute("data-days-sig", sig);
+    }
+  }
+
   function refreshLocationDropdowns() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
-    if (!daySel || !locSel || !daySel.value) return;
+    if (!daySel || !locSel) return;
+    syncDaySelectOptions();
+    if (daySel.value === "") return;
     const prevId = locSel.value;
-    const sched = state.schedule || DEFAULT_SCHEDULE;
-    const allForDay = sched[Number(daySel.value)] || sched[2] || [];
-    const activeList = allForDay.filter(l => l.truck !== "OFF");
+    const activeList = getLocationsForDay(Number(daySel.value));
 
     if (!activeList.length) {
       locSel.innerHTML = `<option value="" data-truck="">Aktuell kein aktiver Standort an diesem Tag</option>`;
@@ -2402,23 +2736,20 @@
     const startT = (locObj && locObj.startTime) || "11:00";
     const endT = (locObj && locObj.endTime) || "18:00";
     const infoEl = document.getElementById("activeTruckInfo");
-    infoEl.textContent = `Zugehörig: ${truck} · Abholung: ${startT}–${endT} Uhr`;
+    if (locObj && locObj.isCmt) {
+      const delSt = getCmtDeliveryStatus(Number(daySel.value), "");
+      const modeHint = delSt.allowed ? "Abholung & Lieferung (Halle/Tor)" : "Nur Selbstabholung am Truck";
+      infoEl.textContent = `Zugehörig: ${truck} · ${startT}–${endT} Uhr · ${modeHint}`;
+    } else {
+      infoEl.textContent = `Zugehörig: ${truck} · Abholung: ${startT}–${endT} Uhr`;
+    }
     infoEl.style.color = "var(--ral-6018)";
   }
 
   function initLocationSelectors() {
     const daySel = document.getElementById("daySelect");
     const locSel = document.getElementById("locationSelect");
-    const days = [
-      { val: 2, text: "Dienstag" },
-      { val: 3, text: "Mittwoch" },
-      { val: 4, text: "Donnerstag" },
-      { val: 5, text: "Freitag" }
-    ];
-    const nowDay = new Date().getDay();
-    const sched = state.schedule || DEFAULT_SCHEDULE;
-    const defaultDay = sched[nowDay] ? nowDay : 2;
-    daySel.innerHTML = days.map(d => `<option value="${d.val}" ${d.val === defaultDay ? "selected" : ""}>${d.text}</option>`).join("");
+    syncDaySelectOptions();
 
     const onLocationSelectionChanged = () => {
       refreshLocationDropdowns();
@@ -2730,8 +3061,12 @@
       const saved = JSON.parse(raw);
       const nameInp = document.getElementById("customerNameInput");
       const phoneInp = document.getElementById("customerPhoneInput");
+      const hallInp = document.getElementById("cmtHallInput");
+      const gateInp = document.getElementById("cmtGateInput");
       if (saved && saved.name && !nameInp.value) nameInp.value = saved.name;
       if (saved && saved.phone && !phoneInp.value) phoneInp.value = saved.phone;
+      if (saved && saved.hall && hallInp && !hallInp.value) hallInp.value = saved.hall;
+      if (saved && saved.gate && gateInp && !gateInp.value) gateInp.value = saved.gate;
       if (saved && (saved.name || saved.phone)) document.getElementById("clearSavedCustomerBtn").classList.remove("hidden");
     } catch (e) {}
   }
@@ -2945,15 +3280,102 @@
     const truck = (locOpt && locOpt.getAttribute("data-truck")) || "Truck 1";
     const startT = (locObj && locObj.startTime) || "11:00";
     const endT = (locObj && locObj.endTime) || "18:00";
-    document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} (${truck} · ${startT}–${endT} Uhr)`;
 
     const limit = Number(state.slotLimit || 2);
     const slotGrid = document.getElementById("slotGrid");
     const availableSlots = buildSlots(locObj, dayNum);
     if (!availableSlots.includes(selectedSlot)) selectedSlot = "";
 
+    const isCmt = Boolean(locObj && locObj.isCmt);
+    const cmt = migrateCmtMode(state.cmtMode);
+    const cmtBox = document.getElementById("cmtFulfillmentBox");
+    const optPickup = document.getElementById("cmtOptPickup");
+    const optDelivery = document.getElementById("cmtOptDelivery");
+    const optDeliveryLabel = document.getElementById("cmtOptDeliveryLabel");
+    const optDeliveryText = document.getElementById("cmtOptDeliveryText");
+    const pausedNote = document.getElementById("cmtDeliveryPausedNote");
+    const delFields = document.getElementById("cmtDeliveryFields");
+    const hallInp = document.getElementById("cmtHallInput");
+    const gateInp = document.getElementById("cmtGateInput");
+
+    const itemsSum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+    const feeInfo = calcCmtDeliveryFee(itemsSum, cmt);
+    let activeDeliveryFee = 0;
+
+    if (isCmt) {
+      cmtBox.classList.remove("hidden");
+      const delSt = getCmtDeliveryStatus(dayNum, selectedSlot);
+      let feeText = "kostenlos";
+      if (feeInfo.baseFee > 0) {
+        if (feeInfo.freeUnlocked) {
+          feeText = `kostenlos (ab ${formatEur(feeInfo.threshold)} erreicht!)`;
+        } else if (feeInfo.threshold > 0) {
+          feeText = `+${formatEur(feeInfo.fee)} · kostenlos ab ${formatEur(feeInfo.threshold)} (noch ${formatEur(feeInfo.missingForFree)})`;
+        } else {
+          feeText = `+${formatEur(feeInfo.fee)}`;
+        }
+      }
+      optDeliveryText.textContent = `🚚 Lieferung (Halle & Tor — ${feeText})`;
+
+      if (!delSt.allowed) {
+        selectedCmtFulfillment = "pickup";
+        optDelivery.disabled = true;
+        optDeliveryLabel.style.opacity = "0.48";
+        optDeliveryLabel.style.cursor = "not-allowed";
+        pausedNote.textContent = `⛔ ${delSt.reason}`;
+        pausedNote.classList.remove("hidden");
+      } else {
+        optDelivery.disabled = false;
+        optDeliveryLabel.style.opacity = "1";
+        optDeliveryLabel.style.cursor = "pointer";
+        if (delSt.hint) {
+          pausedNote.textContent = `ℹ️ ${delSt.hint}`;
+          pausedNote.classList.remove("hidden");
+        } else {
+          pausedNote.classList.add("hidden");
+        }
+      }
+
+      optPickup.checked = selectedCmtFulfillment !== "delivery";
+      optDelivery.checked = selectedCmtFulfillment === "delivery";
+      delFields.classList.toggle("hidden", selectedCmtFulfillment !== "delivery");
+      if (selectedCmtFulfillment === "delivery") {
+        activeDeliveryFee = feeInfo.fee;
+      }
+
+      optPickup.onchange = () => { selectedCmtFulfillment = "pickup"; renderCheckout(); };
+      optDelivery.onchange = () => { selectedCmtFulfillment = "delivery"; renderCheckout(); };
+      if (hallInp) hallInp.oninput = () => updateCheckoutConfirmSummary();
+      if (gateInp) gateInp.oninput = () => updateCheckoutConfirmSummary();
+    } else {
+      cmtBox.classList.add("hidden");
+      selectedCmtFulfillment = "pickup";
+    }
+
+    function updateCheckoutConfirmSummary() {
+      const slotDisplayText = selectedSlot ? `${selectedSlot} Uhr` : "Bitte Uhrzeit wählen";
+      const headingEl = document.getElementById("checkoutConfirmHeading");
+      const labelEl = document.getElementById("confirmLocationLabelText");
+      if (isCmt && selectedCmtFulfillment === "delivery") {
+        const hVal = (hallInp && hallInp.value.trim()) || "___";
+        const gVal = (gateInp && gateInp.value.trim()) || "___";
+        headingEl.textContent = "Gewählte Lieferung (CMT Stuttgart)";
+        document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} · ${slotDisplayText} · 🚚 Lieferung: Halle ${hVal}, Tor ${gVal}`;
+        labelEl.textContent = "Ich bestätige ausdrücklich Standort, Wochentag, Uhrzeit sowie Halle & Tor für die Lieferung.";
+      } else if (isCmt) {
+        headingEl.textContent = "Gewählter Abholort & Uhrzeit";
+        document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} · ${slotDisplayText} · Selbstabholung direkt am Truck`;
+        labelEl.textContent = "Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort, Wochentag & zur gewählten Uhrzeit direkt am Truck abhole.";
+      } else {
+        headingEl.textContent = "Gewählter Abholort & Uhrzeit";
+        document.getElementById("checkoutLocationDisplay").textContent = `${dayLabel} · ${locOpt ? locOpt.textContent : ""} · ${slotDisplayText} (${truck})`;
+        labelEl.textContent = "Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort, Wochentag & zur gewählten Uhrzeit abhole.";
+      }
+    }
+    updateCheckoutConfirmSummary();
+
     if (!availableSlots.length) {
-      slotGrid.innerHTML = `<div class="lock-note" style="grid-column:1 / -1;margin:0;">Für diesen Tag sind aktuell keine Abholzeiten mehr verfügbar (Abholung: ${startT}–${endT} Uhr). Bitte wähle ggf. einen anderen Wochentag.</div>`;
+      slotGrid.innerHTML = `<div class="lock-note" style="grid-column:1 / -1;margin:0;">Für diesen Tag sind aktuell keine Zeiten mehr verfügbar (${startT}–${endT} Uhr). Bitte wähle ggf. einen anderen Wochentag.</div>`;
     } else {
       slotGrid.innerHTML = availableSlots.map(slot => {
         const count = state.orders.filter(o => o.truck === truck && o.slot === slot && o.status !== "done").length;
@@ -2969,8 +3391,12 @@
       btn.onclick = () => { selectedSlot = btn.getAttribute("data-slot"); renderCheckout(); };
     });
 
-    const sum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
-    document.getElementById("checkoutTotalText").textContent = `Gesamt: ${formatEur(sum)}`;
+    const grandTotal = itemsSum + activeDeliveryFee;
+    document.getElementById("checkoutTotalText").textContent = activeDeliveryFee > 0
+      ? `Gesamt: ${formatEur(grandTotal)} (inkl. ${formatEur(activeDeliveryFee)} Lieferung)`
+      : (isCmt && selectedCmtFulfillment === "delivery" && feeInfo.freeUnlocked
+        ? `Gesamt: ${formatEur(grandTotal)} (Lieferung kostenlos 🎉)`
+        : `Gesamt: ${formatEur(grandTotal)}`);
   }
 
   document.getElementById("submitOrderBtn").onclick = async () => {
@@ -3002,14 +3428,40 @@
       const names = soldOutInCart.map(x => x.name).join(", ");
       return alert(`Folgende Artikel in deinem Warenkorb sind an diesem Standort (${truck}) aktuell ausverkauft: ${names}. Bitte entferne sie aus dem Warenkorb.`);
     }
+    const locObj = getSelectedLocationObj();
+    const isCmt = Boolean(locObj && locObj.isCmt);
+    const cmt = migrateCmtMode(state.cmtMode);
+    const fulfillmentType = (isCmt && selectedCmtFulfillment === "delivery") ? "delivery" : "pickup";
+    let deliveryHall = "";
+    let deliveryGate = "";
+    let deliveryFee = 0;
+
+    const itemsSum = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+    if (fulfillmentType === "delivery") {
+      const delSt = getCmtDeliveryStatus(Number(daySel.value), selectedSlot);
+      if (!delSt.allowed) {
+        return alert(delSt.reason || "Lieferung ist für diese Zeit aktuell ausgesetzt.");
+      }
+      deliveryHall = (document.getElementById("cmtHallInput").value || "").trim();
+      deliveryGate = (document.getElementById("cmtGateInput").value || "").trim();
+      if (!deliveryHall) return alert("Bitte gib bei Lieferung unbedingt deine Halle an.");
+      if (!deliveryGate) return alert("Bitte gib bei Lieferung unbedingt dein Tor an.");
+      deliveryFee = calcCmtDeliveryFee(itemsSum, cmt).fee;
+    }
+
     const locationLabel = `${dayLabel} · ${locOpt.textContent}`;
-    const total = cart.reduce((acc, c) => acc + c.unitPrice * Number(c.quantity || 1), 0);
+    const total = itemsSum + deliveryFee;
 
     const draftOrder = {
       id: `FFT-${Date.now().toString().slice(-5)}`,
       truck,
       location: locationLabel,
       slot: selectedSlot,
+      isCmt,
+      fulfillmentType,
+      deliveryHall,
+      deliveryGate,
+      deliveryFee,
       customerName: name,
       customerPhone: phone,
       paymentMethod: "Stripe Checkout",
@@ -3021,7 +3473,12 @@
 
     try {
       if (document.getElementById("rememberCustomerCheck").checked) {
-        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify({ name, phone }));
+        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify({
+          name,
+          phone,
+          hall: deliveryHall || (document.getElementById("cmtHallInput") ? document.getElementById("cmtHallInput").value.trim() : ""),
+          gate: deliveryGate || (document.getElementById("cmtGateInput") ? document.getElementById("cmtGateInput").value.trim() : "")
+        }));
       }
       sessionStorage.setItem(PENDING_STRIPE_KEY, JSON.stringify(draftOrder));
     } catch (e) {}
@@ -3030,6 +3487,17 @@
     const oldText = btn.textContent;
     btn.textContent = "Weiterleitung zu Stripe...";
 
+    const stripeItems = [...draftOrder.items];
+    if (fulfillmentType === "delivery" && deliveryFee > 0) {
+      stripeItems.push({
+        name: `Liefergebühr CMT (Halle ${deliveryHall} / Tor ${deliveryGate})`,
+        quantity: 1,
+        unitPrice: deliveryFee,
+        removed: [],
+        extras: []
+      });
+    }
+
     try {
       const res = await fetchWithTimeout("/.netlify/functions/create-checkout", {
         method: "POST",
@@ -3037,11 +3505,13 @@
         body: JSON.stringify({
           orderId: draftOrder.id,
           truck: draftOrder.truck,
-          location: draftOrder.location,
+          location: fulfillmentType === "delivery"
+            ? `${draftOrder.location} · Lieferung Halle ${deliveryHall} / Tor ${deliveryGate}`
+            : draftOrder.location,
           slot: draftOrder.slot,
           customerName: draftOrder.customerName,
           customerPhone: draftOrder.customerPhone,
-          items: draftOrder.items,
+          items: stripeItems,
           origin: window.location.origin
         })
       }, 10000);
@@ -3105,7 +3575,10 @@
           </div>
           <span style="font-size:0.82rem;color:var(--muted);">${o.location}</span>
         </div>
-        <div style="margin:6px 0;font-size:0.92rem;">Kunde: <strong>${o.customerName}</strong> · Tel: <a href="tel:${o.customerPhone}" style="color:var(--ral-6018);font-weight:700;">${o.customerPhone || "-"}</a></div>
+        ${o.fulfillmentType === "delivery"
+          ? `<div class="delivery-callout">🚚 LIEFERUNG (CMT): HALLE ${escapeHtml(o.deliveryHall)} · TOR ${escapeHtml(o.deliveryGate)}${Number(o.deliveryFee || 0) > 0 ? ` · Gebühr: ${formatEur(o.deliveryFee)}` : " · kostenlos"}</div>`
+          : (o.isCmt ? `<div style="margin:5px 0;"><span class="badge-pay">🍔 SELBSTABHOLUNG DIREKT AM TRUCK</span></div>` : "")}
+        <div style="margin:6px 0;font-size:0.92rem;">Kunde: <strong>${escapeHtml(o.customerName)}</strong> · Tel: <a href="tel:${escapeHtml(o.customerPhone)}" style="color:var(--ral-6018);font-weight:700;">${escapeHtml(o.customerPhone || "-")}</a></div>
         <ul style="margin:6px 0 10px;padding-left:18px;font-size:0.92rem;line-height:1.45;">
           ${(o.items || []).map(it => {
             const sub = [];
@@ -3281,6 +3754,91 @@
     });
   }
 
+  const toggleCmtEnabledEl = document.getElementById("toggleCmtEnabled");
+  if (toggleCmtEnabledEl) {
+    toggleCmtEnabledEl.onchange = async () => {
+      state.cmtMode = { ...migrateCmtMode(state.cmtMode), enabled: toggleCmtEnabledEl.checked };
+      renderCmtAdmin();
+      refreshLocationDropdowns();
+      renderMenu();
+      await syncToFirebase();
+    };
+  }
+
+  const toggleCmtDelPausedEl = document.getElementById("toggleCmtDeliveryPaused");
+  if (toggleCmtDelPausedEl) {
+    toggleCmtDelPausedEl.onchange = async () => {
+      state.cmtMode = { ...migrateCmtMode(state.cmtMode), deliveryPaused: toggleCmtDelPausedEl.checked };
+      renderCmtAdmin();
+      refreshLocationDropdowns();
+      await syncToFirebase();
+    };
+  }
+
+  const btnSaveCmtSettings = document.getElementById("btnSaveCmtSettings");
+  if (btnSaveCmtSettings) {
+    btnSaveCmtSettings.onclick = async () => {
+      const st = document.getElementById("cmtStartTimeInput").value;
+      const en = document.getElementById("cmtEndTimeInput").value;
+      const feeVal = parseFloat(String(document.getElementById("cmtDeliveryFeeInput").value).replace(",", "."));
+      const freeFromVal = parseFloat(String(document.getElementById("cmtFreeDeliveryFromInput").value).replace(",", "."));
+      if (!isValidTimeStr(st) || !isValidTimeStr(en)) return alert("Bitte gültige Uhrzeiten (Von/Bis) angeben.");
+      if (Number.isNaN(feeVal) || feeVal < 0) return alert("Bitte gültige Liefergebühr (>= 0) angeben.");
+      if (Number.isNaN(freeFromVal) || freeFromVal < 0) return alert("Bitte gültigen Betrag für „Kostenlos ab“ (>= 0) angeben.");
+      state.cmtMode = {
+        ...migrateCmtMode(state.cmtMode),
+        startTime: st,
+        endTime: en,
+        deliveryFee: Math.round(feeVal * 100) / 100,
+        freeDeliveryFrom: Math.round(freeFromVal * 100) / 100
+      };
+      renderCmtAdmin();
+      refreshLocationDropdowns();
+      await syncToFirebase();
+      alert("CMT-Einstellungen gespeichert.");
+    };
+  }
+
+  const btnSaveCmtPauseRange = document.getElementById("btnSaveCmtPauseRange");
+  if (btnSaveCmtPauseRange) {
+    btnSaveCmtPauseRange.onclick = async () => {
+      const dFrom = document.getElementById("cmtPauseFromInput").value.trim();
+      const dTo = document.getElementById("cmtPauseToInput").value.trim();
+      const tFrom = document.getElementById("cmtPauseTimeFromInput").value.trim();
+      const tTo = document.getElementById("cmtPauseTimeToInput").value.trim();
+      if (dFrom && dTo && dFrom > dTo) return alert("„Datum Von“ darf nicht nach „Datum Bis“ liegen.");
+      if ((tFrom && !tTo) || (!tFrom && tTo)) return alert("Bitte bei der Uhrzeitpause sowohl Von als auch Bis angeben (oder beide leer lassen).");
+      if (tFrom && tTo && tFrom > tTo) return alert("„Uhrzeit Von“ darf nicht nach „Uhrzeit Bis“ liegen.");
+      state.cmtMode = {
+        ...migrateCmtMode(state.cmtMode),
+        deliveryPauseFrom: dFrom,
+        deliveryPauseTo: dTo,
+        deliveryPauseTimeFrom: tFrom,
+        deliveryPauseTimeTo: tTo
+      };
+      renderCmtAdmin();
+      refreshLocationDropdowns();
+      await syncToFirebase();
+      alert("Lieferpause-Zeitraum gespeichert.");
+    };
+  }
+
+  const btnClearCmtPauseRange = document.getElementById("btnClearCmtPauseRange");
+  if (btnClearCmtPauseRange) {
+    btnClearCmtPauseRange.onclick = async () => {
+      state.cmtMode = {
+        ...migrateCmtMode(state.cmtMode),
+        deliveryPauseFrom: "",
+        deliveryPauseTo: "",
+        deliveryPauseTimeFrom: "",
+        deliveryPauseTimeTo: ""
+      };
+      renderCmtAdmin();
+      refreshLocationDropdowns();
+      await syncToFirebase();
+    };
+  }
+
   document.getElementById("btnResetScheduleDefaults").onclick = async () => {
     if (!confirm("Alle Standorte wieder auf den Standard-Tourenplan (Truck 1 & Truck 2) zurücksetzen?")) return;
     state.schedule = migrateSchedule(null);
@@ -3289,8 +3847,93 @@
     await syncToFirebase();
   };
 
+  function renderCmtAdmin() {
+    const cmt = migrateCmtMode(state.cmtMode);
+    state.cmtMode = cmt;
+    const enEl = document.getElementById("toggleCmtEnabled");
+    const stEl = document.getElementById("cmtStartTimeInput");
+    const endEl = document.getElementById("cmtEndTimeInput");
+    const feeEl = document.getElementById("cmtDeliveryFeeInput");
+    const freeFromEl = document.getElementById("cmtFreeDeliveryFromInput");
+    const pauseEl = document.getElementById("toggleCmtDeliveryPaused");
+    const fromEl = document.getElementById("cmtPauseFromInput");
+    const toEl = document.getElementById("cmtPauseToInput");
+    const tFromEl = document.getElementById("cmtPauseTimeFromInput");
+    const tToEl = document.getElementById("cmtPauseTimeToInput");
+    const daysWrap = document.getElementById("cmtBlockedDaysWrap");
+    const summaryEl = document.getElementById("adminCmtStatusSummary");
+
+    if (!enEl || !daysWrap) return;
+    enEl.checked = cmt.enabled;
+    stEl.value = cmt.startTime || "11:00";
+    endEl.value = cmt.endTime || "18:00";
+    feeEl.value = Number(cmt.deliveryFee || 0).toFixed(2);
+    if (freeFromEl) freeFromEl.value = Number(cmt.freeDeliveryFrom || 0).toFixed(2);
+    pauseEl.checked = cmt.deliveryPaused;
+    fromEl.value = cmt.deliveryPauseFrom || "";
+    toEl.value = cmt.deliveryPauseTo || "";
+    tFromEl.value = cmt.deliveryPauseTimeFrom || "";
+    tToEl.value = cmt.deliveryPauseTimeTo || "";
+
+    const dayDefs = [
+      { val: 1, short: "Mo" },
+      { val: 2, short: "Di" },
+      { val: 3, short: "Mi" },
+      { val: 4, short: "Do" },
+      { val: 5, short: "Fr" },
+      { val: 6, short: "Sa" },
+      { val: 0, short: "So" }
+    ];
+    daysWrap.innerHTML = dayDefs.map(d => {
+      const blocked = cmt.deliveryBlockedDays.includes(d.val);
+      return `<label class="day-pill-check ${blocked ? "blocked" : ""}">
+        <input type="checkbox" data-cmt-block-day="${d.val}" ${blocked ? "checked" : ""} style="accent-color:var(--danger);cursor:pointer;" />
+        <span>${d.short}${blocked ? " ⛔" : ""}</span>
+      </label>`;
+    }).join("");
+
+    daysWrap.querySelectorAll("[data-cmt-block-day]").forEach(cb => {
+      cb.onchange = async () => {
+        const dVal = Number(cb.getAttribute("data-cmt-block-day"));
+        const set = new Set(state.cmtMode.deliveryBlockedDays || []);
+        if (cb.checked) set.add(dVal);
+        else set.delete(dVal);
+        state.cmtMode.deliveryBlockedDays = Array.from(set);
+        renderCmtAdmin();
+        refreshLocationDropdowns();
+        await syncToFirebase();
+      };
+    });
+
+    if (summaryEl) {
+      if (!cmt.enabled) {
+        summaryEl.textContent = "Status: CMT Messe-Modus ist AUS (normaler Jahresbetrieb Di–Fr).";
+        summaryEl.style.color = "var(--muted)";
+      } else {
+        const feeSummary = cmt.deliveryFee > 0
+          ? `${formatEur(cmt.deliveryFee)}${cmt.freeDeliveryFrom > 0 ? ` (ab ${formatEur(cmt.freeDeliveryFrom)} kostenlos)` : ""}`
+          : "kostenlos";
+        const parts = [`CMT aktiv (${cmt.startTime}–${cmt.endTime} Uhr, Gebühr: ${feeSummary})`];
+        if (cmt.deliveryPaused) parts.push("Lieferung SOFORT AUSGESETZT");
+        if (cmt.deliveryBlockedDays.length) {
+          const names = dayDefs.filter(d => cmt.deliveryBlockedDays.includes(d.val)).map(d => d.short).join(", ");
+          parts.push(`Gesperrte Tage: ${names}`);
+        }
+        if (cmt.deliveryPauseFrom || cmt.deliveryPauseTo) {
+          parts.push(`Zeitraum: ${formatDateDE(cmt.deliveryPauseFrom) || "…"} – ${formatDateDE(cmt.deliveryPauseTo) || "…"}`);
+        }
+        if (cmt.deliveryPauseTimeFrom && cmt.deliveryPauseTimeTo) {
+          parts.push(`Uhrzeitpause: ${cmt.deliveryPauseTimeFrom}–${cmt.deliveryPauseTimeTo} Uhr`);
+        }
+        summaryEl.textContent = "Status: " + parts.join(" · ");
+        summaryEl.style.color = cmt.deliveryPaused ? "#ff8787" : "var(--ral-6018)";
+      }
+    }
+  }
+
   function renderAdmin() {
     if (!adminUnlocked) return;
+    renderCmtAdmin();
     renderScheduleAdmin();
     updatePauseUI();
     const f = state.features || {};
