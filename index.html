@@ -871,7 +871,7 @@
     <div class="emblem-wrap" id="headerEmblem"></div>
     <div>
       <div class="brand-title font-display">FUSION FOODTRUCK</div>
-      <div class="brand-sub">Best Burger in Town · v3.58 Stripe</div>
+      <div class="brand-sub">Best Burger in Town · v3.59 Stripe</div>
     </div>
   </div>
 
@@ -944,7 +944,7 @@
       <div class="row-flex">
         <a id="openPwaGuideFooterBtn">📲 Als App speichern</a>
         <span>·</span>
-        <a id="openChangelogFooterBtn">✨ Neu in v3.58</a>
+        <a id="openChangelogFooterBtn">✨ Neu in v3.59</a>
         <span>·</span>
         <a id="openImpressumBtn">Impressum</a>
         <span>·</span>
@@ -1434,7 +1434,7 @@
 <div class="modal-backdrop hidden" id="changelogModal">
   <div class="modal" style="max-width:480px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.58</h3>
+      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.59</h3>
       <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
     </div>
     <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
@@ -1459,7 +1459,7 @@
 
 <script>
 (function () {
-  const APP_VERSION = "3.58";
+  const APP_VERSION = "3.59";
   const SEEN_VERSION_KEY = "fft_seen_version_v1";
   const APP_CHANGELOG = [
     "Neu: Serverseitige PIN-Prüfung über Netlify – die Team-PIN steht nicht mehr im öffentlichen Quellcode der Webseite.",
@@ -1467,6 +1467,7 @@
     "Genereller Ein-/Aus-Schalter für die gesamte App im Admin-Bereich inkl. eigenem Offline-Hinweistext."
   ];
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
+  const STAFF_PIN_SESSION_KEY = "fft_staff_pin_v1";
   const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
   const STORAGE_KEY = "fft_state_v3_36_stripe";
   const PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1";
@@ -2264,13 +2265,16 @@
 
   async function syncToFirebase() {
     saveLocal();
+    const pin = (() => { try { return sessionStorage.getItem(STAFF_PIN_SESSION_KEY) || ""; } catch (e) { return ""; } })();
+    if (!pin) return;
     isSyncingToCloud = true;
     try {
-      await fetchWithTimeout(`${DB_URL}/appState.json`, {
-        method: "PUT",
+      const res = await fetchWithTimeout("/.netlify/functions/save-state", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(state)
-      }, 6000);
+        body: JSON.stringify({ pin, state })
+      }, 8000);
+      if (!res.ok) throw new Error("Save failed");
       document.getElementById("syncDot").className = "dot-live";
       document.getElementById("syncText").textContent = "Live Sync";
     } catch (e) {
@@ -2498,14 +2502,18 @@
     if (!sessionId) return;
 
     try {
-      const verifyRes = await fetchWithTimeout(`/.netlify/functions/verify-checkout?session_id=${encodeURIComponent(sessionId)}`, {}, 8000);
-      const verifyData = await verifyRes.json();
-
-      let pendingOrder = null;
+let pendingOrder = null;
       try {
         const rawPending = sessionStorage.getItem(PENDING_STRIPE_KEY);
         if (rawPending) pendingOrder = JSON.parse(rawPending);
       } catch (e) {}
+
+      const verifyRes = await fetchWithTimeout("/.netlify/functions/verify-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, order: pendingOrder })
+      }, 10000);
+      const verifyData = await verifyRes.json();
 
       window.history.replaceState({}, document.title, window.location.pathname + (isTabletMode ? "?view=tablet" : ""));
 
@@ -2517,10 +2525,11 @@
       if (pendingOrder && pendingOrder.id) {
         const exists = (state.orders || []).some(o => o.id === pendingOrder.id);
         if (!exists) {
-          const confirmedOrder = {
+          const confirmedOrder = verifyData.order || {
             ...pendingOrder,
             paidOnline: true,
             stripeSessionId: sessionId,
+            total: typeof verifyData.amountTotal === "number" ? verifyData.amountTotal / 100 : Number(pendingOrder.total || 0),
             status: "new",
             createdAt: new Date().toISOString()
           };
@@ -2529,7 +2538,7 @@
           try { localStorage.setItem("fft_guest_active_order_id", confirmedOrder.id); } catch (e) {}
           saveRecentOrder(confirmedOrder);
           renderRecentOrders();
-          await syncToFirebase();
+          saveLocal();
           if (adminUnlocked) renderOrders(true);
           renderGuestTracker();
         }
@@ -3813,6 +3822,10 @@
           slot: draftOrder.slot,
           customerName: draftOrder.customerName,
           customerPhone: draftOrder.customerPhone,
+          isCmt: draftOrder.isCmt,
+       fulfillmentType: draftOrder.fulfillmentType,
+       deliveryHall: draftOrder.deliveryHall,
+       deliveryGate: draftOrder.deliveryGate,
           items: stripeItems,
           origin: window.location.origin
         })
@@ -4597,6 +4610,7 @@
       if (res.ok && data && data.valid === true) {
         adminUnlocked = true;
         try { sessionStorage.setItem(STAFF_UNLOCK_KEY, "1"); } catch (e) {}
+        try { sessionStorage.setItem(STAFF_PIN_SESSION_KEY, val); } catch (e) {}
         document.getElementById("staffNav").classList.add("visible");
         closePinModal();
         const fn = pendingAdminAction;
