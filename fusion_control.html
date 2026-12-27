@@ -44,13 +44,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-base); }
     ::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--ral-6018); }
 
-    /* Toast */
     #toast {
       position: fixed;
       right: 16px;
@@ -69,7 +67,6 @@
     }
     .toast-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--ral-6018); flex-shrink: 0; }
 
-    /* Reset Modal */
     #resetModal {
       position: fixed;
       inset: 0;
@@ -99,7 +96,6 @@
     .modal-text { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #D1D5DB; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    /* Shell */
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
     .top-header {
       position: sticky; top: 0; z-index: 30; height: 64px;
@@ -131,7 +127,6 @@
     .brand-logo-slot.lg { width: 48px; height: 48px; border: 1px solid var(--border-dark); }
     .brand-logo-slot img, .brand-logo-slot svg { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    /* Buttons & Inputs */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 700;
@@ -160,7 +155,6 @@
     .input-sm, .select-sm { padding: 6px 9px; font-size: 12px; border-radius: 9px; }
     .label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
 
-    /* Body Grid */
     .body-row { display: flex; flex: 1; min-height: 0; position: relative; }
     .sidebar-overlay { position: fixed; inset: 0; z-index: 35; background: rgba(0, 0, 0, 0.72); }
     .sidebar {
@@ -209,76 +203,51 @@
     .card-accent { border-color: rgba(87, 166, 57, 0.45); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
     .col-span-2 { grid-column: span 2; }
     .col-span-3 { grid-column: span 3; }
 
-    .week-switcher {
-      display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px;
-      background: var(--bg-card); border: 1px solid var(--border-dark);
-    }
-    .week-btn {
-      padding: 6px 12px; border-radius: 8px; border: none; background: transparent;
-      color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .week-switcher { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-dark); }
+    .week-btn { padding: 6px 12px; border-radius: 8px; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; }
     .week-btn.active { background: var(--ral-6018); color: #fff; }
 
-    /* Table */
     .table-wrap { background: var(--bg-card); border: 1px solid var(--border-dark); border-radius: 18px; overflow-x: auto; }
     table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: left; }
     th { padding: 13px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: rgba(18, 18, 18, 0.65); border-bottom: 1px solid var(--border-dark); }
     td { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--border-dark); font-size: 13px; }
     tr.today-row { background: rgba(87, 166, 57, 0.08); }
 
-    /* Menu cards */
-    .menu-item-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border-radius: 12px; background: var(--bg-base); border: 1px solid var(--border-dark);
-    }
-    .truck-check {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
-      border-radius: 8px; border: 1px solid var(--border-dark); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .menu-item-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg-base); border: 1px solid var(--border-dark); }
+    .truck-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-dark); font-size: 12px; font-weight: 700; cursor: pointer; }
     .truck-check.t1-on { border-color: var(--ral-6018); background: var(--ral-6018-dim); color: #fff; }
     .truck-check.t2-on { border-color: rgba(251, 191, 36, 0.7); background: rgba(245, 158, 11, 0.16); color: #fff; }
     .truck-check.off { border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
     .soldout-tag { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(239, 68, 68, 0.2); color: #FCA5A5; font-weight: 700; }
 
-    /* Special preview */
-    .special-preview {
-      border-radius: 18px; padding: 22px; min-height: 290px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      background: linear-gradient(145deg, #1b2218 0%, var(--bg-card) 55%, var(--bg-base) 100%);
-      border: 1px solid rgba(87, 166, 57, 0.55); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-    }
-    .price-pill {
-      font-size: 22px; font-weight: 900; color: #fff; background: rgba(18, 18, 18, 0.85);
-      padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(87, 166, 57, 0.45);
-    }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-card { padding: 12px 14px; border-radius: 12px; background: var(--bg-base); border: 1px solid var(--border-dark); cursor: pointer; text-align: left; }
+    .mode-card.active { border-color: var(--ral-6018); background: var(--ral-6018-dim); }
+    .mode-card strong { display: block; font-size: 13px; color: #fff; }
+    .mode-card span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Mobile nav */
-    .mobile-menu-btn {
-      display: none; padding: 8px; border-radius: 10px;
-      background: var(--bg-base); border: 1px solid var(--border-dark); color: #E5E7EB; cursor: pointer;
-    }
-    .mobile-nav {
-      display: none; position: fixed; inset: auto 0 0 0; z-index: 40; height: 64px;
-      background: rgba(30, 30, 30, 0.97); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-dark); grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    .mobile-nav-btn {
-      background: transparent; border: none; color: var(--text-muted);
-      font-size: 10px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .quote-line-row { display: grid; grid-template-columns: minmax(0, 2.2fr) 95px 110px 38px; gap: 8px; align-items: center; padding: 8px; border-radius: 10px; background: var(--bg-base); border: 1px solid var(--border-dark); }
+    .quote-sum-box { padding: 14px 16px; border-radius: 14px; background: var(--bg-base); border: 1px solid var(--border-dark); }
+    .quote-sum-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); padding: 4px 0; }
+    .quote-sum-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 900; color: var(--ral-6018); padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-dark); }
+    .saved-quote-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-base); border: 1px solid var(--border-dark); }
+
+    .special-preview { border-radius: 18px; padding: 22px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #1b2218 0%, var(--bg-card) 55%, var(--bg-base) 100%); border: 1px solid rgba(87, 166, 57, 0.55); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45); }
+    .price-pill { font-size: 22px; font-weight: 900; color: #fff; background: rgba(18, 18, 18, 0.85); padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(87, 166, 57, 0.45); }
+
+    .mobile-menu-btn { display: none; padding: 8px; border-radius: 10px; background: var(--bg-base); border: 1px solid var(--border-dark); color: #E5E7EB; cursor: pointer; }
+    .mobile-nav { display: none; position: fixed; inset: auto 0 0 0; z-index: 40; height: 64px; background: rgba(30, 30, 30, 0.97); backdrop-filter: blur(8px); border-top: 1px solid var(--border-dark); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .mobile-nav-btn { background: transparent; border: none; color: var(--text-muted); font-size: 10px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .mobile-nav-btn.active { color: var(--ral-6018); font-weight: 800; }
 
     @media (max-width: 1024px) {
       .mobile-menu-btn { display: inline-flex; }
-      .sidebar {
-        position: fixed; inset: 0 auto 0 0; z-index: 45;
-        transform: translateX(-100%); transition: transform 0.2s ease-out;
-      }
+      .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 45; transform: translateX(-100%); transition: transform 0.2s ease-out; }
       .sidebar.open { transform: translateX(0); }
       .mobile-nav { display: grid; }
       .main-area { padding: 18px 16px 88px; }
@@ -286,26 +255,20 @@
       .col-span-2, .col-span-3 { grid-column: span 1; }
     }
     @media (max-width: 768px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-4, .mode-switch { grid-template-columns: 1fr; }
       .sync-badge { display: none; }
+      .quote-line-row { grid-template-columns: 1fr 1fr; }
     }
 
-    /* Print sheet */
     #printSheet { display: none; }
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
-      html, body {
-        background: #FFFFFF !important; color: #111827 !important; margin: 0 !important; padding: 0 !important;
-        width: 100% !important; height: 100% !important;
-        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
-      }
+      html, body { background: #FFFFFF !important; color: #111827 !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .app-shell, .mobile-nav, #toast, #resetModal { display: none !important; }
-      #printSheet {
-        display: flex !important; flex-direction: column !important; width: 100% !important;
-        height: 277mm !important; max-height: 277mm !important; box-sizing: border-box !important;
-        overflow: hidden !important; color: #111827 !important; background: #FFFFFF !important;
-      }
-      .pdf-header { display: flex; justify-content: space-between; align-items: center; background: #1A1A1A !important; color: #fff !important; padding: 14px 18px; border-radius: 10px 10px 0 0; border-bottom: 5px solid #57A639 !important; }
+      #printSheet { display: flex !important; flex-direction: column !important; width: 100% !important; min-height: 277mm !important; box-sizing: border-box !important; color: #111827 !important; background: #FFFFFF !important; }
+      .pdf-header { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: #1A1A1A !important; color: #fff !important; padding: 14px 18px; border-radius: 10px 10px 0 0; border-bottom: 5px solid #57A639 !important; }
+      .pdf-sender-block { margin-top: 5px; font-size: 7.4pt; line-height: 1.35; color: #E5E7EB !important; }
+      .pdf-sender-block strong { color: #fff !important; }
       .pdf-brand { display: flex; align-items: center; gap: 14px; }
       .pdf-logo-wrap { width: 52px; height: 52px; border-radius: 11px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
       .pdf-logo-wrap img, .pdf-logo-wrap svg { width: 100%; height: 100%; object-fit: contain; }
@@ -343,27 +306,28 @@
       .pdf-person-time { font-weight: 700; color: #57A639 !important; white-space: nowrap; }
       .pdf-empty { font-size: 6.8pt; color: #9CA3AF !important; font-style: italic; }
       .pdf-footer { display: flex; justify-content: space-between; border-top: 2.5px solid #57A639 !important; padding-top: 6px; font-size: 7.5pt; color: #4B5563 !important; }
+
+      .quote-pdf-sender { font-size: 7.8pt; color: #4B5563 !important; border-bottom: 1px solid #D1D5DB; padding-bottom: 5px; margin-bottom: 2px; }
+      .quote-pdf-box { padding: 14px 2px; display: flex; flex-direction: column; gap: 12px; }
+      .quote-pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .quote-pdf-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px 12px; background: #F9FAFB !important; font-size: 9pt; }
+      .quote-pdf-card h4 { margin: 0 0 5px; font-size: 8pt; text-transform: uppercase; color: #57A639 !important; letter-spacing: 0.05em; }
+      .quote-pdf-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+      .quote-pdf-table th { background: #F3F4F6 !important; color: #111827 !important; padding: 7px 8px; border-bottom: 1.5px solid #D1D5DB; text-align: left; }
+      .quote-pdf-table td { padding: 7px 8px; border-bottom: 1px solid #E5E7EB; color: #111827 !important; }
+      .quote-pdf-sums { margin-left: auto; width: 320px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px 12px; background: #F9FAFB !important; font-size: 9.2pt; }
+      .quote-pdf-sums div { display: flex; justify-content: space-between; padding: 3px 0; }
+      .quote-pdf-sums .grand { border-top: 2px solid #57A639 !important; margin-top: 5px; padding-top: 6px; font-weight: 900; font-size: 11pt; }
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="hidden" role="status" aria-live="polite">
-    <span class="toast-dot"></span>
-    <span id="toastText">Gespeichert</span>
-  </div>
+  <div id="toast" class="hidden" role="status" aria-live="polite"><span class="toast-dot"></span><span id="toastText">Gespeichert</span></div>
 
   <div id="resetModal" class="hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-warn">!</div>
-        <div>
-          <h3 class="modal-title">Lokale Daten zurücksetzen?</h3>
-          <p class="modal-sub">Schlüssel: <code>fusion_control_v6_data</code></p>
-        </div>
-      </div>
-      <p class="modal-text">
-        Alle gespeicherten Standorte, Dienstpläne, Wochenspecials, Logos und Links in diesem Browser werden auf die Standardwerte zurückgesetzt.
-      </p>
+      <div class="modal-head"><div class="modal-warn">!</div><div><h3 class="modal-title">Lokale Daten zurücksetzen?</h3><p class="modal-sub">Schlüssel: <code>fusion_control_v6_data</code></p></div></div>
+      <p class="modal-text">Alle gespeicherten Standorte, Dienstpläne, Wochenspecials, Catering-Angebote, Logos und Links in diesem Browser werden auf die Standardwerte zurückgesetzt.</p>
       <div class="modal-actions">
         <button type="button" id="cancelResetBtn" class="btn btn-secondary btn-sm">Abbrechen</button>
         <button type="button" id="confirmResetBtn" class="btn btn-danger btn-sm">Endgültig zurücksetzen</button>
@@ -377,17 +341,11 @@
         <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menü öffnen">☰</button>
         <div class="header-brand">
           <div id="headerLogoSlot" class="brand-logo-slot"></div>
-          <div>
-            <h1>FUSION <span>CONTROL</span></h1>
-            <p>Admin: Thomas &amp; Verena · Best Burger in Town</p>
-          </div>
+          <div><h1>FUSION <span>CONTROL</span></h1><p>Admin: Thomas &amp; Verena · Best Burger in Town</p></div>
         </div>
       </div>
       <div class="header-actions">
-        <span id="cloudSyncBadge" class="sync-badge">
-          <span class="sync-dot" id="cloudSyncDot"></span>
-          <span id="cloudSyncText">Lokal</span>
-        </span>
+        <span id="cloudSyncBadge" class="sync-badge"><span class="sync-dot" id="cloudSyncDot"></span><span id="cloudSyncText">Lokal</span></span>
         <button type="button" id="openResetBtn" class="btn btn-danger-ghost btn-sm">Reset</button>
         <button type="button" id="headerLeitstandBtn" class="btn btn-primary btn-sm">Bestell-App (Leitstand)</button>
       </div>
@@ -396,14 +354,7 @@
     <div class="body-row">
       <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
       <aside id="sidebar" class="sidebar">
-        <div class="sidebar-brand">
-          <div id="sidebarLogoSlot" class="brand-logo-slot"></div>
-          <div>
-            <div class="sidebar-brand-title">Fusion Food Truck GbR</div>
-            <div class="sidebar-brand-sub">Best Burger in Town</div>
-          </div>
-        </div>
-
+        <div class="sidebar-brand"><div id="sidebarLogoSlot" class="brand-logo-slot"></div><div><div class="sidebar-brand-title">Fusion Food Truck GbR</div><div class="sidebar-brand-sub">Best Burger in Town</div></div></div>
         <div class="nav-section">Hauptmodule</div>
         <nav class="nav-list">
           <button type="button" data-tab="dashboard" class="nav-btn"><span>Dashboard</span></button>
@@ -411,9 +362,9 @@
           <button type="button" data-tab="dienstplan" class="nav-btn"><span>Dienstplan</span></button>
           <button type="button" data-tab="speisekarte" class="nav-btn"><span>Speisekarte &amp; Monitore</span><span class="nav-pill live">Live</span></button>
           <button type="button" data-tab="special" class="nav-btn"><span>Wochenspecial</span></button>
+          <button type="button" data-tab="catering" class="nav-btn"><span>Catering-Angebote</span></button>
           <button type="button" data-tab="anbindung" class="nav-btn"><span>Anbindung &amp; Tools</span></button>
         </nav>
-
         <div class="nav-section">Roadmap (Ausbau)</div>
         <nav class="nav-list">
           <button type="button" data-tab="roadmap-fuhrpark" class="nav-btn"><span>Fuhrpark &amp; Technik</span><span class="nav-pill">Bald</span></button>
@@ -421,141 +372,47 @@
           <button type="button" data-tab="roadmap-einkauf" class="nav-btn"><span>Einkauf &amp; Lager</span><span class="nav-pill">Bald</span></button>
           <button type="button" data-tab="roadmap-ausbildung" class="nav-btn"><span>Team &amp; Ausbildung</span><span class="nav-pill">Bald</span></button>
         </nav>
-
-        <div class="sidebar-footer">
-          <div class="storage-box">
-            <strong><span class="toast-dot"></span>Lokaler Speicher aktiv</strong>
-            Alle Änderungen werden automatisch in <code>fusion_control_v6_data</code> gesichert.
-          </div>
-        </div>
+        <div class="sidebar-footer"><div class="storage-box"><strong><span class="toast-dot"></span>Lokaler Speicher aktiv</strong>Alle Änderungen werden automatisch in <code>fusion_control_v6_data</code> gesichert.</div></div>
       </aside>
 
       <main class="main-area">
         <div class="container-max">
           <section id="view-dashboard" class="tab-view fade-in stack-lg">
             <div class="page-head">
-              <div>
-                <span id="dashKwBadge" class="kw-badge">KW --</span>
-                <h2 class="page-title">Tagesübersicht &amp; Leitstand</h2>
-                <p id="dashDateText" class="page-sub"></p>
-              </div>
+              <div><span id="dashKwBadge" class="kw-badge">KW --</span><h2 class="page-title">Tagesübersicht &amp; Leitstand</h2><p id="dashDateText" class="page-sub"></p></div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" data-goto-tab="speisekarte" class="btn btn-primary btn-sm">Speisekarte &amp; Monitore</button>
+                <button type="button" data-goto-tab="catering" class="btn btn-primary btn-sm">Catering-Angebot</button>
+                <button type="button" data-goto-tab="speisekarte" class="btn btn-secondary btn-sm">Speisekarte &amp; Monitore</button>
                 <button type="button" data-goto-tab="standorte" class="btn btn-secondary btn-sm">Standorte</button>
                 <button type="button" data-goto-tab="dienstplan" class="btn btn-secondary btn-sm">Dienstplan</button>
               </div>
             </div>
-
             <div class="grid-2">
-              <div class="card stack-sm">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-                  <div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 1</div><h3 style="margin:2px 0 0;font-size:18px;color:#fff;">Mercedes Sprinter</h3></div>
-                  <span id="dashT1Time" class="nav-pill">--</span>
-                </div>
-                <div id="dashT1Loc" style="font-size:15px;font-weight:700;color:#fff;">--</div>
-                <div style="font-size:13px;color:var(--text-muted);">Team: <strong id="dashT1Team" style="color:#E5E7EB;">--</strong></div>
-                <div id="dashT1Note" style="font-size:12px;color:var(--text-dim);"></div>
-              </div>
-              <div class="card stack-sm">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-                  <div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 2</div><h3 style="margin:2px 0 0;font-size:18px;color:#fff;">Renault Master</h3></div>
-                  <span id="dashT2Time" class="nav-pill">--</span>
-                </div>
-                <div id="dashT2Loc" style="font-size:15px;font-weight:700;color:#fff;">--</div>
-                <div style="font-size:13px;color:var(--text-muted);">Team: <strong id="dashT2Team" style="color:#E5E7EB;">--</strong></div>
-                <div id="dashT2Note" style="font-size:12px;color:var(--text-dim);"></div>
-              </div>
+              <div class="card stack-sm"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;"><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 1</div><h3 style="margin:2px 0 0;font-size:18px;color:#fff;">Mercedes Sprinter</h3></div><span id="dashT1Time" class="nav-pill">--</span></div><div id="dashT1Loc" style="font-size:15px;font-weight:700;color:#fff;">--</div><div style="font-size:13px;color:var(--text-muted);">Team: <strong id="dashT1Team" style="color:#E5E7EB;">--</strong></div><div id="dashT1Note" style="font-size:12px;color:var(--text-dim);"></div></div>
+              <div class="card stack-sm"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;"><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 2</div><h3 style="margin:2px 0 0;font-size:18px;color:#fff;">Renault Master</h3></div><span id="dashT2Time" class="nav-pill">--</span></div><div id="dashT2Loc" style="font-size:15px;font-weight:700;color:#fff;">--</div><div style="font-size:13px;color:var(--text-muted);">Team: <strong id="dashT2Team" style="color:#E5E7EB;">--</strong></div><div id="dashT2Note" style="font-size:12px;color:var(--text-dim);"></div></div>
             </div>
-
             <div class="grid-3">
-              <div class="card col-span-2" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                    <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Aktives Wochenspecial</span>
-                    <span id="dashSpecialStatus" class="nav-pill live">Aktiv</span>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-                    <h3 id="dashSpecialName" style="margin:0;font-size:20px;color:#fff;">--</h3>
-                    <span id="dashSpecialPrice" style="font-size:20px;font-weight:900;color:var(--ral-6018);">--</span>
-                  </div>
-                  <p id="dashSpecialDesc" style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">--</p>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-dark);">
-                  <span id="dashSpecialCat" style="font-size:12px;color:var(--text-dim);">Kategorie: --</span>
-                  <button type="button" data-goto-tab="special" class="btn btn-secondary btn-sm">Special bearbeiten →</button>
-                </div>
-              </div>
-              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-                <div>
-                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Vorbereitungsküche (Heute)</div>
-                  <h3 id="dashPrepTeam" style="margin:8px 0 4px;font-size:17px;color:#fff;">--</h3>
-                  <p id="dashPrepNote" style="margin:0;font-size:13px;color:var(--text-muted);">--</p>
-                </div>
-                <div style="padding-top:10px;border-top:1px solid var(--border-dark);">
-                  <button type="button" data-goto-tab="dienstplan" class="btn btn-secondary btn-sm">Zur Wochenplanung →</button>
-                </div>
-              </div>
+              <div class="card col-span-2" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Aktives Wochenspecial</span><span id="dashSpecialStatus" class="nav-pill live">Aktiv</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><h3 id="dashSpecialName" style="margin:0;font-size:20px;color:#fff;">--</h3><span id="dashSpecialPrice" style="font-size:20px;font-weight:900;color:var(--ral-6018);">--</span></div><p id="dashSpecialDesc" style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">--</p></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-dark);"><span id="dashSpecialCat" style="font-size:12px;color:var(--text-dim);">Kategorie: --</span><button type="button" data-goto-tab="special" class="btn btn-secondary btn-sm">Special bearbeiten →</button></div></div>
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Vorbereitungsküche (Heute)</div><h3 id="dashPrepTeam" style="margin:8px 0 4px;font-size:17px;color:#fff;">--</h3><p id="dashPrepNote" style="margin:0;font-size:13px;color:var(--text-muted);">--</p></div><div style="padding-top:10px;border-top:1px solid var(--border-dark);"><button type="button" data-goto-tab="dienstplan" class="btn btn-secondary btn-sm">Zur Wochenplanung →</button></div></div>
             </div>
-
             <div class="grid-2">
-              <div class="card card-accent" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
-                <div><h4 style="margin:0;font-size:16px;color:#fff;">Bestell-Leitstand</h4><p style="margin:4px 0 0;font-size:12px;color:var(--text-muted);">Eingehende Bestellungen im Truck live abarbeiten (?view=tablet).</p></div>
-                <button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="btn btn-primary btn-sm">Öffnen</button>
-              </div>
-              <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
-                <div><h4 style="margin:0;font-size:16px;color:#fff;">Kundenansicht</h4><p style="margin:4px 0 0;font-size:12px;color:var(--text-muted);">Öffnet die Bestell-App so, wie deine Gäste sie sehen.</p></div>
-                <button type="button" data-open-link="kundenUrl" data-link-label="Kundenansicht" class="btn btn-secondary btn-sm">Öffnen</button>
-              </div>
+              <div class="card card-accent" style="display:flex;justify-content:space-between;align-items:center;gap:14px;"><div><h4 style="margin:0;font-size:16px;color:#fff;">Bestell-Leitstand</h4><p style="margin:4px 0 0;font-size:12px;color:var(--text-muted);">Eingehende Bestellungen im Truck live abarbeiten (?view=tablet).</p></div><button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="btn btn-primary btn-sm">Öffnen</button></div>
+              <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;"><div><h4 style="margin:0;font-size:16px;color:#fff;">Kundenansicht</h4><p style="margin:4px 0 0;font-size:12px;color:var(--text-muted);">Öffnet die Bestell-App so, wie deine Gäste sie sehen.</p></div><button type="button" data-open-link="kundenUrl" data-link-label="Kundenansicht" class="btn btn-secondary btn-sm">Öffnen</button></div>
             </div>
           </section>
 
           <section id="view-standorte" class="tab-view hidden fade-in stack-md">
-            <div class="page-head">
-              <div><h2 class="page-title">Standorte &amp; Kalenderwochen</h2><p class="page-sub">Plane beide Trucks für die laufende und kommende Woche. Jede Änderung speichert automatisch.</p></div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <div id="locWeekSwitcher" class="week-switcher"></div>
-                <button type="button" id="resetDefaultLocBtn" class="btn btn-secondary btn-sm">Standard-Woche laden</button>
-                <button type="button" id="printLocBtn" class="btn btn-primary btn-sm">Standortplan als PDF / A4 drucken</button>
-              </div>
-            </div>
+            <div class="page-head"><div><h2 class="page-title">Standorte &amp; Kalenderwochen</h2><p class="page-sub">Plane beide Trucks für die laufende und kommende Woche.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><div id="locWeekSwitcher" class="week-switcher"></div><button type="button" id="resetDefaultLocBtn" class="btn btn-secondary btn-sm">Standard-Woche laden</button><button type="button" id="printLocBtn" class="btn btn-primary btn-sm">Standortplan als PDF / A4 drucken</button></div></div>
             <div id="locationsContainer" class="stack-md"></div>
           </section>
 
           <section id="view-dienstplan" class="tab-view hidden fade-in stack-md">
-            <div class="page-head">
-              <div><h2 class="page-title">Dienstplan &amp; Team-Zuteilung</h2><p class="page-sub">Standorte und Schichtzeiten sind direkt bearbeitbar und mit dem Tab „Standorte“ synchron.</p></div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <div id="shiftWeekSwitcher" class="week-switcher"></div>
-                <button type="button" id="printShiftBtn" class="btn btn-primary btn-sm">Dienstplan als PDF / A4 drucken</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:150px;">Tag</th>
-                    <th>Foodtruck 1 (Mercedes Sprinter)</th>
-                    <th>Foodtruck 2 (Renault Master)</th>
-                    <th>Vorbereitungsküche</th>
-                  </tr>
-                </thead>
-                <tbody id="shiftsTableBody"></tbody>
-              </table>
-            </div>
+            <div class="page-head"><div><h2 class="page-title">Dienstplan &amp; Team-Zuteilung</h2><p class="page-sub">Standorte und Schichtzeiten sind direkt bearbeitbar.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><div id="shiftWeekSwitcher" class="week-switcher"></div><button type="button" id="printShiftBtn" class="btn btn-primary btn-sm">Dienstplan als PDF / A4 drucken</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th style="width:150px;">Tag</th><th>Foodtruck 1 (Mercedes Sprinter)</th><th>Foodtruck 2 (Renault Master)</th><th>Vorbereitungsküche</th></tr></thead><tbody id="shiftsTableBody"></tbody></table></div>
           </section>
 
           <section id="view-speisekarte" class="tab-view hidden fade-in stack-lg">
-            <div class="page-head">
-              <div>
-                <h2 class="page-title">Speisekarte &amp; Truck-Monitore</h2>
-                <p class="page-sub">Eine Hauptkarte für Bestell-App + beide Monitore. Ausverkauft-Status getrennt für Truck 1 &amp; Truck 2.</p>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button>
-                <button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button>
-              </div>
-            </div>
-
+            <div class="page-head"><div><h2 class="page-title">Speisekarte &amp; Truck-Monitore</h2><p class="page-sub">Eine Hauptkarte für Bestell-App + beide Monitore.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button><button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button></div></div>
             <div class="card stack-md">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -570,108 +427,148 @@
                   <a id="openMonitorT2Link" href="./monitor.html?truck=2&clean=1" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Monitor Truck 2 ↗</a>
                 </div>
               </div>
-
               <div class="grid-3" style="padding-top:12px;border-top:1px solid var(--border-dark);">
-                <div class="storage-box">
-                  <div style="font-size:11px;font-weight:800;color:var(--ral-6018);text-transform:uppercase;">Monitor-URL Truck 1 (Sprinter)</div>
-                  <code id="monitorUrlT1Text" style="display:block;margin-top:4px;color:#E5E7EB;word-break:break-all;"></code>
-                </div>
-                <div class="storage-box">
-                  <div style="font-size:11px;font-weight:800;color:#FBBF24;text-transform:uppercase;">Monitor-URL Truck 2 (Master)</div>
-                  <code id="monitorUrlT2Text" style="display:block;margin-top:4px;color:#E5E7EB;word-break:break-all;"></code>
-                </div>
-                <div class="storage-box">
-                  <div style="font-size:11px;font-weight:800;color:#E5E7EB;text-transform:uppercase;">Team-PIN für Live-Sync</div>
-                  <input id="adminCloudPinInput" type="password" autocomplete="current-password" placeholder="PIN für /.netlify/functions/save-state" class="input input-sm" style="margin-top:6px;" />
-                </div>
+                <div class="storage-box"><div style="font-size:11px;font-weight:800;color:var(--ral-6018);text-transform:uppercase;">Monitor-URL Truck 1 (Sprinter)</div><code id="monitorUrlT1Text" style="display:block;margin-top:4px;color:#E5E7EB;word-break:break-all;"></code></div>
+                <div class="storage-box"><div style="font-size:11px;font-weight:800;color:#FBBF24;text-transform:uppercase;">Monitor-URL Truck 2 (Master)</div><code id="monitorUrlT2Text" style="display:block;margin-top:4px;color:#E5E7EB;word-break:break-all;"></code></div>
+                <div class="storage-box"><div style="font-size:11px;font-weight:800;color:#E5E7EB;text-transform:uppercase;">Team-PIN für Live-Sync</div><input id="adminCloudPinInput" type="password" autocomplete="current-password" placeholder="PIN für /.netlify/functions/save-state" class="input input-sm" style="margin-top:6px;" /></div>
               </div>
             </div>
-
             <div id="masterMenuContainer" class="stack-md"></div>
           </section>
 
           <section id="view-special" class="tab-view hidden fade-in stack-lg">
-            <div class="page-head">
-              <div><h2 class="page-title">Wochenspecial verwalten</h2><p class="page-sub">Pflege dein aktuelles Special und synchronisiere es mit Hauptkarte &amp; Bestell-App.</p></div>
-              <div class="week-switcher">
-                <button type="button" id="specBtnCurrent" class="week-btn active">Diese Woche</button>
-                <button type="button" id="specBtnNext" class="week-btn">Nächste Woche</button>
-              </div>
-            </div>
+            <div class="page-head"><div><h2 class="page-title">Wochenspecial verwalten</h2><p class="page-sub">Pflege dein aktuelles Special.</p></div><div class="week-switcher"><button type="button" id="specBtnCurrent" class="week-btn active">Diese Woche</button><button type="button" id="specBtnNext" class="week-btn">Nächste Woche</button></div></div>
             <div class="grid-5">
               <form id="specialForm" class="card col-span-3 stack-md">
-                <div class="grid-2">
-                  <div class="col-span-2"><label class="label" for="spName">Name des Specials</label><input id="spName" type="text" required class="input" /></div>
-                  <div><label class="label" for="spCategory">Kategorie</label><select id="spCategory" class="select"><option value="Burger">Burger</option><option value="Beilage">Beilage</option><option value="Dessert">Dessert</option></select></div>
-                  <div><label class="label" for="spPrice">Verkaufspreis (€)</label><input id="spPrice" type="text" required class="input" /></div>
-                </div>
+                <div class="grid-2"><div class="col-span-2"><label class="label" for="spName">Name des Specials</label><input id="spName" type="text" required class="input" /></div><div><label class="label" for="spCategory">Kategorie</label><select id="spCategory" class="select"><option value="Burger">Burger</option><option value="Beilage">Beilage</option><option value="Dessert">Dessert</option></select></div><div><label class="label" for="spPrice">Verkaufspreis (€)</label><input id="spPrice" type="text" required class="input" /></div></div>
                 <div><label class="label" for="spDesc">Beschreibung</label><textarea id="spDesc" rows="3" class="textarea"></textarea></div>
-                <div class="grid-2">
-                  <div><label class="label" for="spStatus">Status</label><select id="spStatus" class="select"><option value="Aktiv">Aktiv</option><option value="Geplant">Geplant</option><option value="Entwurf">Entwurf</option></select></div>
-                  <div><label class="label" for="spNote">Einkaufs- / Prep-Notiz</label><input id="spNote" type="text" class="input" /></div>
-                </div>
+                <div class="grid-2"><div><label class="label" for="spStatus">Status</label><select id="spStatus" class="select"><option value="Aktiv">Aktiv</option><option value="Geplant">Geplant</option><option value="Entwurf">Entwurf</option></select></div><div><label class="label" for="spNote">Einkaufs- / Prep-Notiz</label><input id="spNote" type="text" class="input" /></div></div>
                 <div><button type="submit" class="btn btn-primary">Special speichern</button></div>
               </form>
-
               <div class="col-span-2 stack-sm">
                 <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);padding-left:4px;">Live-Vorschau</div>
-                <div class="special-preview">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                      <span class="btn-primary btn-sm" style="border-radius:9999px;padding:4px 10px;font-size:11px;text-transform:uppercase;">Wochenspecial</span>
-                      <span id="prevStatus" style="font-size:12px;font-weight:700;color:var(--ral-6018);">Aktiv</span>
-                    </div>
-                    <div id="prevCategory" style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);font-weight:700;">Burger</div>
-                    <h3 id="prevName" style="margin:4px 0 10px;font-size:24px;font-weight:900;color:#fff;">--</h3>
-                    <p id="prevDesc" style="margin:0;font-size:13px;color:#D1D5DB;line-height:1.5;">--</p>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;margin-top:20px;border-top:1px solid rgba(255,255,255,0.12);">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                      <div id="specialLogoSlot" class="brand-logo-slot sm"></div>
-                      <div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Fusion Food Truck GbR</div><div style="font-size:12px;font-weight:700;color:var(--ral-6018);">Best Burger in Town</div></div>
-                    </div>
-                    <div id="prevPrice" class="price-pill">--</div>
-                  </div>
-                </div>
+                <div class="special-preview"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="btn-primary btn-sm" style="border-radius:9999px;padding:4px 10px;font-size:11px;text-transform:uppercase;">Wochenspecial</span><span id="prevStatus" style="font-size:12px;font-weight:700;color:var(--ral-6018);">Aktiv</span></div><div id="prevCategory" style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);font-weight:700;">Burger</div><h3 id="prevName" style="margin:4px 0 10px;font-size:24px;font-weight:900;color:#fff;">--</h3><p id="prevDesc" style="margin:0;font-size:13px;color:#D1D5DB;line-height:1.5;">--</p></div><div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;margin-top:20px;border-top:1px solid rgba(255,255,255,0.12);"><div style="display:flex;align-items:center;gap:10px;"><div id="specialLogoSlot" class="brand-logo-slot sm"></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Fusion Food Truck GbR</div><div style="font-size:12px;font-weight:700;color:var(--ral-6018);">Best Burger in Town</div></div></div><div id="prevPrice" class="price-pill">--</div></div></div>
                 <div class="storage-box"><strong style="display:inline;color:#E5E7EB;">Interne Prep-Notiz:</strong> <span id="prevNote">--</span></div>
               </div>
             </div>
           </section>
 
+          <section id="view-catering" class="tab-view hidden fade-in stack-lg">
+            <div class="page-head">
+              <div>
+                <h2 class="page-title">Catering-Angebote</h2>
+                <p class="page-sub">Absender: <strong>Fusion Food Truck GbR · Thomas &amp; Verena Koppenstein · Abt-Dobler-Strasse 4 · Neresheim · Mobil: 015252674928</strong> · All-you-can-eat Pro-Kopf-Pauschale (inkl. Kinderstaffel) oder feste Produktanzahl – jeweils plus Gesamtpauschale (fest 7 % MwSt.).</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" id="btnDiscardQuote" class="btn btn-danger-ghost btn-sm">Entwurf verwerfen</button>
+                <button type="button" id="btnSaveQuote" class="btn btn-outline-green btn-sm">Angebot speichern</button>
+                <button type="button" id="btnPrintQuote" class="btn btn-primary btn-sm">Angebot als PDF / A4 drucken</button>
+                <button type="button" id="btnCreateInvoice" class="btn btn-outline-green btn-sm">Rechnung erstellen</button>
+              </div>
+            </div>
+
+            <div class="grid-5">
+              <div class="card col-span-3 stack-md">
+                <div class="grid-2">
+                  <div><label class="label" for="qCustomer">Kunde / Firma</label><input id="qCustomer" type="text" placeholder="z. B. Muster GmbH / Familie Müller" class="input" /></div>
+                  <div><label class="label" for="qContact">Ansprechpartner / E-Mail / Tel.</label><input id="qContact" type="text" placeholder="Name, E-Mail oder Telefon" class="input" /></div>
+                  <div><label class="label" for="qEventDate">Event-Datum</label><input id="qEventDate" type="text" placeholder="z. B. 15.05.2027" class="input" /></div>
+                  <div><label class="label" for="qEventTime">Uhrzeit / Einsatzfenster</label><input id="qEventTime" type="text" placeholder="z. B. 12:00 – 16:00 Uhr" class="input" /></div>
+                  <div><label class="label" for="qLocation">Veranstaltungsort</label><input id="qLocation" type="text" placeholder="Ort / Adresse" class="input" /></div>
+                  <div><label class="label" for="qTruck">Fahrzeug</label><select id="qTruck" class="select"><option value="Truck 1 (Mercedes Sprinter)">Truck 1 (Mercedes Sprinter)</option><option value="Truck 2 (Renault Master)">Truck 2 (Renault Master)</option><option value="Beide Trucks (Sprinter & Master)">Beide Trucks (Sprinter &amp; Master)</option></select></div>
+                </div>
+
+                <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm">
+                  <label class="label">Angebotsmodell wählen</label>
+                  <div class="mode-switch">
+                    <button type="button" id="qModeAyceBtn" class="mode-card"><strong>1. All-you-can-eat Pro-Kopf-Pauschale</strong><span>Erwachsene/ab 12 J., Kinder 6–12 J. (50 %), 0–5 J. frei</span></button>
+                    <button type="button" id="qModeFixedBtn" class="mode-card"><strong>2. Feste Anzahl an Produkten</strong><span>Ausgewählte Artikel aus der Speisekarte × Stückzahl</span></button>
+                  </div>
+                </div>
+
+                <div id="qAyceBox" class="storage-box stack-md hidden">
+                  <div class="grid-2">
+                    <div><label class="label" for="qAyceTitle">Bezeichnung der Pauschale</label><input id="qAyceTitle" type="text" class="input input-sm" /></div>
+                    <div><label class="label" for="qAycePrice">Normalpreis ab 12 J. (netto €)</label><input id="qAycePrice" type="number" step="0.50" min="0" class="input input-sm" /></div>
+                  </div>
+                  <div class="grid-3">
+                    <div><label class="label" for="qAdults">Personen ab 12 Jahren (100 %)</label><input id="qAdults" type="number" min="0" step="1" class="input input-sm" /></div>
+                    <div><label class="label" for="qKids6to12">Kinder 6–12 Jahre (50 %)</label><input id="qKids6to12" type="number" min="0" step="1" class="input input-sm" /></div>
+                    <div><label class="label" for="qKids0to5">Kinder 0–5 Jahre (frei)</label><input id="qKids0to5" type="number" min="0" step="1" class="input input-sm" /></div>
+                  </div>
+                  <div><label class="label" for="qAyceDesc">Enthaltene Leistungen / Auswahl</label><input id="qAyceDesc" type="text" placeholder="z. B. Burger-Auswahl, Pommes, Saucen unbegrenzt" class="input input-sm" /></div>
+                </div>
+
+                <div id="qFixedBox" class="stack-sm hidden">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+                    <span class="label" style="margin:0;">Produkte aus der Speisekarte (feste Anzahl)</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      <select id="qMenuPick" class="select select-sm" style="width:230px;"></select>
+                      <button type="button" id="btnAddMenuToQuote" class="btn btn-secondary btn-sm">+ Produkt hinzufügen</button>
+                    </div>
+                  </div>
+                  <div id="quoteLinesContainer" class="stack-sm"></div>
+                </div>
+
+                <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm">
+                  <label class="label" for="qCombinedFee">Gesamtpauschale für Anfahrt / Cateringzeit / Servicepersonal / Vor- &amp; Nachbereitung (netto €)</label>
+                  <input id="qCombinedFee" type="number" step="10" min="0" class="input input-sm" />
+                </div>
+
+                <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                    <span class="label" style="margin:0;">Angebotsannahme &amp; Anzahlung (Rechnung)</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                      <label class="truck-check t1-on"><input type="checkbox" id="qAccepted" /><span>Angebot angenommen</span></label>
+                      <label class="truck-check t2-on"><input type="checkbox" id="qDepositPaid" /><span>Anzahlung bezahlt</span></label>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div><label class="label" for="qDepositAmount">Anzahlung (brutto €)</label><input id="qDepositAmount" type="number" step="10" min="0" class="input input-sm" /></div>
+                    <div><label class="label" for="qDepositDueDate">Anzahlung fällig bis (Datum)</label><input id="qDepositDueDate" type="text" placeholder="z. B. 15.03.2027" class="input input-sm" /></div>
+                  </div>
+                </div>
+                <div><label class="label" for="qNotes">Hinweise / Bedingungen</label><textarea id="qNotes" rows="2" class="textarea" placeholder="Strombedarf 230 V"></textarea></div>
+              </div>
+
+              <div class="col-span-2 stack-md">
+                <div class="card stack-sm">
+                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Kalkulation (fest 7 % MwSt.)</div>
+                  <div class="quote-sum-box">
+                    <div class="quote-sum-row"><span id="qSumModeLabel">Pauschale / Produkte (netto)</span><strong id="qSumFood" style="color:#fff;">0,00 €</strong></div>
+                    <div class="quote-sum-row"><span>Anfahrt / Zeit / Personal / Prep (netto)</span><strong id="qSumFee" style="color:#fff;">0,00 €</strong></div>
+                    <div class="quote-sum-row"><span>Zwischensumme netto</span><strong id="qSumNet" style="color:#fff;">0,00 €</strong></div>
+                    <div class="quote-sum-row"><span>MwSt. (7 %)</span><strong id="qSumTax" style="color:#fff;">0,00 €</strong></div>
+                    <div class="quote-sum-total"><span>Gesamt brutto</span><span id="qSumGross">0,00 €</span></div>
+                    <div class="quote-sum-row" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(87,166,57,0.16);border:1px solid rgba(87,166,57,0.55);color:#fff;"><span style="font-weight:800;">Anzahlung (brutto)</span><strong id="qSumDeposit" style="color:#86EFAC;font-size:15px;">0,00 €</strong></div>
+                    <div class="quote-sum-row"><span>Verbleibender Restbetrag (brutto)</span><strong id="qSumRemaining" style="color:#FBBF24;">0,00 €</strong></div>
+                    <div id="qPerGuestHint" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
+                  </div>
+                </div>
+                <div class="card stack-sm">
+                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Gespeicherte Angebote</div>
+                  <div id="savedQuotesList" class="stack-sm"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section id="view-anbindung" class="tab-view hidden fade-in stack-lg">
-            <div><h2 class="page-title">Anbindung &amp; Tools (Bestell-App)</h2><p class="page-sub">Hinterlege hier deine URLs, Firebase-Adresse und optional euer eigenes Logo für Seite &amp; PDFs.</p></div>
+            <div><h2 class="page-title">Anbindung &amp; Tools (Bestell-App)</h2><p class="page-sub">Hinterlege hier deine URLs, Firebase-Adresse und optional euer eigenes Logo.</p></div>
             <div class="grid-3">
               <form id="linksForm" class="card col-span-2 stack-md">
                 <div><label class="label" for="inputLeitstandUrl">Bestell-App Leitstand-URL</label><div style="display:flex;gap:8px;"><input id="inputLeitstandUrl" type="url" class="input" /><button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="btn btn-primary btn-sm">Öffnen ↗</button></div></div>
                 <div><label class="label" for="inputKundenUrl">Bestell-App Kundenansicht-URL</label><div style="display:flex;gap:8px;"><input id="inputKundenUrl" type="url" class="input" /><button type="button" data-open-link="kundenUrl" data-link-label="Kundenansicht" class="btn btn-secondary btn-sm">Öffnen ↗</button></div></div>
                 <div><label class="label" for="inputWebsiteUrl">Website-URL</label><div style="display:flex;gap:8px;"><input id="inputWebsiteUrl" type="url" class="input" /><button type="button" data-open-link="websiteUrl" data-link-label="Website" class="btn btn-secondary btn-sm">Öffnen ↗</button></div></div>
                 <div><label class="label" for="inputFirebaseUrl">Firebase Realtime Database URL</label><input id="inputFirebaseUrl" type="url" class="input" /></div>
-                <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm">
-                  <label class="label" for="logoFileInput">Eigenes Firmenlogo (PNG, JPG oder SVG)</label>
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                    <div id="toolsLogoSlot" class="brand-logo-slot lg"></div>
-                    <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input input-sm" style="flex:1;min-width:220px;" />
-                    <button type="button" id="resetLogoBtn" class="btn btn-secondary btn-sm">Standard-Logo</button>
-                  </div>
-                </div>
+                <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm"><label class="label" for="logoFileInput">Eigenes Firmenlogo (PNG, JPG oder SVG)</label><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><div id="toolsLogoSlot" class="brand-logo-slot lg"></div><input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input input-sm" style="flex:1;min-width:220px;" /><button type="button" id="resetLogoBtn" class="btn btn-secondary btn-sm">Standard-Logo</button></div></div>
                 <div><button type="submit" class="btn btn-primary">Links speichern</button></div>
               </form>
-              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
-                <div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Änderungen im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> werden in <code>appState.json</code> gespeichert und von Bestell-App sowie <code>monitor.html</code> gelesen.</p></div>
-                <div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.2 (Standalone CSS + Sync)</div>
-              </div>
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Änderungen im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> werden in <code>appState.json</code> gespeichert.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.5 (Catering Kompakt)</div></div>
             </div>
           </section>
 
-          <section id="view-roadmap" class="tab-view hidden fade-in">
-            <div class="card stack-md" style="max-width:740px;padding:28px;">
-              <span class="nav-pill" style="align-self:flex-start;">Geplantes Modul · Bald</span>
-              <h2 id="roadmapTitle" class="page-title">--</h2>
-              <p id="roadmapDesc" class="page-sub">--</p>
-              <div id="roadmapFeatures" class="stack-sm"></div>
-              <div><button type="button" data-goto-tab="dashboard" class="btn btn-primary btn-sm">Zurück zum Dashboard</button></div>
-            </div>
-          </section>
+          <section id="view-roadmap" class="tab-view hidden fade-in"><div class="card stack-md" style="max-width:740px;padding:28px;"><span class="nav-pill" style="align-self:flex-start;">Geplantes Modul · Bald</span><h2 id="roadmapTitle" class="page-title">--</h2><p id="roadmapDesc" class="page-sub">--</p><div id="roadmapFeatures" class="stack-sm"></div><div><button type="button" data-goto-tab="dashboard" class="btn btn-primary btn-sm">Zurück zum Dashboard</button></div></div></section>
         </div>
       </main>
     </div>
@@ -682,7 +579,7 @@
     <button type="button" data-tab="standorte" class="mobile-nav-btn">Orte</button>
     <button type="button" data-tab="dienstplan" class="mobile-nav-btn">Team</button>
     <button type="button" data-tab="speisekarte" class="mobile-nav-btn">Karte</button>
-    <button type="button" data-tab="special" class="mobile-nav-btn">Special</button>
+    <button type="button" data-tab="catering" class="mobile-nav-btn">Catering</button>
     <button type="button" data-tab="anbindung" class="mobile-nav-btn">Links</button>
   </nav>
 
@@ -691,12 +588,8 @@
   <script>
     (function () {
       'use strict';
-      const DEFAULT_LINKS = {
-        leitstandUrl: 'https://fusionfoodtruck-bestellung.netlify.app/?view=tablet',
-        kundenUrl: 'https://fusionfoodtruck-bestellung.netlify.app/',
-        websiteUrl: 'https://www.fusionfoodtruck.de/',
-        firebaseUrl: 'https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app'
-      };
+      const VAT_RATE = 0.07;
+      const DEFAULT_LINKS = { leitstandUrl: 'https://fusionfoodtruck-bestellung.netlify.app/?view=tablet', kundenUrl: 'https://fusionfoodtruck-bestellung.netlify.app/', websiteUrl: 'https://www.fusionfoodtruck.de/', firebaseUrl: 'https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app' };
       const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="14" fill="#57A639"/><path d="M18 19H46V27H27V31H42V38H27V47H18V19Z" fill="#FFFFFF"/><rect x="35" y="41" width="11" height="5" rx="2.5" fill="#1A1A1A"/><circle cx="48" cy="16" r="4" fill="#1A1A1A"/></svg>`;
       const STORAGE_KEY = 'fusion_control_v6_data';
       const PIN_SESSION_KEY = 'fusion_control_pin_v1';
@@ -721,28 +614,9 @@
         { id: '7', category: 'Burger', sortOrder: 7, name: 'Quietschender Bock', price: 9.90, desc: 'Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '8', category: 'Burger', sortOrder: 8, name: 'Chicken Burger', price: 9.90, desc: 'Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '9', category: 'Burger', sortOrder: 15, name: 'Chicken Fingers', price: 10.90, desc: 'Hähnchen-Innenfilet in knuspriger Panade, Pommes & Soße deiner Wahl', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'tripple-cheese', category: 'Burger', sortOrder: 9, name: 'Tripple-Cheese-Burger', price: 12.50, desc: 'Sesambun 100g, Rinderpatty 150g, Cheddar, Gouda, Mozzarella, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'tripple-cheese-double', category: 'Burger', sortOrder: 10, name: 'Double Tripple-Cheese-Burger', price: 19.60, desc: 'Sesambun 100g, doppeltes Rinderpatty, Cheddar, Gouda, Mozzarella, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: '15', category: 'Kids Burger', sortOrder: 11, name: 'Kids Hamburger (Normal)', price: 7.50, desc: 'Sesambun 75g, Rinderpatty 100g, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: '16', category: 'Kids Burger', sortOrder: 12, name: 'Kids Hamburger (Double)', price: 11.90, desc: 'Sesambun 75g, doppeltes Rinderpatty, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: '17', category: 'Kids Burger', sortOrder: 13, name: 'Kids Cheeseburger (Normal)', price: 7.90, desc: 'Sesambun 75g, Rinderpatty 100g, Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: '18', category: 'Kids Burger', sortOrder: 14, name: 'Kids Cheeseburger (Double)', price: 12.00, desc: 'Sesambun 75g, doppeltes Rinderpatty, Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '12', category: 'Beilagen', sortOrder: 20, name: 'Pommes', price: 3.90, desc: 'Salz + Pfeffer, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '13', category: 'Beilagen', sortOrder: 21, name: 'Chilli Cheese Fries', price: 5.90, desc: 'Pommes, Käse-Jalapeños-Soße, Paprika, Mais, Zwiebelringe', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: '11', category: 'Beilagen', sortOrder: 22, name: 'Coleslaw', price: 4.50, desc: 'Weißkohl, Karotte, schwarzer Sesam, Homemade Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'side-salat', category: 'Beilagen', sortOrder: 23, name: 'Gemischter Salat', price: 6.50, desc: 'Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'sauce-1', category: 'Saucen & Dips', sortOrder: 30, name: 'Tasty Soße (Cocktail)', price: 1.50, desc: 'Hausgemachte Cocktail-Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'sauce-2', category: 'Saucen & Dips', sortOrder: 31, name: 'Secret Soße (Rauchig)', price: 1.50, desc: 'Hausgemachte rauchige Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'sauce-3', category: 'Saucen & Dips', sortOrder: 32, name: 'Schmanddip', price: 1.50, desc: 'Frischer hausgemachter Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'sauce-4', category: 'Saucen & Dips', sortOrder: 33, name: 'Ketchup', price: 0.60, desc: 'Portion Ketchup', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'sauce-5', category: 'Saucen & Dips', sortOrder: 34, name: 'Mayo', price: 0.60, desc: 'Portion Mayonnaise', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-1', category: 'Getränke', sortOrder: 40, name: 'Afri Cola 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-2', category: 'Getränke', sortOrder: 41, name: 'Afri Cola Zero 0,5 l', price: 2.50, desc: 'Gekühlt, zuckerfrei 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-3', category: 'Getränke', sortOrder: 42, name: 'Paulaner Spezi 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-spezi-zero', category: 'Getränke', sortOrder: 43, name: 'Paulaner Spezi Zero 0,5 l', price: 2.50, desc: 'Gekühlt, zuckerfrei 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-4', category: 'Getränke', sortOrder: 44, name: 'Bluna 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-5', category: 'Getränke', sortOrder: 45, name: 'Apfelschorle 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'drink-6', category: 'Getränke', sortOrder: 46, name: 'Wasser still / medium 0,5 l', price: 2.00, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } }
+        { id: 'side-salat', category: 'Beilagen', sortOrder: 23, name: 'Gemischter Salat', price: 6.50, desc: 'Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } }
       ];
       const ROADMAP_META = {
         'roadmap-fuhrpark': { title: 'Fuhrpark & Technik', desc: 'Wartungsintervalle, HU/AU, Gasprüfung sowie Mängelmelder.', features: ['Prüfkalender für beide Trucks & Anhänger', 'Mängelmelder', 'Pack- & Lade-Checklisten'] },
@@ -751,33 +625,34 @@
         'roadmap-ausbildung': { title: 'Team & Ausbildung', desc: 'Urlaubsübersicht, Wochenaufgaben & Berichtshefte für Max & Vici.', features: ['Abwesenheiten', 'Wochenaufgaben', 'Späterer PIN-Login'] }
       };
 
+      function createDefaultQuoteDraft() {
+        return {
+          id: '', quoteNumber: 'ANG-' + new Date().getFullYear() + '-01', customer: '', contact: '', eventDate: '', eventTime: '12:00 – 16:00 Uhr', location: '',
+          truck: 'Truck 1 (Mercedes Sprinter)', mode: 'ayce',
+          ayceTitle: 'All-you-can-eat Burger-Catering Pauschale', aycePricePerPerson: 24.00,
+          adults: 40, kids6to12: 8, kids0to5: 2,
+          ayceDesc: 'Auswahl aus unseren Burgern, Pommes & Saucen · Kinder 0–5 J. frei, 6–12 J. 50 %',
+          lines: [{ id: '1', name: 'Smash Burger', qty: 50, unitPrice: 9.90 }],
+          combinedFee: 0,
+          accepted: false,
+          depositAmount: 0,
+          depositDueDate: '',
+          depositPaid: false,
+          invoiceRevision: 0,
+          notes: 'Strombedarf 230 V.'
+        };
+      }
+
       let activeTab = 'dashboard', selectedLocOffset = 0, selectedShiftOffset = 0, selectedSpecialSlot = 'current', menuFilter = 'ALL', menuSearch = '', toastTimer = null, remoteAppState = null, appState = createDefaultState();
       const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
       const formatEur = v => `${Number(v || 0).toFixed(2).replace('.', ',')} €`;
-      const getDefaultLocationTime = (day, area, locName) => {
-        const l = (locName || '').toLowerCase();
-        if (!locName || l.includes('zuhause') || l.includes('vorbereitung')) return '—';
-        if (day === 'Donnerstag' && area === 't1' && l.includes('heidenheim')) return '11:00 - 13:00 Uhr';
-        return '11:00 - 19:00 Uhr';
-      };
+      const getDefaultLocationTime = (day, area, locName) => { const l=(locName||'').toLowerCase(); if(!locName||l.includes('zuhause')||l.includes('vorbereitung'))return '—'; if(day==='Donnerstag'&&area==='t1'&&l.includes('heidenheim'))return '11:00 - 13:00 Uhr'; return '11:00 - 19:00 Uhr'; };
       function buildDefaultLocationsWeek() {
-        const plan = {
-          Montag:{t1:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'},t2:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'}},
-          Dienstag:{t1:{loc:'Königsbronn',note:''},t2:{loc:'Aalen',note:''}},
-          Mittwoch:{t1:{loc:'Zuhause',note:'Bleibt zuhause'},t2:{loc:'Oberkochen',note:''}},
-          Donnerstag:{t1:{loc:'Heidenheim',note:'Kurzstand'},t2:{loc:'Neresheim',note:''}},
-          Freitag:{t1:{loc:'Aalen',note:''},t2:{loc:'Nattheim',note:''}},
-          Samstag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}},
-          Sonntag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}}
-        };
-        const out = {};
-        DAYS.forEach(day => { out[day] = { t1:{loc:plan[day].t1.loc,customLoc:'',time:getDefaultLocationTime(day,'t1',plan[day].t1.loc),note:plan[day].t1.note}, t2:{loc:plan[day].t2.loc,customLoc:'',time:getDefaultLocationTime(day,'t2',plan[day].t2.loc),note:plan[day].t2.note} }; });
-        return out;
+        const plan = { Montag:{t1:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'},t2:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'}}, Dienstag:{t1:{loc:'Königsbronn',note:''},t2:{loc:'Aalen',note:''}}, Mittwoch:{t1:{loc:'Zuhause',note:'Bleibt zuhause'},t2:{loc:'Oberkochen',note:''}}, Donnerstag:{t1:{loc:'Heidenheim',note:'Kurzstand'},t2:{loc:'Neresheim',note:''}}, Freitag:{t1:{loc:'Aalen',note:''},t2:{loc:'Nattheim',note:''}}, Samstag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}}, Sonntag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}} };
+        const out = {}; DAYS.forEach(day => { out[day] = { t1:{loc:plan[day].t1.loc,customLoc:'',time:getDefaultLocationTime(day,'t1',plan[day].t1.loc),note:plan[day].t1.note}, t2:{loc:plan[day].t2.loc,customLoc:'',time:getDefaultLocationTime(day,'t2',plan[day].t2.loc),note:plan[day].t2.note} }; }); return out;
       }
       function buildDefaultShiftsWeek() {
-        const out = {};
-        DAYS.forEach(day => { out[day] = { t1:day==='Montag'?[]:[{name:'Thomas',preset:'main',time:'10:30 - 19:00 Uhr'}], t2:day==='Montag'?[]:[{name:'Verena',preset:'main',time:'10:30 - 19:00 Uhr'}], prep:day==='Montag'?[{name:'Max (Praktikant)',preset:'custom',time:'08:30 - 16:00 Uhr'}]:[], note:'' }; });
-        return out;
+        const out = {}; DAYS.forEach(day => { out[day] = { t1:day==='Montag'?[]:[{name:'Thomas',preset:'main',time:'10:30 - 19:00 Uhr'}], t2:day==='Montag'?[]:[{name:'Verena',preset:'main',time:'10:30 - 19:00 Uhr'}], prep:day==='Montag'?[{name:'Max (Praktikant)',preset:'custom',time:'08:30 - 16:00 Uhr'}]:[], note:'' }; }); return out;
       }
       function normalizeMasterMenu(rawMenu) {
         const map = new Map(DEFAULT_MASTER_MENU.map(m => [m.id, JSON.parse(JSON.stringify(m))]));
@@ -785,360 +660,275 @@
           rawMenu.forEach(item => {
             if (!item || !item.id) return;
             const base = map.get(item.id) || { id: item.id, category: item.category || 'Burger', sortOrder: item.sortOrder ?? 99, name: item.name || item.id, price: 0, desc: '', activeByTruck: { 'Truck 1': true, 'Truck 2': true } };
-            base.name = item.name || base.name;
-            base.desc = item.desc ?? base.desc;
+            base.name = item.name || base.name; base.desc = item.desc ?? base.desc;
             if (typeof item.price === 'number' && !Number.isNaN(item.price)) base.price = item.price;
-            if (item.activeByTruck && typeof item.activeByTruck === 'object') {
-              base.activeByTruck = { 'Truck 1': item.activeByTruck['Truck 1'] !== false, 'Truck 2': item.activeByTruck['Truck 2'] !== false };
-            } else if (typeof item.active === 'boolean') {
-              base.activeByTruck = { 'Truck 1': item.active, 'Truck 2': item.active };
-            }
+            if (item.activeByTruck && typeof item.activeByTruck === 'object') base.activeByTruck = { 'Truck 1': item.activeByTruck['Truck 1'] !== false, 'Truck 2': item.activeByTruck['Truck 2'] !== false };
+            else if (typeof item.active === 'boolean') base.activeByTruck = { 'Truck 1': item.active, 'Truck 2': item.active };
             map.set(item.id, base);
           });
         }
         return Array.from(map.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
       }
-      function createDefaultState() {
+      function normalizeQuoteDraft(raw) {
+        const def = createDefaultQuoteDraft(), d = raw && typeof raw === 'object' ? raw : {};
+        const legacyFee = (Number(d.fees?.travel || 0) + Number(d.fees?.eventTime || 0) + Number(d.fees?.staff || 0) + Number(d.fees?.prep || 0));
         return {
-          locations:{}, shifts:{},
-          specials:{
-            current:{name:'Wochenspecial Burger',category:'Burger',price:'13,90 €',desc:'Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.',status:'Aktiv',note:'Prep & Mengen vorab abstimmen'},
-            next:{name:'Crispy Chili Cheese Fries',category:'Beilage',price:'6,50 €',desc:'Goldbraune Pommes mit warmer Käsesoße, Jalapeños und knusprigen Röstzwiebeln.',status:'Geplant',note:'Jalapeños rechtzeitig bestellen'}
-          },
-          menu: normalizeMasterMenu(null),
-          links:{...DEFAULT_LINKS},
-          customLogoDataUrl:''
+          ...def, ...d,
+          mode: d.mode === 'fixed' ? 'fixed' : 'ayce',
+          aycePricePerPerson: Math.max(0, Number(d.aycePricePerPerson ?? def.aycePricePerPerson)),
+          adults: Math.max(0, Number(d.adults ?? d.guests ?? def.adults)),
+          kids6to12: Math.max(0, Number(d.kids6to12 ?? 0)),
+          kids0to5: Math.max(0, Number(d.kids0to5 ?? 0)),
+          lines: Array.isArray(d.lines) ? d.lines : def.lines,
+          combinedFee: Math.max(0, Number(d.combinedFee ?? legacyFee ?? 0)),
+          accepted: Boolean(d.accepted),
+          depositAmount: Math.max(0, Number(d.depositAmount ?? 0)),
+          depositDueDate: typeof d.depositDueDate === 'string' ? d.depositDueDate : '',
+          depositPaid: Boolean(d.depositPaid),
+          invoiceRevision: Math.max(0, parseInt(d.invoiceRevision, 10) || 0)
         };
+      }
+      function createDefaultState() {
+        return { locations:{}, shifts:{}, specials:{ current:{name:'Wochenspecial Burger',category:'Burger',price:'13,90 €',desc:'Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.',status:'Aktiv',note:'Prep & Mengen vorab abstimmen'}, next:{name:'Crispy Chili Cheese Fries',category:'Beilage',price:'6,50 €',desc:'Goldbraune Pommes mit warmer Käsesoße, Jalapeños und knusprigen Röstzwiebeln.',status:'Geplant',note:'Jalapeños rechtzeitig bestellen'} }, menu: normalizeMasterMenu(null), quotes: { draft: createDefaultQuoteDraft(), saved: [] }, links:{...DEFAULT_LINKS}, customLogoDataUrl:'' };
       }
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultState();
+          const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return createDefaultState();
           const p = JSON.parse(raw), b = createDefaultState();
-          return {
-            locations:p.locations||b.locations, shifts:p.shifts||b.shifts,
-            specials:{current:{...b.specials.current,...(p.specials?.current||{})},next:{...b.specials.next,...(p.specials?.next||{})}},
-            menu: normalizeMasterMenu(p.menu),
-            links:{...DEFAULT_LINKS,...(p.links||{})},
-            customLogoDataUrl:typeof p.customLogoDataUrl==='string'?p.customLogoDataUrl:''
-          };
+          return { locations:p.locations||b.locations, shifts:p.shifts||b.shifts, specials:{current:{...b.specials.current,...(p.specials?.current||{})},next:{...b.specials.next,...(p.specials?.next||{})}}, menu: normalizeMasterMenu(p.menu), quotes: { draft: normalizeQuoteDraft(p.quotes?.draft), saved: Array.isArray(p.quotes?.saved) ? p.quotes.saved.map(normalizeQuoteDraft) : [] }, links:{...DEFAULT_LINKS,...(p.links||{})}, customLogoDataUrl:typeof p.customLogoDataUrl==='string'?p.customLogoDataUrl:'' };
         } catch { return createDefaultState(); }
       }
-      function saveState(silent) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); if (!silent) showToast('Gespeichert'); } catch {}
-      }
-      function showToast(msg) {
-        const el = document.getElementById('toast'), txt = document.getElementById('toastText');
-        if (!el || !txt) return;
-        txt.textContent = msg; el.classList.remove('hidden'); el.classList.add('flex');
-        clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2400);
-      }
-      function setCloudBadge(isLive, text) {
-        const dot = document.getElementById('cloudSyncDot'), lbl = document.getElementById('cloudSyncText');
-        if (dot) dot.style.background = isLive ? '#34D399' : '#FBBF24';
-        if (lbl) lbl.textContent = text;
-      }
+      function saveState(silent) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); if (!silent) showToast('Gespeichert'); } catch {} }
+      function showToast(msg) { const el=document.getElementById('toast'),txt=document.getElementById('toastText'); if(!el||!txt)return; txt.textContent=msg; el.classList.remove('hidden'); el.classList.add('flex'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.classList.add('hidden');el.classList.remove('flex');},2400); }
+      function setCloudBadge(isLive, text) { const dot=document.getElementById('cloudSyncDot'),lbl=document.getElementById('cloudSyncText'); if(dot)dot.style.background=isLive?'#34D399':'#FBBF24'; if(lbl)lbl.textContent=text; }
+      function getFusionLogoHtml() { const c=(appState.customLogoDataUrl||'').trim(); return (c&&(c.startsWith('data:image/')||c.startsWith('https://')||c.startsWith('http://')))?`<img src="${escapeHtml(c)}" alt="Fusion Food Truck Logo" />`:DEFAULT_LOGO_SVG; }
+      function renderLogoSlots() { const h=getFusionLogoHtml(); ['headerLogoSlot','sidebarLogoSlot','specialLogoSlot','toolsLogoSlot'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=h;}); }
 
-      function getFusionLogoHtml() {
-        const custom = (appState.customLogoDataUrl || '').trim();
-        if (custom && (custom.startsWith('data:image/') || custom.startsWith('https://') || custom.startsWith('http://'))) {
-          return `<img src="${escapeHtml(custom)}" alt="Fusion Food Truck Logo" />`;
-        }
-        return DEFAULT_LOGO_SVG;
-      }
-      function renderLogoSlots() {
-        const html = getFusionLogoHtml();
-        ['headerLogoSlot', 'sidebarLogoSlot', 'specialLogoSlot', 'toolsLogoSlot'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.innerHTML = html;
-        });
-      }
-
-      const getMondayOfWeek = off => { const n=new Date(), d=n.getDay(), m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d===0?-6:1-d)+off*7); m.setHours(0,0,0,0); return m; };
-      const getIsoWeekInfo = date => { const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())), dn=d.getUTCDay()||7; d.setUTCDate(d.getUTCDate()+4-dn); const ys=new Date(Date.UTC(d.getUTCFullYear(),0,1)); return {kw:Math.ceil((((d-ys)/86400000)+1)/7),year:d.getUTCFullYear()}; };
-      const getWeekKey = off => { const m=getMondayOfWeek(off), i=getIsoWeekInfo(m); return `${i.year}-W${String(i.kw).padStart(2,'0')}`; };
-      const getWeekDateRange = off => { const m=getMondayOfWeek(off), s=new Date(m); s.setDate(m.getDate()+6); const i=getIsoWeekInfo(m), fmt=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}); return {kw:i.kw,year:i.year,rangeText:`${fmt(m)} – ${fmt(s)}.${s.getFullYear()}`,dayDates:DAYS.map((_,idx)=>{const dt=new Date(m);dt.setDate(m.getDate()+idx);return fmt(dt);})}; };
-      const getTodayDayName = () => { const i=new Date().getDay(); return DAYS[i===0?6:i-1]; };
-      const ensureWeekExists = off => { const k=getWeekKey(off); if(!appState.locations[k])appState.locations[k]=buildDefaultLocationsWeek(); if(!appState.shifts[k])appState.shifts[k]=buildDefaultShiftsWeek(); return k; };
+      const getMondayOfWeek = off => { const n=new Date(),d=n.getDay(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d===0?-6:1-d)+off*7);m.setHours(0,0,0,0);return m; };
+      const getIsoWeekInfo = date => { const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())),dn=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-dn);const ys=new Date(Date.UTC(d.getUTCFullYear(),0,1));return{kw:Math.ceil((((d-ys)/86400000)+1)/7),year:d.getUTCFullYear()}; };
+      const getWeekKey = off => { const m=getMondayOfWeek(off),i=getIsoWeekInfo(m);return `${i.year}-W${String(i.kw).padStart(2,'0')}`; };
+      const getWeekDateRange = off => { const m=getMondayOfWeek(off),s=new Date(m);s.setDate(m.getDate()+6);const i=getIsoWeekInfo(m),fmt=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});return{kw:i.kw,year:i.year,rangeText:`${fmt(m)} – ${fmt(s)}.${s.getFullYear()}`,dayDates:DAYS.map((_,idx)=>{const dt=new Date(m);dt.setDate(m.getDate()+idx);return fmt(dt);})}; };
+      const getTodayDayName = () => { const i=new Date().getDay();return DAYS[i===0?6:i-1]; };
+      const ensureWeekExists = off => { const k=getWeekKey(off);if(!appState.locations[k])appState.locations[k]=buildDefaultLocationsWeek();if(!appState.shifts[k])appState.shifts[k]=buildDefaultShiftsWeek();return k; };
       const normalizeShiftEntries = v => Array.isArray(v)?v.map(it=>typeof it==='string'?{name:STAFF_SELECTABLE.includes(it)?it:STAFF_SELECTABLE[0],preset:'main',time:'10:30 - 19:00 Uhr'}:{name:STAFF_SELECTABLE.includes(it?.name)?it.name:STAFF_SELECTABLE[0],preset:it?.preset||'main',time:it?.time??'10:30 - 19:00 Uhr'}):[];
       const getEffectiveLocationName = o => !o?'Vorbereitung / Zuhause':(o.loc==='Catering / Event'?((o.customLoc||'').trim()||'Catering / Event'):((o.loc||'').trim()||'Vorbereitung / Zuhause'));
-      const isMutedLocation = t => { const v=(t||'').trim().toLowerCase(); return !v||v.includes('zuhause')||v.includes('vorbereitung')||v.includes('ruhetag'); };
+      const isMutedLocation = t => { const v=(t||'').trim().toLowerCase();return !v||v.includes('zuhause')||v.includes('vorbereitung')||v.includes('ruhetag'); };
       const hasWorkAssignment = sd => sd && ['t1','t2','prep'].some(a=>normalizeShiftEntries(sd[a]).length>0);
 
-      function toggleMobileSidebar(forceOpen) {
-        const sb=document.getElementById('sidebar'), ov=document.getElementById('sidebarOverlay');
-        const open = typeof forceOpen==='boolean'?forceOpen:!sb.classList.contains('open');
-        sb.classList.toggle('open',open); ov.classList.toggle('hidden',!open);
-      }
+      function toggleMobileSidebar(forceOpen) { const sb=document.getElementById('sidebar'),ov=document.getElementById('sidebarOverlay');const open=typeof forceOpen==='boolean'?forceOpen:!sb.classList.contains('open');sb.classList.toggle('open',open);ov.classList.toggle('hidden',!open); }
       function switchTab(tab) {
-        activeTab = tab;
-        document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-        if (tab.startsWith('roadmap-')) {
-          const m = ROADMAP_META[tab] || {title:'Modul',desc:'',features:[]};
-          document.getElementById('roadmapTitle').textContent = m.title;
-          document.getElementById('roadmapDesc').textContent = m.desc;
-          document.getElementById('roadmapFeatures').innerHTML = m.features.map(f=>`<div class="storage-box" style="display:flex;align-items:center;gap:8px;color:#E5E7EB;"><span class="toast-dot"></span>${escapeHtml(f)}</div>`).join('');
-          document.getElementById('view-roadmap').classList.remove('hidden');
-        } else {
-          document.getElementById(`view-${tab}`)?.classList.remove('hidden');
-        }
+        activeTab=tab; document.querySelectorAll('.tab-view').forEach(el=>el.classList.add('hidden'));
+        if(tab.startsWith('roadmap-')){const m=ROADMAP_META[tab]||{title:'Modul',desc:'',features:[]};document.getElementById('roadmapTitle').textContent=m.title;document.getElementById('roadmapDesc').textContent=m.desc;document.getElementById('roadmapFeatures').innerHTML=m.features.map(f=>`<div class="storage-box" style="display:flex;align-items:center;gap:8px;color:#E5E7EB;"><span class="toast-dot"></span>${escapeHtml(f)}</div>`).join('');document.getElementById('view-roadmap').classList.remove('hidden');}
+        else{document.getElementById(`view-${tab}`)?.classList.remove('hidden');}
         document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('nav-active',b.dataset.tab===tab));
         document.querySelectorAll('.mobile-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-        toggleMobileSidebar(false);
-        renderCurrentTab();
+        toggleMobileSidebar(false); renderCurrentTab();
       }
       function renderCurrentTab() {
         renderLogoSlots();
-        if (activeTab==='dashboard') renderDashboard();
-        else if (activeTab==='standorte') renderLocations();
-        else if (activeTab==='dienstplan') renderShifts();
-        else if (activeTab==='speisekarte') renderMasterMenu();
-        else if (activeTab==='special') renderSpecialForm();
-        else if (activeTab==='anbindung') renderLinksForm();
+        if(activeTab==='dashboard')renderDashboard();
+        else if(activeTab==='standorte')renderLocations();
+        else if(activeTab==='dienstplan')renderShifts();
+        else if(activeTab==='speisekarte')renderMasterMenu();
+        else if(activeTab==='special')renderSpecialForm();
+        else if(activeTab==='catering')renderCateringView();
+        else if(activeTab==='anbindung')renderLinksForm();
       }
+
+      function computeQuoteTotals(q) {
+        const basePrice = Math.max(0, Number(q.aycePricePerPerson || 0));
+        const adults = Math.max(0, Number(q.adults || 0));
+        const kids6to12 = Math.max(0, Number(q.kids6to12 || 0));
+        const kids0to5 = Math.max(0, Number(q.kids0to5 || 0));
+        const totalGuests = adults + kids6to12 + kids0to5;
+        const foodNet = q.mode === 'fixed'
+          ? (Array.isArray(q.lines) ? q.lines : []).reduce((sum, l) => sum + (Number(l.qty || 0) * Number(l.unitPrice || 0)), 0)
+          : (adults * basePrice) + (kids6to12 * basePrice * 0.5);
+        const feeNet = Math.max(0, Number(q.combinedFee || 0));
+        const net = foodNet + feeNet;
+        const tax = net * VAT_RATE;
+        const gross = net + tax;
+        return { foodNet, feeNet, net, tax, gross, totalGuests };
+      }
+
+      function renderQuoteLinesOnly() {
+        const q = appState.quotes.draft;
+        const linesEl = document.getElementById('quoteLinesContainer');
+        linesEl.innerHTML = (q.lines || []).map((l, idx) => {
+          const lineTotal = Number(l.qty || 0) * Number(l.unitPrice || 0);
+          return `<div class="quote-line-row"><div style="font-size:13px;font-weight:700;color:#fff;">${escapeHtml(l.name)} <span style="font-size:11px;color:var(--text-muted);font-weight:400;">(${formatEur(l.unitPrice)} netto)</span></div><input type="number" min="1" step="1" data-qline-qty="${idx}" value="${Number(l.qty || 1)}" class="input input-sm" title="Anzahl" /><div id="qlineTotal-${idx}" style="font-size:12px;font-weight:800;color:#fff;text-align:right;">${formatEur(lineTotal)}</div><button type="button" data-qline-remove="${idx}" class="btn btn-danger-ghost btn-sm">×</button></div>`;
+        }).join('') || `<div class="storage-box" style="font-size:12px;">Noch keine Produkte ausgewählt.</div>`;
+      }
+
+      function renderCateringView() {
+        const q = normalizeQuoteDraft(appState.quotes.draft);
+        appState.quotes.draft = q;
+        document.getElementById('qCustomer').value = q.customer || '';
+        document.getElementById('qContact').value = q.contact || '';
+        document.getElementById('qEventDate').value = q.eventDate || '';
+        document.getElementById('qEventTime').value = q.eventTime || '';
+        document.getElementById('qLocation').value = q.location || '';
+        document.getElementById('qTruck').value = q.truck || 'Truck 1 (Mercedes Sprinter)';
+
+        const isAyce = q.mode !== 'fixed';
+        document.getElementById('qModeAyceBtn').classList.toggle('active', isAyce);
+        document.getElementById('qModeFixedBtn').classList.toggle('active', !isAyce);
+        document.getElementById('qAyceBox').classList.toggle('hidden', !isAyce);
+        document.getElementById('qFixedBox').classList.toggle('hidden', isAyce);
+
+        document.getElementById('qAyceTitle').value = q.ayceTitle || '';
+        document.getElementById('qAycePrice').value = Number(q.aycePricePerPerson || 0).toFixed(2);
+        document.getElementById('qAdults').value = q.adults ?? 0;
+        document.getElementById('qKids6to12').value = q.kids6to12 ?? 0;
+        document.getElementById('qKids0to5').value = q.kids0to5 ?? 0;
+        document.getElementById('qAyceDesc').value = q.ayceDesc || '';
+
+        document.getElementById('qMenuPick').innerHTML = (appState.menu || []).map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${formatEur(m.price)})</option>`).join('');
+        renderQuoteLinesOnly();
+
+        document.getElementById('qAccepted').checked = Boolean(q.accepted);
+        document.getElementById('qDepositPaid').checked = Boolean(q.depositPaid);
+        document.getElementById('qDepositAmount').value = q.depositAmount || 0;
+        document.getElementById('qDepositDueDate').value = q.depositDueDate || '';
+        document.getElementById('qCombinedFee').value = q.combinedFee || 0;
+        document.getElementById('qNotes').value = q.notes || '';
+
+        updateQuoteSummaryDom();
+
+        const savedEl = document.getElementById('savedQuotesList');
+        const saved = appState.quotes.saved || [];
+        savedEl.innerHTML = saved.length ? saved.map((s, i) => {
+          const st = computeQuoteTotals(s);
+          return `<div class="saved-quote-item"><div style="min-width:0;"><div style="font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.customer || 'Ohne Namen')}</div><div style="font-size:11px;color:var(--text-muted);">${s.mode === 'fixed' ? 'Feste Anzahl' : 'All-you-can-eat'} · ${formatEur(st.gross)} brutto</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" data-quote-load="${i}" class="btn btn-secondary btn-sm">Laden</button><button type="button" data-quote-del="${i}" class="btn btn-danger-ghost btn-sm">×</button></div></div>`;
+        }).join('') : `<div style="font-size:12px;color:var(--text-dim);">Noch keine Angebote gespeichert.</div>`;
+      }
+
+      function updateQuoteSummaryDom() {
+        const q = appState.quotes.draft, t = computeQuoteTotals(q);
+        document.getElementById('qSumModeLabel').textContent = q.mode === 'fixed' ? 'Produkte feste Anzahl (netto)' : 'All-you-can-eat Pauschale (netto)';
+        document.getElementById('qSumFood').textContent = formatEur(t.foodNet);
+        document.getElementById('qSumFee').textContent = formatEur(t.feeNet);
+        document.getElementById('qSumNet').textContent = formatEur(t.net);
+        document.getElementById('qSumTax').textContent = formatEur(t.tax);
+        document.getElementById('qSumGross').textContent = formatEur(t.gross);
+        const dep = Math.max(0, Number(q.depositAmount || 0));
+        const rem = Math.max(0, t.gross - dep);
+        document.getElementById('qSumDeposit').textContent = formatEur(dep);
+        document.getElementById('qSumRemaining').textContent = formatEur(rem);
+        document.getElementById('qPerGuestHint').textContent = q.mode === 'fixed'
+          ? `${(q.lines || []).length} Produktposition(en)`
+          : `${t.totalGuests} Gäste gesamt (${q.adults || 0} ab 12 J., ${q.kids6to12 || 0} × 6–12 J. 50 %, ${q.kids0to5 || 0} × 0–5 J. frei)`;
+      }
+
+      function syncQuoteDraftFromInputs() {
+        const q = appState.quotes.draft;
+        q.customer = document.getElementById('qCustomer').value;
+        q.contact = document.getElementById('qContact').value;
+        q.eventDate = document.getElementById('qEventDate').value;
+        q.eventTime = document.getElementById('qEventTime').value;
+        q.location = document.getElementById('qLocation').value;
+        q.truck = document.getElementById('qTruck').value;
+        q.ayceTitle = document.getElementById('qAyceTitle').value;
+        q.aycePricePerPerson = Math.max(0, parseFloat(document.getElementById('qAycePrice').value) || 0);
+        q.adults = Math.max(0, parseInt(document.getElementById('qAdults').value, 10) || 0);
+        q.kids6to12 = Math.max(0, parseInt(document.getElementById('qKids6to12').value, 10) || 0);
+        q.kids0to5 = Math.max(0, parseInt(document.getElementById('qKids0to5').value, 10) || 0);
+        q.ayceDesc = document.getElementById('qAyceDesc').value;
+        q.accepted = Boolean(document.getElementById('qAccepted').checked);
+        q.depositPaid = Boolean(document.getElementById('qDepositPaid').checked);
+        q.depositAmount = Math.max(0, parseFloat(document.getElementById('qDepositAmount').value) || 0);
+        q.depositDueDate = document.getElementById('qDepositDueDate').value;
+        q.combinedFee = Math.max(0, parseFloat(document.getElementById('qCombinedFee').value) || 0);
+        q.notes = document.getElementById('qNotes').value;
+        saveState(true);
+      }
+
+      function renderQuoteOrInvoicePrint(docKind) {
+        syncQuoteDraftFromInputs();
+        const q = appState.quotes.draft, t = computeQuoteTotals(q);
+        const now = new Date();
+        const nowStr = now.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const isInvoice = docKind === 'invoice';
+        const rev = parseInt(q.invoiceRevision, 10) || 0;
+        const invNumber = (q.quoteNumber || 'ANG-01').replace(/^ANG-/i, 'RE-') + (rev > 1 ? `-R${rev}` : '');
+        const header = buildPdfHeaderHtml(
+          isInvoice ? 'RECHNUNG' : 'CATERING-ANGEBOT',
+          { code: isInvoice ? invNumber : (q.quoteNumber || 'ANGEBOT'), rangeText: `Datum: ${nowStr}` },
+          true
+        );
+
+        let foodRows = '';
+        if (q.mode === 'fixed') {
+          foodRows = (q.lines || []).map(l => `<tr><td>${escapeHtml(l.name)}</td><td style="text-align:right;">${Number(l.qty||0)}</td><td style="text-align:right;">${formatEur(l.unitPrice)}</td><td style="text-align:right;">${formatEur(Number(l.qty||0)*Number(l.unitPrice||0))}</td></tr>`).join('');
+        } else {
+          const base = Number(q.aycePricePerPerson || 0);
+          const half = base * 0.5;
+          const rows = [];
+          if ((q.adults || 0) > 0) rows.push(`<tr><td><strong>${escapeHtml(q.ayceTitle || 'All-you-can-eat Pauschale')}</strong> (ab 12 J.)<div style="font-size:8pt;color:#4B5563;">${escapeHtml(q.ayceDesc || '')}</div></td><td style="text-align:right;">${q.adults}</td><td style="text-align:right;">${formatEur(base)}</td><td style="text-align:right;">${formatEur(q.adults * base)}</td></tr>`);
+          if ((q.kids6to12 || 0) > 0) rows.push(`<tr><td>Kinderpauschale 6–12 Jahre (50 %)</td><td style="text-align:right;">${q.kids6to12}</td><td style="text-align:right;">${formatEur(half)}</td><td style="text-align:right;">${formatEur(q.kids6to12 * half)}</td></tr>`);
+          if ((q.kids0to5 || 0) > 0) rows.push(`<tr><td>Kinderpauschale 0–5 Jahre (frei)</td><td style="text-align:right;">${q.kids0to5}</td><td style="text-align:right;">0,00 €</td><td style="text-align:right;">0,00 €</td></tr>`);
+          foodRows = rows.join('');
+        }
+
+        const feeRow = t.feeNet > 0
+          ? `<tr><td>Pauschale Anfahrt / Cateringzeit / Servicepersonal / Vor- &amp; Nachbereitung</td><td style="text-align:right;">1</td><td style="text-align:right;">${formatEur(t.feeNet)}</td><td style="text-align:right;">${formatEur(t.feeNet)}</td></tr>`
+          : '';
+
+        const body = `<div class="quote-pdf-box"><div class="quote-pdf-grid"><div class="quote-pdf-card"><h4>Kunde</h4><div><strong>${escapeHtml(q.customer || '—')}</strong></div><div>${escapeHtml(q.contact || '')}</div></div><div class="quote-pdf-card"><h4>Event-Details</h4><div><strong>Datum:</strong> ${escapeHtml(q.eventDate || '—')} (${escapeHtml(q.eventTime || '')})</div><div><strong>Ort:</strong> ${escapeHtml(q.location || '—')}</div><div><strong>Gäste / Fahrzeug:</strong> ${t.totalGuests} Gäste · ${escapeHtml(q.truck || '')}</div></div></div><table class="quote-pdf-table"><thead><tr><th>Position</th><th style="text-align:right;">Menge</th><th style="text-align:right;">Einzel (netto)</th><th style="text-align:right;">Gesamt (netto)</th></tr></thead><tbody>${foodRows}${feeRow}${isInvoice && Math.max(0, Number(q.depositAmount || 0)) > 0 ? `<tr style="background:#EBF6E6 !important;font-weight:800;"><td colspan="3">Anzahlung (fällig bis ${escapeHtml(q.depositDueDate || 'vereinbart')})${q.depositPaid ? ' · bereits bezahlt' : ''}</td><td style="text-align:right;">-${formatEur(Math.max(0, Number(q.depositAmount || 0)))}</td></tr>` : ``}</tbody></table><div class="quote-pdf-sums"><div><span>Zwischensumme netto</span><strong>${formatEur(t.net)}</strong></div><div><span>MwSt. (7 %)</span><strong>${formatEur(t.tax)}</strong></div><div class="grand"><span>Gesamt brutto</span><span>${formatEur(t.gross)}</span></div></div>${!isInvoice && q.notes ? `<div class="quote-pdf-card"><h4>Hinweise</h4><div>${escapeHtml(q.notes)}</div></div>` : ''}${isInvoice ? `
+              <div style="width:100%;margin-top:6px;padding:12px 16px;border-radius:8px;background:#EBF6E6 !important;border:2px solid #57A639 !important;color:#111827 !important;display:flex;justify-content:space-between;align-items:center;font-size:11.5pt;font-weight:900;">
+                <span>Anzahlung (fällig bis ${escapeHtml(q.depositDueDate || 'vereinbart')})${q.depositPaid ? ' · bereits bezahlt' : ''}</span>
+                <span>-${formatEur(Math.max(0, Number(q.depositAmount || 0)))}</span>
+              </div>
+              <div style="width:100%;margin-top:6px;padding:12px 16px;border-radius:8px;background:#F3F4F6 !important;border:2px solid #1A1A1A !important;color:#111827 !important;display:flex;justify-content:space-between;align-items:center;font-size:12pt;font-weight:900;">
+                <span>Verbleibender Restbetrag (1 Woche vor dem Catering / sofort)</span>
+                <span>${formatEur(Math.max(0, t.gross - Math.max(0, Number(q.depositAmount || 0))))}</span>
+              </div>
+              <div class="quote-pdf-card">
+                <h4>Zahlungsbedingungen &amp; Bankverbindung</h4>
+                <div><strong>Anzahlung:</strong> ${formatEur(Math.max(0, Number(q.depositAmount || 0)))} brutto bis <strong>${escapeHtml(q.depositDueDate || 'vereinbartes Datum')}</strong>. <strong>Restbetrag:</strong> 1 Woche vor dem Cateringdatum (${escapeHtml(q.eventDate || 'Eventdatum')}). Bei Änderungen der Personenanzahl nach der Anzahlung wird der Restbetrag in der aktualisierten Rechnung neu berechnet.</div>
+                <div style="margin-top:6px;"><strong>Kontodaten:</strong> FusionFoodTruck GbR Koppenstein · Volksbank Aalen · IBAN DE77 6149 0150 0635 9990 13 · BIC GENODES1AAV</div>
+                <div style="margin-top:3px;"><strong>Überweisung – Verwendungszweck:</strong> ${escapeHtml(invNumber)}</div>
+                <div style="margin-top:3px;"><strong>Steuernummer:</strong> 50082/07180 · Finanzamt Aalen</div>
+              </div>
+            ` : ''}</div>`;
+        const footer = `<div class="pdf-footer"><span><strong>Fusion Food Truck GbR</strong> · Abt-Dobler-Strasse 4 · Neresheim · 015252674928</span><span>${isInvoice ? `` : `MwSt.-Satz: 7 % &bull; `}Stand: ${nowStr}</span></div>`;
+        document.getElementById('printSheet').innerHTML = header + body + footer;
+        window.print();
+      }
+      function printCateringQuote() { renderQuoteOrInvoicePrint('quote'); }
+      function printCateringInvoice() { renderQuoteOrInvoicePrint('invoice'); }
+
       function renderDashboard() {
-        const k=ensureWeekExists(0), info=getWeekDateRange(0), today=getTodayDayName(), ld=appState.locations[k][today], sd=appState.shifts[k][today];
-        document.getElementById('dashKwBadge').textContent = `KW ${info.kw} · ${today}`;
-        document.getElementById('dashDateText').textContent = `Woche ${info.rangeText} · Mercedes Sprinter & Renault Master`;
-        document.getElementById('dashT1Loc').textContent = getEffectiveLocationName(ld.t1);
-        document.getElementById('dashT1Time').textContent = ld.t1.time || '—';
-        document.getElementById('dashT1Note').textContent = ld.t1.note || '';
-        document.getElementById('dashT1Team').textContent = normalizeShiftEntries(sd.t1).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Nicht besetzt';
-        document.getElementById('dashT2Loc').textContent = getEffectiveLocationName(ld.t2);
-        document.getElementById('dashT2Time').textContent = ld.t2.time || '—';
-        document.getElementById('dashT2Note').textContent = ld.t2.note || '';
-        document.getElementById('dashT2Team').textContent = normalizeShiftEntries(sd.t2).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Nicht besetzt';
-        document.getElementById('dashPrepTeam').textContent = normalizeShiftEntries(sd.prep).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Keine Besetzung';
-        document.getElementById('dashPrepNote').textContent = sd.note || 'Keine Notiz für heute.';
-        const sp = appState.specials.current;
-        document.getElementById('dashSpecialName').textContent = sp.name || '--';
-        document.getElementById('dashSpecialPrice').textContent = sp.price || '--';
-        document.getElementById('dashSpecialDesc').textContent = sp.desc || '--';
-        document.getElementById('dashSpecialStatus').textContent = sp.status || 'Aktiv';
-        document.getElementById('dashSpecialCat').textContent = `Kategorie: ${sp.category || 'Burger'}`;
+        const k=ensureWeekExists(0),info=getWeekDateRange(0),today=getTodayDayName(),ld=appState.locations[k][today],sd=appState.shifts[k][today];
+        document.getElementById('dashKwBadge').textContent=`KW ${info.kw} · ${today}`;
+        document.getElementById('dashDateText').textContent=`Woche ${info.rangeText} · Mercedes Sprinter & Renault Master`;
+        document.getElementById('dashT1Loc').textContent=getEffectiveLocationName(ld.t1); document.getElementById('dashT1Time').textContent=ld.t1.time||'—'; document.getElementById('dashT1Note').textContent=ld.t1.note||''; document.getElementById('dashT1Team').textContent=normalizeShiftEntries(sd.t1).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Nicht besetzt';
+        document.getElementById('dashT2Loc').textContent=getEffectiveLocationName(ld.t2); document.getElementById('dashT2Time').textContent=ld.t2.time||'—'; document.getElementById('dashT2Note').textContent=ld.t2.note||''; document.getElementById('dashT2Team').textContent=normalizeShiftEntries(sd.t2).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Nicht besetzt';
+        document.getElementById('dashPrepTeam').textContent=normalizeShiftEntries(sd.prep).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Keine Besetzung'; document.getElementById('dashPrepNote').textContent=sd.note||'Keine Notiz für heute.';
+        const sp=appState.specials.current; document.getElementById('dashSpecialName').textContent=sp.name||'--'; document.getElementById('dashSpecialPrice').textContent=sp.price||'--'; document.getElementById('dashSpecialDesc').textContent=sp.desc||'--'; document.getElementById('dashSpecialStatus').textContent=sp.status||'Aktiv'; document.getElementById('dashSpecialCat').textContent=`Kategorie: ${sp.category||'Burger'}`;
       }
       const renderWeekSwitcherHtml = off => [0,1].map(o=>{const i=getWeekDateRange(o);return `<button type="button" data-week-offset="${o}" class="week-btn ${off===o?'active':''}">KW ${i.kw} (${i.rangeText.split(' – ')[0]})</button>`;}).join('');
-      function renderLocationSelectHtml(wk, day, area, locObj) {
-        const cur = locObj.loc || 'Vorbereitung / Zuhause';
-        const opts = (LOCATION_OPTIONS.includes(cur)?LOCATION_OPTIONS:[...LOCATION_OPTIONS,cur]).map(o=>`<option value="${escapeHtml(o)}" ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('');
-        const custom = cur==='Catering / Event'?`<input type="text" data-loc-custom="${wk}|${day}|${area}" value="${escapeHtml(locObj.customLoc||'')}" placeholder="Event-/Catering-Name..." class="input input-sm" style="margin-top:6px;border-color:rgba(87,166,57,0.6);" />`:'';
-        return `<select data-loc-select="${wk}|${day}|${area}" class="select select-sm">${opts}</select>${custom}`;
-      }
-      function renderLocations() {
-        const k=ensureWeekExists(selectedLocOffset), info=getWeekDateRange(selectedLocOffset), today=getTodayDayName();
-        const sw=document.getElementById('locWeekSwitcher'); sw.innerHTML=renderWeekSwitcherHtml(selectedLocOffset);
-        sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedLocOffset=Number(b.dataset.weekOffset);renderLocations();}));
-        document.getElementById('locationsContainer').innerHTML = DAYS.map((day,idx)=>{
-          const isToday=selectedLocOffset===0&&day===today, d=appState.locations[k][day];
-          return `<div class="card stack-md" style="${isToday?'border-color:var(--ral-6018);':''}"><div style="display:flex;align-items:center;gap:8px;"><h3 style="margin:0;font-size:16px;color:#fff;">${day}</h3><span style="font-size:12px;color:var(--text-muted);">${info.dayDates[idx]}</span>${isToday?'<span class="nav-pill live">Heute</span>':''}</div><div class="grid-2"><div class="storage-box stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 1 · Mercedes Sprinter</div>${renderLocationSelectHtml(k,day,'t1',d.t1)}<div class="grid-2"><input type="text" data-loc-time="${k}|${day}|t1" value="${escapeHtml(d.t1.time||'')}" class="input input-sm" /><input type="text" data-loc-note="${k}|${day}|t1" value="${escapeHtml(d.t1.note||'')}" placeholder="Notiz..." class="input input-sm" /></div></div><div class="storage-box stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 2 · Renault Master</div>${renderLocationSelectHtml(k,day,'t2',d.t2)}<div class="grid-2"><input type="text" data-loc-time="${k}|${day}|t2" value="${escapeHtml(d.t2.time||'')}" class="input input-sm" /><input type="text" data-loc-note="${k}|${day}|t2" value="${escapeHtml(d.t2.note||'')}" placeholder="Notiz..." class="input input-sm" /></div></div></div></div>`;
-        }).join('');
-      }
-      function renderShiftCell(wk, day, area, listVal) {
-        const entries = normalizeShiftEntries(listVal);
-        let locBlock = '';
-        if (area==='t1'||area==='t2') {
-          const lo = appState.locations[wk][day][area];
-          locBlock = `<div class="storage-box stack-sm" style="margin-bottom:8px;padding:8px;">${renderLocationSelectHtml(wk,day,area,lo)}<input type="text" data-loc-time="${wk}|${day}|${area}" value="${escapeHtml(lo.time||'')}" class="input input-sm" /></div>`;
-        }
-        const cards = entries.map((e,idx)=>`<div class="storage-box stack-sm" style="padding:8px;margin-bottom:6px;"><div style="display:flex;gap:6px;"><select data-shift-name="${wk}|${day}|${area}|${idx}" class="select select-sm">${STAFF_SELECTABLE.map(n=>`<option value="${escapeHtml(n)}" ${n===e.name?'selected':''}>${escapeHtml(n)}</option>`).join('')}</select><button type="button" data-shift-remove="${wk}|${day}|${area}|${idx}" class="btn btn-danger-ghost btn-sm">×</button></div><select data-shift-preset="${wk}|${day}|${area}|${idx}" class="select select-sm">${SHIFT_PRESETS.map(p=>`<option value="${p.id}" ${p.id===e.preset?'selected':''}>${escapeHtml(p.label)}</option>`).join('')}</select><input type="text" data-shift-time="${wk}|${day}|${area}|${idx}" value="${escapeHtml(e.time||'')}" class="input input-sm" style="color:var(--ral-6018);font-weight:700;" /></div>`).join('');
-        return `${locBlock}<div>${cards}</div><button type="button" data-shift-add="${wk}|${day}|${area}" class="btn btn-secondary btn-sm" style="width:100%;border-style:dashed;">+ Person hinzufügen</button>`;
-      }
-      function renderShifts() {
-        const k=ensureWeekExists(selectedShiftOffset), wd=appState.shifts[k], today=getTodayDayName();
-        const sw=document.getElementById('shiftWeekSwitcher'); sw.innerHTML=renderWeekSwitcherHtml(selectedShiftOffset);
-        sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedShiftOffset=Number(b.dataset.weekOffset);renderShifts();}));
-        document.getElementById('shiftsTableBody').innerHTML = DAYS.map(day=>{
-          const isToday=selectedShiftOffset===0&&day===today, s=wd[day];
-          return `<tr class="${isToday?'today-row':''}"><td><div style="font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;">${day}${isToday?'<span class="toast-dot"></span>':''}</div><input type="text" data-shift-note="${k}|${day}" value="${escapeHtml(s.note||'')}" placeholder="Schicht-Notiz..." class="input input-sm" style="margin-top:8px;" /></td><td>${renderShiftCell(k,day,'t1',s.t1)}</td><td>${renderShiftCell(k,day,'t2',s.t2)}</td><td>${renderShiftCell(k,day,'prep',s.prep)}</td></tr>`;
-        }).join('');
-      }
+      function renderLocationSelectHtml(wk,day,area,locObj){const cur=locObj.loc||'Vorbereitung / Zuhause';const opts=(LOCATION_OPTIONS.includes(cur)?LOCATION_OPTIONS:[...LOCATION_OPTIONS,cur]).map(o=>`<option value="${escapeHtml(o)}" ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('');const custom=cur==='Catering / Event'?`<input type="text" data-loc-custom="${wk}|${day}|${area}" value="${escapeHtml(locObj.customLoc||'')}" placeholder="Event-/Catering-Name..." class="input input-sm" style="margin-top:6px;border-color:rgba(87,166,57,0.6);" />`:'';return `<select data-loc-select="${wk}|${day}|${area}" class="select select-sm">${opts}</select>${custom}`;}
+      function renderLocations(){const k=ensureWeekExists(selectedLocOffset),info=getWeekDateRange(selectedLocOffset),today=getTodayDayName();const sw=document.getElementById('locWeekSwitcher');sw.innerHTML=renderWeekSwitcherHtml(selectedLocOffset);sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedLocOffset=Number(b.dataset.weekOffset);renderLocations();}));document.getElementById('locationsContainer').innerHTML=DAYS.map((day,idx)=>{const isToday=selectedLocOffset===0&&day===today,d=appState.locations[k][day];return `<div class="card stack-md" style="${isToday?'border-color:var(--ral-6018);':''}"><div style="display:flex;align-items:center;gap:8px;"><h3 style="margin:0;font-size:16px;color:#fff;">${day}</h3><span style="font-size:12px;color:var(--text-muted);">${info.dayDates[idx]}</span>${isToday?'<span class="nav-pill live">Heute</span>':''}</div><div class="grid-2"><div class="storage-box stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 1 · Mercedes Sprinter</div>${renderLocationSelectHtml(k,day,'t1',d.t1)}<div class="grid-2"><input type="text" data-loc-time="${k}|${day}|t1" value="${escapeHtml(d.t1.time||'')}" class="input input-sm" /><input type="text" data-loc-note="${k}|${day}|t1" value="${escapeHtml(d.t1.note||'')}" placeholder="Notiz..." class="input input-sm" /></div></div><div class="storage-box stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 2 · Renault Master</div>${renderLocationSelectHtml(k,day,'t2',d.t2)}<div class="grid-2"><input type="text" data-loc-time="${k}|${day}|t2" value="${escapeHtml(d.t2.time||'')}" class="input input-sm" /><input type="text" data-loc-note="${k}|${day}|t2" value="${escapeHtml(d.t2.note||'')}" placeholder="Notiz..." class="input input-sm" /></div></div></div></div>`;}).join('');}
+      function renderShiftCell(wk,day,area,listVal){const entries=normalizeShiftEntries(listVal);let locBlock='';if(area==='t1'||area==='t2'){const lo=appState.locations[wk][day][area];locBlock=`<div class="storage-box stack-sm" style="margin-bottom:8px;padding:8px;">${renderLocationSelectHtml(wk,day,area,lo)}<input type="text" data-loc-time="${wk}|${day}|${area}" value="${escapeHtml(lo.time||'')}" class="input input-sm" /></div>`;}const cards=entries.map((e,idx)=>`<div class="storage-box stack-sm" style="padding:8px;margin-bottom:6px;"><div style="display:flex;gap:6px;"><select data-shift-name="${wk}|${day}|${area}|${idx}" class="select select-sm">${STAFF_SELECTABLE.map(n=>`<option value="${escapeHtml(n)}" ${n===e.name?'selected':''}>${escapeHtml(n)}</option>`).join('')}</select><button type="button" data-shift-remove="${wk}|${day}|${area}|${idx}" class="btn btn-danger-ghost btn-sm">×</button></div><select data-shift-preset="${wk}|${day}|${area}|${idx}" class="select select-sm">${SHIFT_PRESETS.map(p=>`<option value="${p.id}" ${p.id===e.preset?'selected':''}>${escapeHtml(p.label)}</option>`).join('')}</select><input type="text" data-shift-time="${wk}|${day}|${area}|${idx}" value="${escapeHtml(e.time||'')}" class="input input-sm" style="color:var(--ral-6018);font-weight:700;" /></div>`).join('');return `${locBlock}<div>${cards}</div><button type="button" data-shift-add="${wk}|${day}|${area}" class="btn btn-secondary btn-sm" style="width:100%;border-style:dashed;">+ Person hinzufügen</button>`;}
+      function renderShifts(){const k=ensureWeekExists(selectedShiftOffset),wd=appState.shifts[k],today=getTodayDayName();const sw=document.getElementById('shiftWeekSwitcher');sw.innerHTML=renderWeekSwitcherHtml(selectedShiftOffset);sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedShiftOffset=Number(b.dataset.weekOffset);renderShifts();}));document.getElementById('shiftsTableBody').innerHTML=DAYS.map(day=>{const isToday=selectedShiftOffset===0&&day===today,s=wd[day];return `<tr class="${isToday?'today-row':''}"><td><div style="font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;">${day}${isToday?'<span class="toast-dot"></span>':''}</div><input type="text" data-shift-note="${k}|${day}" value="${escapeHtml(s.note||'')}" placeholder="Schicht-Notiz..." class="input input-sm" style="margin-top:8px;" /></td><td>${renderShiftCell(k,day,'t1',s.t1)}</td><td>${renderShiftCell(k,day,'t2',s.t2)}</td><td>${renderShiftCell(k,day,'prep',s.prep)}</td></tr>`;}).join('');}
+      function getMonitorOrigin(){const w=(appState.links?.websiteUrl||'').trim(),a=(appState.links?.kundenUrl||'').trim();if(a){try{return new URL(a).origin;}catch{}}if(w){try{return new URL(w).origin;}catch{}}return window.location.origin||'.';}
+      function renderMasterMenu(){const base=getMonitorOrigin(),u1=`${base}/monitor.html?truck=1&clean=1`,u2=`${base}/monitor.html?truck=2&clean=1`;document.getElementById('monitorUrlT1Text').textContent=u1;document.getElementById('monitorUrlT2Text').textContent=u2;document.getElementById('openMonitorT1Link').href=u1;document.getElementById('openMonitorT2Link').href=u2;document.querySelectorAll('.menu-filter-btn').forEach(btn=>{btn.className=`menu-filter-btn btn btn-sm ${btn.dataset.menuFilter===menuFilter?'btn-primary':'btn-secondary'}`;});const cats=['Wochenspecial','Burger','Beilagen'],q=menuSearch.trim().toLowerCase();document.getElementById('masterMenuContainer').innerHTML=cats.map(cat=>{const items=(appState.menu||[]).filter(item=>{if(item.category!==cat)return false;const t1Ok=item.activeByTruck?.['Truck 1']!==false,t2Ok=item.activeByTruck?.['Truck 2']!==false;if(menuFilter==='SOLDOUT_T1'&&t1Ok)return false;if(menuFilter==='SOLDOUT_T2'&&t2Ok)return false;if(q&&!`${item.name} ${item.desc} ${item.id}`.toLowerCase().includes(q))return false;return true;});if(!items.length)return '';return `<div class="card stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">${escapeHtml(cat)} (${items.length})</div><div class="stack-sm">${items.map(item=>{const t1Ok=item.activeByTruck?.['Truck 1']!==false,t2Ok=item.activeByTruck?.['Truck 2']!==false;return `<div class="menu-item-row"><div style="min-width:220px;flex:1;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="nav-pill">#${escapeHtml(item.id)}</span><strong style="font-size:14px;color:#fff;">${escapeHtml(item.name)}</strong>${(!t1Ok||!t2Ok)?`<span class="soldout-tag">Ausverkauft</span>`:''}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(item.desc||'')}</div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><label class="truck-check ${t1Ok?'t1-on':'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 1" ${t1Ok?'checked':''} /><span>Truck 1</span></label><label class="truck-check ${t2Ok?'t2-on':'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 2" ${t2Ok?'checked':''} /><span>Truck 2</span></label><input type="number" step="0.10" min="0" value="${Number(item.price||0).toFixed(2)}" data-menu-price-input="${escapeHtml(item.id)}" class="input input-sm" style="width:96px;font-weight:700;" /><button type="button" data-menu-save-price="${escapeHtml(item.id)}" class="btn btn-primary btn-sm">Preis</button></div></div>`;}).join('')}</div></div>`;}).join('')||`<div class="card" style="color:var(--text-muted);font-size:13px;">Keine Artikel für diesen Filter gefunden.</div>`;}
 
-      function getMonitorOrigin() {
-        const webUrl = (appState.links?.websiteUrl || '').trim();
-        const appUrl = (appState.links?.kundenUrl || '').trim();
-        if (appUrl) { try { return new URL(appUrl).origin; } catch {} }
-        if (webUrl) { try { return new URL(webUrl).origin; } catch {} }
-        return window.location.origin || '.';
-      }
+      async function pullFromFirebase(){const dbUrl=(appState.links?.firebaseUrl||DEFAULT_LINKS.firebaseUrl).replace(/\/+$/,'');try{const res=await fetch(`${dbUrl}/appState.json`,{cache:'no-store'});if(!res.ok)throw new Error();const remote=await res.json();if(remote&&typeof remote==='object'){remoteAppState=remote;appState.menu=normalizeMasterMenu(remote.menu);saveState(false);setCloudBadge(true,'Firebase Live');renderCurrentTab();}}catch{setCloudBadge(false,'Lokal (Offline)');}}
+      async function publishMenuToFirebase(){const pin=(document.getElementById('adminCloudPinInput')?.value||'').trim()||sessionStorage.getItem(PIN_SESSION_KEY)||'';if(!pin){showToast('Bitte Team-PIN eintragen');return;}try{sessionStorage.setItem(PIN_SESSION_KEY,pin);}catch{}const payloadState={...(remoteAppState||{}),menu:appState.menu.map(i=>({...i,active:Boolean(i.activeByTruck?.['Truck 1']||i.activeByTruck?.['Truck 2'])}))};try{const res=await fetch('/.netlify/functions/save-state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,state:payloadState})});if(!res.ok)throw new Error();remoteAppState=payloadState;saveState(false);setCloudBadge(true,'Veröffentlicht');showToast('Veröffentlicht');}catch{setCloudBadge(false,'Sync fehlgeschlagen');showToast('Fehler beim Veröffentlichen');}}
 
-      function renderMasterMenu() {
-        const base = getMonitorOrigin();
-        const u1 = `${base}/monitor.html?truck=1&clean=1`;
-        const u2 = `${base}/monitor.html?truck=2&clean=1`;
-        document.getElementById('monitorUrlT1Text').textContent = u1;
-        document.getElementById('monitorUrlT2Text').textContent = u2;
-        document.getElementById('openMonitorT1Link').href = u1;
-        document.getElementById('openMonitorT2Link').href = u2;
-
-        document.querySelectorAll('.menu-filter-btn').forEach(btn => {
-          btn.className = `menu-filter-btn btn btn-sm ${btn.dataset.menuFilter === menuFilter ? 'btn-primary' : 'btn-secondary'}`;
-        });
-
-        const cats = ['Wochenspecial', 'Burger', 'Kids Burger', 'Beilagen', 'Saucen & Dips', 'Getränke'];
-        const container = document.getElementById('masterMenuContainer');
-        const q = menuSearch.trim().toLowerCase();
-
-        container.innerHTML = cats.map(cat => {
-          const items = (appState.menu || []).filter(item => {
-            if (item.category !== cat) return false;
-            const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
-            const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
-            if (menuFilter === 'SOLDOUT_T1' && t1Ok) return false;
-            if (menuFilter === 'SOLDOUT_T2' && t2Ok) return false;
-            if (q && !`${item.name} ${item.desc} ${item.id}`.toLowerCase().includes(q)) return false;
-            return true;
-          });
-          if (!items.length) return '';
-
-          return `
-            <div class="card stack-sm">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">${escapeHtml(cat)} (${items.length})</div>
-              <div class="stack-sm">
-                ${items.map(item => {
-                  const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
-                  const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
-                  return `
-                    <div class="menu-item-row">
-                      <div style="min-width:220px;flex:1;">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                          <span class="nav-pill">#${escapeHtml(item.id)}</span>
-                          <strong style="font-size:14px;color:#fff;">${escapeHtml(item.name)}</strong>
-                          ${(!t1Ok || !t2Ok) ? `<span class="soldout-tag">Ausverkauft: ${!t1Ok ? 'Truck 1' : ''}${!t1Ok && !t2Ok ? ' & ' : ''}${!t2Ok ? 'Truck 2' : ''}</span>` : ''}
-                        </div>
-                        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(item.desc || '')}</div>
-                      </div>
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                        <label class="truck-check ${t1Ok ? 't1-on' : 'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 1" ${t1Ok ? 'checked' : ''} /><span>Truck 1</span></label>
-                        <label class="truck-check ${t2Ok ? 't2-on' : 'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 2" ${t2Ok ? 'checked' : ''} /><span>Truck 2</span></label>
-                        <input type="number" step="0.10" min="0" value="${Number(item.price || 0).toFixed(2)}" data-menu-price-input="${escapeHtml(item.id)}" class="input input-sm" style="width:96px;font-weight:700;" />
-                        <button type="button" data-menu-save-price="${escapeHtml(item.id)}" class="btn btn-primary btn-sm">Preis</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        }).join('') || `<div class="card" style="color:var(--text-muted);font-size:13px;">Keine Artikel für diesen Filter gefunden.</div>`;
-      }
-
-      async function pullFromFirebase() {
-        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, '');
-        try {
-          const res = await fetch(`${dbUrl}/appState.json`, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const remote = await res.json();
-          if (remote && typeof remote === 'object') {
-            remoteAppState = remote;
-            appState.menu = normalizeMasterMenu(remote.menu);
-            if (remote.logoDataUrl && !appState.customLogoDataUrl) appState.customLogoDataUrl = remote.logoDataUrl;
-            const spItem = appState.menu.find(m => m.id === 'special');
-            if (spItem) {
-              appState.specials.current.name = spItem.name;
-              appState.specials.current.price = formatEur(spItem.price);
-              appState.specials.current.desc = spItem.desc;
-            }
-            saveState(false);
-            setCloudBadge(true, 'Firebase Live');
-            renderCurrentTab();
-          }
-        } catch {
-          setCloudBadge(false, 'Lokal (Offline)');
-        }
-      }
-
-      async function publishMenuToFirebase() {
-        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
-        if (!pin) { showToast('Bitte Team-PIN im Feld „Team-PIN für Live-Sync“ eintragen'); return; }
-        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
-        const spItem = appState.menu.find(m => m.id === 'special');
-        const payloadState = {
-          ...(remoteAppState && typeof remoteAppState === 'object' ? remoteAppState : {}),
-          menu: appState.menu.map(item => ({
-            ...item,
-            active: Boolean(item.activeByTruck?.['Truck 1'] || item.activeByTruck?.['Truck 2'])
-          })),
-          logoDataUrl: appState.customLogoDataUrl || (remoteAppState?.logoDataUrl || './Logo_PNG.jpg')
-        };
-        if (spItem) payloadState.specialTitle = spItem.name;
-        try {
-          const res = await fetch('/.netlify/functions/save-state', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pin, state: payloadState })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          remoteAppState = payloadState;
-          saveState(false);
-          setCloudBadge(true, 'Veröffentlicht');
-          showToast('Hauptkarte & Ausverkauft-Status an Firebase gesendet');
-        } catch {
-          setCloudBadge(false, 'Sync fehlgeschlagen');
-          showToast('Veröffentlichung fehlgeschlagen (PIN/Netz prüfen)');
-        }
-      }
-
-      function renderSpecialForm() {
-        const sp=appState.specials[selectedSpecialSlot];
-        document.getElementById('specBtnCurrent').className=`week-btn ${selectedSpecialSlot==='current'?'active':''}`;
-        document.getElementById('specBtnNext').className=`week-btn ${selectedSpecialSlot==='next'?'active':''}`;
-        ['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach((id,i)=>{const keys=['name','category','price','desc','status','note'];document.getElementById(id).value=sp[keys[i]]||'';});
-        updateSpecialPreview();
-      }
-      const updateSpecialPreview = () => {
-        document.getElementById('prevName').textContent=document.getElementById('spName').value||'Name des Specials';
-        document.getElementById('prevCategory').textContent=document.getElementById('spCategory').value||'Burger';
-        document.getElementById('prevPrice').textContent=document.getElementById('spPrice').value||'— €';
-        document.getElementById('prevDesc').textContent=document.getElementById('spDesc').value||'Beschreibung erscheint hier in Echtzeit.';
-        document.getElementById('prevStatus').textContent=document.getElementById('spStatus').value||'Entwurf';
-        document.getElementById('prevNote').textContent=document.getElementById('spNote').value||'Keine Notiz hinterlegt.';
-      };
-      const renderLinksForm = () => {
-        document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';
-        document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';
-        document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';
-        document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;
-        renderLogoSlots();
-      };
+      function renderSpecialForm(){const sp=appState.specials[selectedSpecialSlot];document.getElementById('specBtnCurrent').className=`week-btn ${selectedSpecialSlot==='current'?'active':''}`;document.getElementById('specBtnNext').className=`week-btn ${selectedSpecialSlot==='next'?'active':''}`;['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach((id,i)=>{const keys=['name','category','price','desc','status','note'];document.getElementById(id).value=sp[keys[i]]||'';});updateSpecialPreview();}
+      const updateSpecialPreview=()=>{document.getElementById('prevName').textContent=document.getElementById('spName').value||'Name des Specials';document.getElementById('prevCategory').textContent=document.getElementById('spCategory').value||'Burger';document.getElementById('prevPrice').textContent=document.getElementById('spPrice').value||'— €';document.getElementById('prevDesc').textContent=document.getElementById('spDesc').value||'Beschreibung erscheint hier in Echtzeit.';document.getElementById('prevStatus').textContent=document.getElementById('spStatus').value||'Entwurf';document.getElementById('prevNote').textContent=document.getElementById('spNote').value||'Keine Notiz hinterlegt.';};
+      const renderLinksForm=()=>{document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;renderLogoSlots();};
       function openConfiguredLink(key,label){const u=(appState.links[key]||'').trim();if(!u){switchTab('anbindung');showToast(`Bitte zuerst die ${label}-URL hinterlegen`);return;}window.open(u,'_blank','noopener,noreferrer');}
 
-      const buildPdfHeaderHtml = (docType,info) => `<div class="pdf-header"><div class="pdf-brand"><div class="pdf-logo-wrap">${getFusionLogoHtml()}</div><div><h1 class="pdf-company-name">FUSION FOOD TRUCK GbR</h1><p class="pdf-slogan">BEST BURGER IN TOWN</p></div></div><div class="pdf-meta"><div class="pdf-doc-type">${docType}</div><p class="pdf-kw">KW ${info.kw}</p><p class="pdf-range">${info.rangeText}</p></div></div>`;
-      const buildPdfFooterHtml = (printedAt,extra) => `<div class="pdf-footer"><span><strong>www.fusionfoodtruck.de</strong> &bull; ${escapeHtml(extra||'Fusion Food Truck GbR')}</span><span>Stand: ${printedAt} Uhr &bull; Änderungen vorbehalten</span></div>`;
-
-      function printLocationPlan() {
-        const k=ensureWeekExists(selectedLocOffset), info=getWeekDateRange(selectedLocOffset);
-        const printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-        const card = (day,area) => {
-          const lo=appState.locations[k][day][area]||{}, txt=getEffectiveLocationName(lo), muted=isMutedLocation(txt), tt=(lo.time||'').trim();
-          return `<div class="pdf-loc-card ${muted?'muted':''}"><div class="pdf-loc-title">${escapeHtml(txt)}</div>${tt&&tt!=='—'?`<span class="pdf-time-badge">${escapeHtml(tt)}</span>`:''}${lo.note?`<div class="pdf-loc-note">${escapeHtml(lo.note)}</div>`:''}</div>`;
-        };
-        const activeDays = DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2)));
-        const rowsHtml = activeDays.length
-          ? activeDays.map(({day,idx})=>`<div class="pdf-day-row cols-loc active-day"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${card(day,'t1')}${card(day,'t2')}</div>`).join('')
-          : `<div class="pdf-day-row cols-loc"><div class="pdf-empty">Keine aktiven Truck-Standorte in dieser Kalenderwoche.</div></div>`;
-        document.getElementById('printSheet').innerHTML = `${buildPdfHeaderHtml('STANDORTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-loc"><div>Wochentag</div><div>Foodtruck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Foodtruck 2 <span class="pdf-col-sub">Renault Master</span></div></div><div class="pdf-body">${rowsHtml}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} aktive Einsatz-Tage`)}`;
-        window.print();
-      }
-      function buildShiftPdfColHtml(wk,day,area) {
-        const entries=normalizeShiftEntries(appState.shifts[wk][day][area]);
-        let locHtml='';
-        if (area==='t1'||area==='t2') {
-          const lo=appState.locations[wk][day][area]||{}, txt=getEffectiveLocationName(lo), muted=isMutedLocation(txt), tt=(lo.time||'').trim();
-          locHtml=`<div class="pdf-shift-loc ${muted?'muted':''}"><span>${escapeHtml(txt)}</span>${tt&&tt!=='—'?`<span>${escapeHtml(tt.replace(' Uhr',''))}</span>`:''}</div>`;
-        }
-        if (!entries.length) return `<div class="pdf-shift-col">${locHtml}<div class="pdf-empty">Nicht besetzt</div></div>`;
-        return `<div class="pdf-shift-col">${locHtml}<div class="pdf-staff-list">${entries.map(e=>`<div class="pdf-person-badge"><span class="pdf-person-name">${escapeHtml(String(e.name||'').replace(/\s*\([^)]*\)/g,''))}</span><span class="pdf-person-time">${escapeHtml(String(e.time||'ohne Zeit').replace(' Uhr',''))}</span></div>`).join('')}</div></div>`;
-      }
-      function printWeeklyPlan() {
-        const k=ensureWeekExists(selectedShiftOffset), info=getWeekDateRange(selectedShiftOffset);
-        const printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-        const activeDays = DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2))||hasWorkAssignment(appState.shifts[k][day]));
-        const rowsHtml = activeDays.length
-          ? activeDays.map(({day,idx})=>{const active=!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2));return `<div class="pdf-day-row cols-shift ${active?'active-day':''}"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${buildShiftPdfColHtml(k,day,'t1')}${buildShiftPdfColHtml(k,day,'t2')}${buildShiftPdfColHtml(k,day,'prep')}</div>`;}).join('')
-          : `<div class="pdf-day-row cols-shift"><div class="pdf-empty">Keine Truck-Einsätze oder Schichten in dieser Kalenderwoche.</div></div>`;
-        document.getElementById('printSheet').innerHTML = `${buildPdfHeaderHtml('DIENSTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-shift"><div>Tag</div><div>Truck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Truck 2 <span class="pdf-col-sub">Renault Master</span></div><div>Vorbereitung <span class="pdf-col-sub">Prep-Küche</span></div></div><div class="pdf-body">${rowsHtml}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} Einsatz-Tage · KW ${info.kw}`)}`;
-        window.print();
-      }
+      const SENDER_ADDRESS_HTML=`<div class="pdf-sender-block"><strong>Thomas &amp; Verena Koppenstein</strong> · Abt-Dobler-Strasse 4 · Neresheim<br/>Mobil: 015252674928 · www.fusionfoodtruck.de</div>`;
+      const buildPdfHeaderHtml=(docType,info,isQuoteOrInvoice=false)=>`<div class="pdf-header"><div class="pdf-brand"><div class="pdf-logo-wrap">${getFusionLogoHtml()}</div><div><h1 class="pdf-company-name">FUSION FOOD TRUCK GbR</h1><p class="pdf-slogan">BEST BURGER IN TOWN</p>${isQuoteOrInvoice?SENDER_ADDRESS_HTML:''}</div></div><div class="pdf-meta"><div class="pdf-doc-type">${docType}</div><p class="pdf-kw">${isQuoteOrInvoice?escapeHtml(info.code||''):`KW ${info.kw}`}</p><p class="pdf-range">${escapeHtml(info.rangeText||'')}</p></div></div>`;
+      const buildPdfFooterHtml=(printedAt,extra)=>`<div class="pdf-footer"><span><strong>www.fusionfoodtruck.de</strong> &bull; ${escapeHtml(extra||'Fusion Food Truck GbR')}</span><span>Stand: ${printedAt} Uhr &bull; Änderungen vorbehalten</span></div>`;
+      function printLocationPlan(){const k=ensureWeekExists(selectedLocOffset),info=getWeekDateRange(selectedLocOffset),printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});const card=(day,area)=>{const lo=appState.locations[k][day][area]||{},txt=getEffectiveLocationName(lo),muted=isMutedLocation(txt),tt=(lo.time||'').trim();return `<div class="pdf-loc-card ${muted?'muted':''}"><div class="pdf-loc-title">${escapeHtml(txt)}</div>${tt&&tt!=='—'?`<span class="pdf-time-badge">${escapeHtml(tt)}</span>`:''}${lo.note?`<div class="pdf-loc-note">${escapeHtml(lo.note)}</div>`:''}</div>`;};const activeDays=DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2)));document.getElementById('printSheet').innerHTML=`${buildPdfHeaderHtml('STANDORTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-loc"><div>Wochentag</div><div>Foodtruck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Foodtruck 2 <span class="pdf-col-sub">Renault Master</span></div></div><div class="pdf-body">${activeDays.map(({day,idx})=>`<div class="pdf-day-row cols-loc active-day"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${card(day,'t1')}${card(day,'t2')}</div>`).join('')}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} aktive Einsatz-Tage`)}`;window.print();}
+      function buildShiftPdfColHtml(wk,day,area){const entries=normalizeShiftEntries(appState.shifts[wk][day][area]);let locHtml='';if(area==='t1'||area==='t2'){const lo=appState.locations[wk][day][area]||{},txt=getEffectiveLocationName(lo),muted=isMutedLocation(txt),tt=(lo.time||'').trim();locHtml=`<div class="pdf-shift-loc ${muted?'muted':''}"><span>${escapeHtml(txt)}</span>${tt&&tt!=='—'?`<span>${escapeHtml(tt.replace(' Uhr',''))}</span>`:''}</div>`;}if(!entries.length)return `<div class="pdf-shift-col">${locHtml}<div class="pdf-empty">Nicht besetzt</div></div>`;return `<div class="pdf-shift-col">${locHtml}<div class="pdf-staff-list">${entries.map(e=>`<div class="pdf-person-badge"><span class="pdf-person-name">${escapeHtml(String(e.name||'').replace(/\s*\([^)]*\)/g,''))}</span><span class="pdf-person-time">${escapeHtml(String(e.time||'ohne Zeit').replace(' Uhr',''))}</span></div>`).join('')}</div></div>`;}
+      function printWeeklyPlan(){const k=ensureWeekExists(selectedShiftOffset),info=getWeekDateRange(selectedShiftOffset),printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});const activeDays=DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2))||hasWorkAssignment(appState.shifts[k][day]));document.getElementById('printSheet').innerHTML=`${buildPdfHeaderHtml('DIENSTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-shift"><div>Tag</div><div>Truck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Truck 2 <span class="pdf-col-sub">Renault Master</span></div><div>Vorbereitung <span class="pdf-col-sub">Prep-Küche</span></div></div><div class="pdf-body">${activeDays.map(({day,idx})=>{const active=!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2));return `<div class="pdf-day-row cols-shift ${active?'active-day':''}"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${buildShiftPdfColHtml(k,day,'t1')}${buildShiftPdfColHtml(k,day,'t2')}${buildShiftPdfColHtml(k,day,'prep')}</div>`;}).join('')}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} Einsatz-Tage · KW ${info.kw}`)}`;window.print();}
 
       function bindEvents() {
         document.getElementById('mobileMenuBtn')?.addEventListener('click',()=>toggleMobileSidebar(true));
@@ -1155,44 +945,35 @@
           const lnk=e.target.closest('[data-open-link]'); if(lnk){openConfiguredLink(lnk.dataset.openLink,lnk.dataset.linkLabel||'Link');return;}
           const mf=e.target.closest('.menu-filter-btn'); if(mf){menuFilter=mf.dataset.menuFilter;renderMasterMenu();return;}
           const mSave=e.target.closest('[data-menu-save-price]');
-          if (mSave) {
-            const id = mSave.dataset.menuSavePrice;
-            const inp = document.querySelector(`[data-menu-price-input="${CSS.escape(id)}"]`);
-            const val = parseFloat(String(inp?.value || '').replace(',', '.'));
-            if (!Number.isNaN(val) && val >= 0) {
-              const target = appState.menu.find(m => m.id === id);
-              if (target) {
-                target.price = val;
-                if (id === 'special') appState.specials.current.price = formatEur(val);
-                saveState(false);
-                renderMasterMenu();
-              }
-            }
-            return;
-          }
+          if(mSave){const id=mSave.dataset.menuSavePrice,inp=document.querySelector(`[data-menu-price-input="${CSS.escape(id)}"]`),val=parseFloat(String(inp?.value||'').replace(',','.'));if(!Number.isNaN(val)&&val>=0){const target=appState.menu.find(m=>m.id===id);if(target){target.price=val;saveState(false);renderMasterMenu();}}return;}
+          const qRem=e.target.closest('[data-qline-remove]');
+          if(qRem){appState.quotes.draft.lines.splice(Number(qRem.dataset.qlineRemove),1);saveState(true);renderQuoteLinesOnly();updateQuoteSummaryDom();return;}
+          const qLoad=e.target.closest('[data-quote-load]');
+          if(qLoad){const found=appState.quotes.saved[Number(qLoad.dataset.quoteLoad)];if(found){appState.quotes.draft=normalizeQuoteDraft(found);saveState(false);renderCateringView();}return;}
+          const qDel=e.target.closest('[data-quote-del]');
+          if(qDel){appState.quotes.saved.splice(Number(qDel.dataset.quoteDel),1);saveState(false);renderCateringView();return;}
           const add=e.target.closest('[data-shift-add]'); if(add){const[wk,day,area]=add.dataset.shiftAdd.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);l.push({name:STAFF_SELECTABLE[0],preset:'main',time:'10:30 - 19:00 Uhr'});appState.shifts[wk][day][area]=l;saveState(true);renderShifts();return;}
           const rem=e.target.closest('[data-shift-remove]'); if(rem){const[wk,day,area,i]=rem.dataset.shiftRemove.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);l.splice(Number(i),1);appState.shifts[wk][day][area]=l;saveState(true);renderShifts();}
         });
 
         document.addEventListener('change',e=>{
           const t=e.target;
-          if (t.matches('[data-menu-truck]')) {
-            const [id, truck] = t.dataset.menuTruck.split('|');
-            const item = appState.menu.find(m => m.id === id);
-            if (item) {
-              item.activeByTruck = { 'Truck 1': true, 'Truck 2': true, ...(item.activeByTruck || {}) };
-              item.activeByTruck[truck] = t.checked;
-              saveState(true);
-              renderMasterMenu();
-            }
-          } else if(t.matches('[data-loc-select]')){const[wk,day,area]=t.dataset.locSelect.split('|');const lo=appState.locations[wk][day][area];lo.loc=t.value;lo.time=getDefaultLocationTime(day,area,t.value);saveState(true);renderCurrentTab();}
+          if(t.matches('[data-qline-qty]')){
+            const idx=Number(t.dataset.qlineQty),line=appState.quotes.draft.lines[idx];
+            if(line){const clamped=Math.max(1,parseInt(t.value,10)||1);line.qty=clamped;t.value=String(clamped);const totEl=document.getElementById(`qlineTotal-${idx}`);if(totEl)totEl.textContent=formatEur(clamped*Number(line.unitPrice||0));saveState(true);updateQuoteSummaryDom();}
+          } else if(t.matches('[data-menu-truck]')){const[id,truck]=t.dataset.menuTruck.split('|');const item=appState.menu.find(m=>m.id===id);if(item){item.activeByTruck={'Truck 1':true,'Truck 2':true,...(item.activeByTruck||{})};item.activeByTruck[truck]=t.checked;saveState(true);renderMasterMenu();}}
+          else if(t.matches('[data-loc-select]')){const[wk,day,area]=t.dataset.locSelect.split('|');const lo=appState.locations[wk][day][area];lo.loc=t.value;lo.time=getDefaultLocationTime(day,area,t.value);saveState(true);renderCurrentTab();}
           else if(t.matches('[data-shift-name]')){const[wk,day,area,i]=t.dataset.shiftName.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);if(l[Number(i)])l[Number(i)].name=t.value;appState.shifts[wk][day][area]=l;saveState(true);}
           else if(t.matches('[data-shift-preset]')){const[wk,day,area,i]=t.dataset.shiftPreset.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);const en=l[Number(i)];if(en){en.preset=t.value;const pr=SHIFT_PRESETS.find(p=>p.id===t.value);if(pr&&t.value!=='custom')en.time=pr.time;}appState.shifts[wk][day][area]=l;saveState(true);renderShifts();}
         });
 
         document.addEventListener('input',e=>{
           const t=e.target;
-          if (t.id === 'menuSearchInput') { menuSearch = t.value; renderMasterMenu(); }
+          if(t.id==='menuSearchInput'){menuSearch=t.value;renderMasterMenu();}
+          else if(t.matches('[data-qline-qty]')){
+            const idx=Number(t.dataset.qlineQty),line=appState.quotes.draft.lines[idx];
+            if(line){const rawVal=parseInt(t.value,10);line.qty=Number.isNaN(rawVal)?0:Math.max(0,rawVal);const totEl=document.getElementById(`qlineTotal-${idx}`);if(totEl)totEl.textContent=formatEur(line.qty*Number(line.unitPrice||0));saveState(true);updateQuoteSummaryDom();}
+          } else if(t.closest('#view-catering')&&t.id!=='qMenuPick'){syncQuoteDraftFromInputs();updateQuoteSummaryDom();}
           else if(t.matches('[data-loc-custom]')){const[wk,day,area]=t.dataset.locCustom.split('|');appState.locations[wk][day][area].customLoc=t.value;saveState(true);}
           else if(t.matches('[data-loc-time]')){const[wk,day,area]=t.dataset.locTime.split('|');appState.locations[wk][day][area].time=t.value;saveState(true);}
           else if(t.matches('[data-loc-note]')){const[wk,day,area]=t.dataset.locNote.split('|');appState.locations[wk][day][area].note=t.value;saveState(true);}
@@ -1200,73 +981,37 @@
           else if(t.matches('[data-shift-note]')){const[wk,day]=t.dataset.shiftNote.split('|');if(wk&&day&&appState.shifts[wk]?.[day]){appState.shifts[wk][day].note=t.value;saveState(true);}}
         });
 
-        document.getElementById('btnPullFirebaseMenu')?.addEventListener('click', pullFromFirebase);
-        document.getElementById('btnSaveMenuToFirebase')?.addEventListener('click', publishMenuToFirebase);
-        document.getElementById('btnReactivateMenuAll')?.addEventListener('click', () => {
-          appState.menu.forEach(m => { m.activeByTruck = { 'Truck 1': true, 'Truck 2': true }; });
-          saveState(false);
-          renderMasterMenu();
+        document.getElementById('qModeAyceBtn')?.addEventListener('click',()=>{syncQuoteDraftFromInputs();appState.quotes.draft.mode='ayce';saveState(true);renderCateringView();});
+        document.getElementById('qModeFixedBtn')?.addEventListener('click',()=>{syncQuoteDraftFromInputs();appState.quotes.draft.mode='fixed';saveState(true);renderCateringView();});
+        document.getElementById('btnAddMenuToQuote')?.addEventListener('click',()=>{const id=document.getElementById('qMenuPick').value,m=(appState.menu||[]).find(x=>x.id===id);if(!m)return;const totalG=(parseInt(document.getElementById('qAdults').value,10)||0)+(parseInt(document.getElementById('qKids6to12').value,10)||0)+(parseInt(document.getElementById('qKids0to5').value,10)||0);appState.quotes.draft.lines.push({id:m.id,name:m.name,qty:Math.max(1,totalG),unitPrice:Number(m.price||0)});saveState(true);renderQuoteLinesOnly();updateQuoteSummaryDom();});
+        document.getElementById('btnDiscardQuote')?.addEventListener('click',()=>{const nextNum=(appState.quotes.saved?.length||0)+1;appState.quotes.draft={...createDefaultQuoteDraft(),quoteNumber:`ANG-${new Date().getFullYear()}-${String(nextNum).padStart(2,'0')}`};saveState(false);renderCateringView();showToast('Entwurf verworfen');});
+        document.getElementById('btnSaveQuote')?.addEventListener('click',()=>{syncQuoteDraftFromInputs();const copy=JSON.parse(JSON.stringify(appState.quotes.draft));copy.savedAt=new Date().toISOString();appState.quotes.saved.unshift(copy);appState.quotes.saved=appState.quotes.saved.slice(0,25);saveState(false);renderCateringView();});
+        document.getElementById('btnPrintQuote')?.addEventListener('click',printCateringQuote);
+        document.getElementById('btnCreateInvoice')?.addEventListener('click',()=>{
+          syncQuoteDraftFromInputs();
+          appState.quotes.draft.accepted = true;
+          appState.quotes.draft.invoiceRevision = (parseInt(appState.quotes.draft.invoiceRevision, 10) || 0) + 1;
+          saveState(true);
+          renderCateringView();
+          printCateringInvoice();
         });
 
-        document.getElementById('logoFileInput')?.addEventListener('change', e => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => { appState.customLogoDataUrl = String(reader.result || ''); saveState(false); renderLogoSlots(); };
-          reader.readAsDataURL(file);
-        });
-        document.getElementById('resetLogoBtn')?.addEventListener('click', () => {
-          appState.customLogoDataUrl = '';
-          const inp = document.getElementById('logoFileInput'); if (inp) inp.value = '';
-          saveState(false); renderLogoSlots();
-        });
-
+        document.getElementById('btnPullFirebaseMenu')?.addEventListener('click',pullFromFirebase);
+        document.getElementById('btnSaveMenuToFirebase')?.addEventListener('click',publishMenuToFirebase);
+        document.getElementById('btnReactivateMenuAll')?.addEventListener('click',()=>{appState.menu.forEach(m=>{m.activeByTruck={'Truck 1':true,'Truck 2':true};});saveState(false);renderMasterMenu();});
+        document.getElementById('logoFileInput')?.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{appState.customLogoDataUrl=String(reader.result||'');saveState(false);renderLogoSlots();};reader.readAsDataURL(file);});
+        document.getElementById('resetLogoBtn')?.addEventListener('click',()=>{appState.customLogoDataUrl='';const inp=document.getElementById('logoFileInput');if(inp)inp.value='';saveState(false);renderLogoSlots();});
         document.getElementById('resetDefaultLocBtn')?.addEventListener('click',()=>{const k=ensureWeekExists(selectedLocOffset);appState.locations[k]=buildDefaultLocationsWeek();saveState(false);renderLocations();});
         document.getElementById('printLocBtn')?.addEventListener('click',printLocationPlan);
         document.getElementById('printShiftBtn')?.addEventListener('click',printWeeklyPlan);
         document.getElementById('specBtnCurrent')?.addEventListener('click',()=>{selectedSpecialSlot='current';renderSpecialForm();});
         document.getElementById('specBtnNext')?.addEventListener('click',()=>{selectedSpecialSlot='next';renderSpecialForm();});
         ['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach(id=>document.getElementById(id)?.addEventListener('input',updateSpecialPreview));
-        document.getElementById('specialForm')?.addEventListener('submit',e=>{
-          e.preventDefault();
-          const spData = {
-            name:document.getElementById('spName').value.trim(),
-            category:document.getElementById('spCategory').value,
-            price:document.getElementById('spPrice').value.trim(),
-            desc:document.getElementById('spDesc').value.trim(),
-            status:document.getElementById('spStatus').value,
-            note:document.getElementById('spNote').value.trim()
-          };
-          appState.specials[selectedSpecialSlot] = spData;
-          if (selectedSpecialSlot === 'current') {
-            const mSp = appState.menu.find(m => m.id === 'special');
-            if (mSp) {
-              mSp.name = spData.name;
-              mSp.desc = spData.desc;
-              const num = parseFloat(spData.price.replace(',', '.'));
-              if (!Number.isNaN(num)) mSp.price = num;
-            }
-          }
-          saveState(false);
-          updateSpecialPreview();
-        });
-        document.getElementById('linksForm')?.addEventListener('submit',e=>{
-          e.preventDefault();
-          appState.links.leitstandUrl=document.getElementById('inputLeitstandUrl').value.trim();
-          appState.links.kundenUrl=document.getElementById('inputKundenUrl').value.trim();
-          appState.links.websiteUrl=document.getElementById('inputWebsiteUrl').value.trim();
-          appState.links.firebaseUrl=document.getElementById('inputFirebaseUrl').value.trim() || DEFAULT_LINKS.firebaseUrl;
-          saveState(false);
-          renderMasterMenu();
-        });
+        document.getElementById('specialForm')?.addEventListener('submit',e=>{e.preventDefault();appState.specials[selectedSpecialSlot]={name:document.getElementById('spName').value.trim(),category:document.getElementById('spCategory').value,price:document.getElementById('spPrice').value.trim(),desc:document.getElementById('spDesc').value.trim(),status:document.getElementById('spStatus').value,note:document.getElementById('spNote').value.trim()};saveState(false);updateSpecialPreview();});
+        document.getElementById('linksForm')?.addEventListener('submit',e=>{e.preventDefault();appState.links.leitstandUrl=document.getElementById('inputLeitstandUrl').value.trim();appState.links.kundenUrl=document.getElementById('inputKundenUrl').value.trim();appState.links.websiteUrl=document.getElementById('inputWebsiteUrl').value.trim();appState.links.firebaseUrl=document.getElementById('inputFirebaseUrl').value.trim()||DEFAULT_LINKS.firebaseUrl;saveState(false);renderMasterMenu();});
       }
 
-      document.addEventListener('DOMContentLoaded',()=>{
-        appState=loadState();
-        bindEvents();
-        switchTab('dashboard');
-        pullFromFirebase();
-      });
+      document.addEventListener('DOMContentLoaded',()=>{appState=loadState();bindEvents();switchTab('dashboard');pullFromFirebase();});
     })();
   </script>
 </body>
