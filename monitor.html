@@ -3,593 +3,636 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fusion Food Truck – Live Monitor</title>
+  <title>FusionFoodTruck — Monitor Speisekarte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f110f;
-      --surface: #181c18;
-      --surface-2: #202620;
-      --border: #2e372e;
-      --text: #f4f7f2;
-      --muted: #aeb8aa;
-      --brand: #57a639;       /* RAL 6018 Gelbgrün */
-      --brand-dark: #3f7c27;
-      --danger: #e53935;
-      --warning: #f59e0b;
-      --radius: 16px;
+      --board-green: #61991a;
+      --board-green-dark: #4b7812;
+      --ink: #11140f;
+      --accent: #f5b700;
+      --danger: #c92a2a;
     }
 
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
       padding: 0;
-    }
-
-    html, body {
-      width: 100%;
+      background: #0c0e0b;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overflow-x: hidden;
     }
 
-    /* Steuerleiste (wird bei ?clean=1 ausgeblendet) */
-    .topbar {
+    .board-frame {
+      width: min(100vw, 1080px);
+      margin: 0 auto;
+      background: var(--board-green);
+      border: 8px solid var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 18px 22px 20px;
+      position: relative;
+    }
+
+    .ctrl-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      background: #121612;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      gap: 10px;
+      background: rgba(17, 20, 15, 0.94);
+      color: #f4f6f0;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-bottom: 2px solid var(--board-green);
     }
-
-    body.clean-mode .topbar {
-      display: none;
-    }
-
-    .topbar__group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .topbar__btn,
-    .topbar__label {
+    .ctrl-bar.hidden-bar { display: none; }
+    .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-bar button, .ctrl-bar label.btn-file {
+      background: #232820;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
-
-    .topbar__btn:hover,
-    .topbar__label:hover {
-      border-color: var(--brand);
-      background: var(--surface-2);
+    .ctrl-bar button.active {
+      background: var(--board-green);
+      border-color: var(--board-green);
+      color: #fff;
     }
-
-    .topbar__btn--active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #0b1109;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
+    .sync-dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--warning);
       display: inline-block;
+      background: var(--accent);
+    }
+    .sync-dot.live { background: #51cf66; }
+
+    .board-header {
+      display: grid;
+      grid-template-columns: 86px 1fr 86px;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed var(--ink);
+    }
+    .logo-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background: #141712;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--board-green);
+      font-family: "Anton", sans-serif;
+      font-size: 1.5rem;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .board-title-wrap { text-align: center; }
+    .board-title {
+      margin: 0;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .board-sub {
+      margin-top: 6px;
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .truck-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #d9f99d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .status-dot--ok {
-      background: var(--brand);
+    .burger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 8px;
+      border-bottom: 3px dashed var(--ink);
     }
-
-    .status-dot--err {
-      background: var(--danger);
-    }
-
-    /* Hauptlayout */
-    .screen {
+    .burger-cell {
+      padding: 12px 13px;
+      border-right: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      position: relative;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      padding: 16px 20px 20px;
-      gap: 16px;
-    }
-
-    body:not(.clean-mode) .screen {
-      min-height: calc(100vh - 50px);
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 12px 18px;
-      background: linear-gradient(135deg, #161c15 0%, #1d261b 100%);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--brand);
-      border-radius: var(--radius);
+      gap: 8px;
+      background: transparent;
+    }
+    .burger-cell:nth-child(3n) { border-right: none; }
+    .burger-cell.is-special { background: rgba(245, 183, 0, 0.16); }
+    .burger-cell.sold-out { opacity: 0.48; }
+    .soldout-stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      transform: rotate(3deg);
+    }
+    .cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .cell-name {
+      margin: 0;
+      font-family: "Anton", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+    .cell-bullets {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.28;
+    }
+    .thumb-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 2px var(--board-green-dark), 0 6px 14px rgba(0, 0, 0, 0.35);
+      background: radial-gradient(circle at 35% 30%, #242921, #090b08 78%);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.72rem;
+      color: #e5e7eb;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .thumb-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24);
+      transform-origin: center 46%;
+      display: block;
+    }
+    .thumb-circle.is-bowl img {
+      transform: scale(1.18);
+      transform-origin: center center;
+    }
+    .price-lines {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      border-top: 1px solid rgba(17, 20, 15, 0.25);
+      padding-top: 6px;
     }
 
-    .brand {
-      display: flex;
+    .menu-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 14px;
-      min-width: 0;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      background: rgba(17, 20, 15, 0.09);
+    }
+    .menu-script {
+      font-family: "Anton", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      transform: rotate(-4deg);
+    }
+    .menu-plus {
+      background: var(--accent);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.4rem;
+      white-space: nowrap;
     }
 
-    .brand__logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #0d100d;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .brand__text {
-      min-width: 0;
-    }
-
-    .brand__title {
-      font-size: clamp(22px, 2.2vw, 32px);
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 0.88rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.1;
-    }
-
-    .brand__slogan {
-      font-size: clamp(12px, 1.1vw, 15px);
-      color: var(--brand);
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+    }
+    .bottom-box {
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bottom-box h3 {
+      margin: 0 0 6px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      border-bottom: 1px dotted rgba(17, 20, 15, 0.35);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row.sold-out { opacity: 0.45; text-decoration: line-through; }
+
+    .board-footer {
+      margin-top: 14px;
+      background: var(--ink);
+      color: var(--board-green);
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .board-footer strong {
+      display: block;
+      font-family: "Anton", sans-serif;
+      font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+      letter-spacing: 0.04em;
+    }
+    .board-footer span {
+      display: block;
+      color: #e5e7eb;
+      font-size: 0.72rem;
       margin-top: 3px;
     }
 
-    .truck-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(87, 166, 57, 0.14);
-      border: 1px solid rgba(87, 166, 57, 0.45);
-      color: var(--brand);
-      font-weight: 800;
-      font-size: clamp(13px, 1.15vw, 16px);
-      white-space: nowrap;
+    @media (max-width: 780px) {
+      .burger-grid { grid-template-columns: 1fr 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
     }
-
-    /* Karten-Grid */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      flex: 1 1 auto;
-      align-content: start;
-    }
-
-    @media (max-width: 1180px) {
-      .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 720px) {
-      .menu-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* Split-Karte: Maximales Bild ohne Textüberdeckung */
-    .monitor-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-      align-items: stretch;
-      min-height: 175px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .monitor-card--sold-out {
-      opacity: 0.62;
-      border-color: rgba(229, 57, 53, 0.45);
-    }
-
-    .monitor-card__media {
-      position: relative;
-      min-height: 175px;
-      height: 100%;
-      background: #101310;
-      overflow: hidden;
-    }
-
-    .monitor-card__media img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: 50% 45%;
-    }
-
-    .monitor-card--sold-out .monitor-card__media img {
-      filter: grayscale(0.75) brightness(0.65);
-    }
-
-    .sold-out-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--danger);
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-    }
-
-    .category-badge {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(15, 17, 15, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      pointer-events: none;
-    }
-
-    .monitor-card__body {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 14px;
-      min-width: 0;
-    }
-
-    .monitor-card__title {
-      font-size: clamp(16px, 1.35vw, 20px);
-      font-weight: 800;
-      line-height: 1.18;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .monitor-card__desc {
-      margin-top: 5px;
-      font-size: clamp(11px, 0.92vw, 13px);
-      line-height: 1.35;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-    }
-
-    .monitor-card__footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .monitor-card__price {
-      font-size: clamp(18px, 1.55vw, 23px);
-      font-weight: 900;
-      color: var(--brand);
-      white-space: nowrap;
-    }
-
-    .monitor-card--sold-out .monitor-card__price {
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .monitor-card__status {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .monitor-card--sold-out .monitor-card__status {
-      color: #ff8a80;
-    }
-
-    .footer-note {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 2px 4px 0;
-    }
-
-    input[type="file"].hidden-input {
-      display: none;
+    @media (max-width: 520px) {
+      .burger-grid { grid-template-columns: 1fr; }
+      .board-header { grid-template-columns: 56px 1fr 56px; }
+      .logo-badge { width: 56px; height: 56px; }
+      .thumb-circle { width: 64px; height: 64px; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar__group">
-      <a class="topbar__btn" id="btnTruck1" href="?truck=1">Truck 1</a>
-      <a class="topbar__btn" id="btnTruck2" href="?truck=2">Truck 2</a>
-      <a class="topbar__btn" id="btnClean" href="#">Clean-Modus</a>
+  <div class="ctrl-bar" id="ctrlBar">
+    <div class="ctrl-group">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">Verbinde mit Firebase…</span>
+      <button type="button" id="btnT1" class="active">Truck 1</button>
+      <button type="button" id="btnT2">Truck 2</button>
     </div>
-    <div class="topbar__group">
-      <label class="topbar__label" title="Lokale Bilder zum Vorschau-Test auswählen">
+    <div class="ctrl-group">
+      <label class="btn-file" title="Produktbilder lokal in diesem Tab testen">
         Bilder lokal testen
-        <input id="localImagesInput" class="hidden-input" type="file" accept="image/*" multiple />
+        <input type="file" id="localImagesInput" accept="image/*" multiple hidden />
       </label>
-      <span class="topbar__btn" style="cursor: default;">
-        <span class="status-dot" id="syncDot"></span>
-        <span id="syncText">Lade…</span>
-      </span>
+      <button type="button" id="btnClearLocalImages">Lokal leeren</button>
+      <button type="button" id="btnRefresh">Jetzt sync</button>
+      <button type="button" id="btnHideBar">Leiste ausblenden (H)</button>
     </div>
   </div>
 
-  <div class="screen">
-    <header class="header">
-      <div class="brand">
-        <img class="brand__logo" src="./Logo_PNG.jpg" alt="Fusion Food Truck Logo" onerror="this.style.display='none'" />
-        <div class="brand__text">
-          <div class="brand__title">Fusion Food Truck</div>
-          <div class="brand__slogan">Best Burger in Town</div>
-        </div>
+  <div class="board-frame" id="boardFrame">
+    <header class="board-header">
+      <div class="logo-badge" data-logo-slot>FFT</div>
+      <div class="board-title-wrap">
+        <h1 class="board-title">FESTES UND FLÜSSIGES</h1>
+        <div class="board-sub">Alle Burger mit Rinderpatty werden gesmashed</div>
+        <div class="truck-pill" id="truckBadge">Foodtruck 1 · Live-Karte</div>
       </div>
-      <div class="truck-pill" id="truckLabel">Truck 1</div>
+      <div class="logo-badge" data-logo-slot>FFT</div>
     </header>
 
-    <main class="menu-grid" id="menuGrid"></main>
+    <section class="burger-grid" id="burgerGrid"></section>
 
-    <footer class="footer-note">
-      <span>Alle Preise inkl. MwSt. · Änderungen vorbehalten</span>
-      <span id="lastUpdated">—</span>
+    <section class="menu-banner">
+      <div class="menu-script">Menü</div>
+      <div style="font-weight:800;font-size:0.9rem;text-transform:uppercase;">
+        Burger + Pommes + Getränk (0,5 l) — frisch für dich zusammengestellt
+      </div>
+      <div class="menu-plus">+ 5,00 €</div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="bottom-box">
+        <h3>Soßen &amp; Extras</h3>
+        <div id="saucesAndExtrasList"></div>
+      </div>
+      <div class="bottom-box">
+        <h3>Getränke</h3>
+        <div id="drinksList"></div>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <strong>GERNE KÖNNT IHR UNS AUCH FÜR PRIVATE FEIERN ODER EVENTS BUCHEN</strong>
+      <span>Alle unsere Produkte können Allergene und Zusatzstoffe enthalten · Live-Sync über FusionFoodTruck</span>
     </footer>
   </div>
 
   <script>
     (function () {
-      const FIREBASE_STATE_URL = "https://fusionfoodtruck-default-rtdb.europe-west1.firebasedatabase.app/appState.json";
+      "use strict";
+      const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
+      const APP_ORIGIN = "https://fusionfoodtruck-bestellung.netlify.app";
+      const DEFAULT_LOGO = "./Logo_PNG.jpg";
 
-      const DEFAULT_ITEMS = [
-        { id: "smash-burger", name: "Smash Burger", category: "Burger", desc: "Frisches Beef-Patty, 2 Scheiben Käse, Brioche Bun", price: "9,50 €", image: "smash-burger.jpg" },
-        { id: "double-smash-burger", name: "Double Smash Burger", category: "Burger", desc: "Doppelt frisches Beef-Patty, 4 Scheiben Käse", price: "12,50 €", image: "smash-burger.jpg" },
-        { id: "geschmolzener-bulle", name: "Geschmolzener Bulle", category: "Burger", desc: "2 Scheiben Käse, Secret Soße", price: "10,50 €", image: "geschmolzener-bulle.jpg" },
-        { id: "doppelt-geschmolzener-bulle", name: "Doppelt geschmolzener Bulle", category: "Burger", desc: "4 Scheiben Käse, Secret Soße", price: "13,50 €", image: "geschmolzener-bulle.jpg" },
-        { id: "bacon-beast", name: "Bacon Beats Burger", category: "Burger", desc: "Knuspriger Bacon, 2 Scheiben Käse, Taste Soße", price: "11,50 €", image: "bacon-beast.jpg" },
-        { id: "double-bacon-beast", name: "Double Bacon Beats Burger", category: "Burger", desc: "Knuspriger Bacon, 4 Scheiben Käse, Taste Soße", price: "14,50 €", image: "bacon-beast.jpg" },
-        { id: "quietschender-bock", name: "Quietschender Bock", category: "Burger", desc: "Saftig, frisch & würzig", price: "11,00 €", image: "quietschender-bock.jpg" },
-        { id: "chicken-burger", name: "Chicken Burger", category: "Burger", desc: "Knuspriges Hähnchenfilet", price: "9,90 €", image: "chicken-burger.jpg" },
-        { id: "chicken-fingers", name: "Chicken Fingers", category: "Sides", desc: "Knusprig panierte Hähnchenstreifen", price: "6,90 €", image: "chicken-fingers.jpg" },
-        { id: "pommes", name: "Pommes", category: "Sides", desc: "Goldgelb & knusprig", price: "4,50 €", image: "pommes.jpg" },
-        { id: "chilli-cheese-fries", name: "Chilli Cheese Fries", category: "Sides", desc: "Pommes mit Käsesoße & Jalapeños", price: "6,90 €", image: "chilli-cheese-fries.jpg" },
-        { id: "salat", name: "Gemischter Salat", category: "Sides", desc: "Frisch & knackig", price: "5,50 €", image: "salat.jpg" }
-      ];
-
-      const IMAGE_FALLBACK_MAP = {
-        "smash": "smash-burger.jpg",
-        "kids": "smash-burger.jpg",
-        "geschmolzener": "geschmolzener-bulle.jpg",
-        "bulle": "geschmolzener-bulle.jpg",
-        "bacon": "bacon-beast.jpg",
-        "quietschender": "quietschender-bock.jpg",
-        "bock": "quietschender-bock.jpg",
-        "chicken burger": "chicken-burger.jpg",
-        "chicken fingers": "chicken-fingers.jpg",
-        "chilli": "chilli-cheese-fries.jpg",
-        "chili": "chilli-cheese-fries.jpg",
-        "pommes": "pommes.jpg",
-        "salat": "salat.jpg"
+      const PRODUCT_IMAGES = {
+        "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "2": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "15": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "16": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "17": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "18": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "3": { candidates: ["./images/geschmolzener-bulle.jpg", "./Geschmolzener Bulle.jpg"], bowl: false },
+        "4": { candidates: ["./images/geschmolzener-bulle.jpg", "./Geschmolzener Bulle.jpg"], bowl: false },
+        "5": { candidates: ["./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
+        "6": { candidates: ["./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
+        "7": { candidates: ["./images/quietschender-bock.jpg", "./Quitwchender Bock.jpg"], bowl: false },
+        "8": { candidates: ["./images/chicken-burger.jpg", "./Chicken Burger.jpg"], bowl: false },
+        "9": { candidates: ["./images/chicken-fingers.jpg", "./Chicken Fingers.jpg"], bowl: true },
+        "12": { candidates: ["./images/pommes.jpg", "./Pommes.jpg"], bowl: true },
+        "13": { candidates: ["./images/chilli-cheese-fries.jpg", "./Chilli Cheese Fries.jpg"], bowl: true },
+        "side-salat": { candidates: ["./images/salat.jpg", "./Salat.jpg"], bowl: true }
       };
 
+      const FILENAME_TO_IDS = {
+        "smash": ["1", "2", "15", "16", "17", "18"],
+        "bulle": ["3", "4"],
+        "bacon": ["5", "6"],
+        "bock": ["7"],
+        "quitwchender": ["7"],
+        "chicken burger": ["8"],
+        "fingers": ["9"],
+        "pommes": ["12"],
+        "chilli": ["13"],
+        "salat": ["side-salat"]
+      };
+
+      const localPreviewUrls = new Map();
+      let latestAppState = {};
+
       const params = new URLSearchParams(window.location.search);
-      const truck = params.get("truck") === "2" ? "2" : "1";
-      const clean = params.get("clean") === "1";
-
-      if (clean) document.body.classList.add("clean-mode");
-
-      document.getElementById("truckLabel").textContent = truck === "2" ? "Truck 2 · Renault Master" : "Truck 1 · Mercedes Sprinter";
-      document.getElementById("btnTruck1").classList.toggle("topbar__btn--active", truck === "1");
-      document.getElementById("btnTruck2").classList.toggle("topbar__btn--active", truck === "2");
-      document.getElementById("btnClean").href = `?truck=${truck}&clean=1`;
-
-      const localImageUrls = {};
-      let currentState = null;
-
-      function formatPrice(value) {
-        if (typeof value === "number" && !Number.isNaN(value)) {
-          return value.toFixed(2).replace(".", ",") + " €";
-        }
-        if (typeof value === "string" && value.trim()) {
-          return value.includes("€") ? value.trim() : value.trim() + " €";
-        }
-        return "";
+      let activeTruck = params.get("truck") === "2" ? "Truck 2" : "Truck 1";
+      if (params.get("clean") === "1") {
+        document.getElementById("ctrlBar").classList.add("hidden-bar");
       }
 
-      function resolveImageFile(item) {
-        if (item.image && typeof item.image === "string") {
-          const cleanName = item.image.replace(/^(\.\/)?images\//i, "").trim();
-          if (cleanName) return cleanName;
+      const EXTRA_PRICES_BOARD = [
+        { name: "Tasty Soße (Cocktail)", price: 1.50, matchId: "sauce-1" },
+        { name: "Secret Soße (Rauchig)", price: 1.50, matchId: "sauce-2" },
+        { name: "Schmanddip", price: 1.50, matchId: "sauce-3" },
+        { name: "Jalapenos", price: 0.50 },
+        { name: "Cheddar", price: 0.80 },
+        { name: "Bacon", price: 1.00 },
+        { name: "Halloumi (Extra)", price: 3.50 },
+        { name: "Chickenpatty (Extra)", price: 4.00 },
+        { name: "Rinderpatty ca. 150 g (Extra)", price: 5.50 }
+      ];
+
+      const DRINK_BOARD_ROWS = [
+        { id: "drink-1", label: "Afri Cola 0,5 l", fallback: 2.50 },
+        { id: "drink-2", label: "Afri Cola Zero 0,5 l", fallback: 2.50 },
+        { id: "drink-3", label: "Paulaner Spezi 0,5 l", fallback: 2.50 },
+        { id: "drink-spezi-zero", label: "Paulaner Spezi Zero 0,5 l", matchId: "drink-3", fallback: 2.50 },
+        { id: "drink-4", label: "Bluna 0,5 l", fallback: 2.50 },
+        { id: "drink-5", label: "Apfelschorle 0,5 l", fallback: 2.50 },
+        { id: "drink-6", label: "Wasser still / medium 0,5 l", fallback: 2.00 }
+      ];
+
+      function fmtEur(v) {
+        return `${Number(v || 0).toFixed(2).replace(".", ",")} €`;
+      }
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+      function normalizeLogo(raw) {
+        if (typeof raw !== "string" || !raw.trim()) return DEFAULT_LOGO;
+        const t = raw.trim();
+        if (t.startsWith("./") || t.startsWith("/") || t.startsWith(APP_ORIGIN + "/") || /^data:image\/(png|jpeg|webp);base64,/i.test(t)) return t;
+        return DEFAULT_LOGO;
+      }
+      function isActive(item, truck) {
+        if (!item) return true;
+        if (item.activeByTruck && typeof item.activeByTruck === "object") {
+          return item.activeByTruck[truck] !== false;
         }
-        const key = String(item.name || item.id || "").toLowerCase();
-        for (const [needle, file] of Object.entries(IMAGE_FALLBACK_MAP)) {
-          if (key.includes(needle)) return file;
-        }
-        return "smash-burger.jpg";
+        return item.active !== false;
       }
 
-      function isSoldOutForTruck(item) {
-        if (item.soldOut === true || item.available === false) return true;
-        if (item.soldOutByTruck && typeof item.soldOutByTruck === "object") {
-          if (item.soldOutByTruck[truck] === true || item.soldOutByTruck["truck" + truck] === true) return true;
-        }
-        if (item.availability && typeof item.availability === "object") {
-          if (item.availability[truck] === false || item.availability["truck" + truck] === false) return true;
-        }
-        if (currentState && currentState.soldOut && typeof currentState.soldOut === "object") {
-          const tMap = currentState.soldOut[truck] || currentState.soldOut["truck" + truck];
-          if (tMap && item.id && tMap[item.id] === true) return true;
-        }
-        return false;
+      function attachImageFallback(img, candidates, tag) {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx < candidates.length) {
+            img.src = candidates[idx++];
+          } else {
+            const slot = img.parentElement;
+            if (slot) slot.textContent = tag;
+          }
+        };
+        img.addEventListener("error", tryNext);
+        tryNext();
       }
 
-      function extractItems(state) {
-        if (!state || typeof state !== "object") return DEFAULT_ITEMS;
-        if (Array.isArray(state.menu) && state.menu.length) return state.menu;
-        if (Array.isArray(state.items) && state.items.length) return state.items;
-        if (Array.isArray(state.products) && state.products.length) return state.products;
-        return DEFAULT_ITEMS;
+      function renderLogo(url) {
+        const safe = normalizeLogo(url);
+        document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+          slot.innerHTML = "";
+          const img = document.createElement("img");
+          img.alt = "FusionFoodTruck Logo";
+          attachImageFallback(img, [safe, DEFAULT_LOGO], "FFT");
+          slot.appendChild(img);
+        });
       }
 
-      function render() {
-        const grid = document.getElementById("menuGrid");
-        const items = extractItems(currentState);
+      function renderBoard(appState) {
+        latestAppState = appState || {};
+        const menu = Array.isArray(latestAppState.menu) ? latestAppState.menu : [];
+        renderLogo(latestAppState.logoDataUrl);
+
+        document.getElementById("btnT1").classList.toggle("active", activeTruck === "Truck 1");
+        document.getElementById("btnT2").classList.toggle("active", activeTruck === "Truck 2");
+        document.getElementById("truckBadge").textContent = `${activeTruck === "Truck 1" ? "Foodtruck 1 · Mercedes Sprinter" : "Foodtruck 2 · Renault Master"} · Live-Karte`;
+
+        const boardCats = new Set(["Wochenspecial", "Burger", "Kids Burger", "Beilagen"]);
+        const items = menu
+          .filter(m => m && boardCats.has(m.category))
+          .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+
+        const grid = document.getElementById("burgerGrid");
         grid.innerHTML = "";
 
-        items.forEach((item) => {
-          const soldOut = isSoldOutForTruck(item);
-          const fileName = resolveImageFile(item);
-          const imgSrc = localImageUrls[fileName.toLowerCase()] || `./images/${fileName}`;
+        items.forEach(item => {
+          const active = isActive(item, activeTruck);
+          const isSpecial = item.id === "special";
+          const bullets = String(item.desc || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean)
+            .slice(0, 6);
+          const tag = /^\d+$/.test(String(item.id)) ? `#${item.id}` : (isSpecial ? "SPECIAL" : "ITEM");
 
-          const card = document.createElement("article");
-          card.className = "monitor-card" + (soldOut ? " monitor-card--sold-out" : "");
+          const article = document.createElement("article");
+          article.className = `burger-cell ${isSpecial ? "is-special" : ""} ${!active ? "sold-out" : ""}`;
+          article.innerHTML = `
+            ${!active ? `<div class="soldout-stamp">AUSVERKAUFT</div>` : ""}
+            <div class="cell-top">
+              <div>
+                <h2 class="cell-name">${esc(item.name)}</h2>
+                <ul class="cell-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+              </div>
+              <div class="thumb-circle"></div>
+            </div>
+            <div class="price-lines">
+              <span>${esc(tag)}</span>
+              <span>${fmtEur(item.price)}</span>
+            </div>
+          `;
 
-          const media = document.createElement("div");
-          media.className = "monitor-card__media";
+          const thumbSlot = article.querySelector(".thumb-circle");
+          const itemId = String(item.id || "");
+          const media = PRODUCT_IMAGES[itemId];
+          const localUrl = localPreviewUrls.get(itemId);
+          const candidates = [
+            ...(localUrl ? [localUrl] : []),
+            ...((media && Array.isArray(media.candidates)) ? media.candidates : [])
+          ];
 
-          const img = document.createElement("img");
-          img.src = imgSrc;
-          img.alt = item.name || "Produkt";
-          img.loading = "eager";
-          media.appendChild(img);
-
-          if (soldOut) {
-            const badge = document.createElement("div");
-            badge.className = "sold-out-badge";
-            badge.textContent = "Ausverkauft";
-            media.appendChild(badge);
+          if (media && media.bowl) thumbSlot.classList.add("is-bowl");
+          if (candidates.length) {
+            const img = document.createElement("img");
+            img.alt = item.name || tag;
+            img.loading = "lazy";
+            attachImageFallback(img, candidates, tag);
+            thumbSlot.appendChild(img);
+          } else {
+            thumbSlot.textContent = tag;
           }
 
-          if (item.category) {
-            const cat = document.createElement("div");
-            cat.className = "category-badge";
-            cat.textContent = item.category;
-            media.appendChild(cat);
-          }
-
-          const body = document.createElement("div");
-          body.className = "monitor-card__body";
-
-          const top = document.createElement("div");
-          const title = document.createElement("h2");
-          title.className = "monitor-card__title";
-          title.textContent = item.name || "Artikel";
-          top.appendChild(title);
-
-          if (item.desc || item.description) {
-            const desc = document.createElement("p");
-            desc.className = "monitor-card__desc";
-            desc.textContent = item.desc || item.description;
-            top.appendChild(desc);
-          }
-
-          const footer = document.createElement("div");
-          footer.className = "monitor-card__footer";
-
-          const price = document.createElement("span");
-          price.className = "monitor-card__price";
-          price.textContent = formatPrice(item.price);
-
-          const status = document.createElement("span");
-          status.className = "monitor-card__status";
-          status.textContent = soldOut ? "Nicht verfügbar" : "Verfügbar";
-
-          footer.appendChild(price);
-          footer.appendChild(status);
-
-          body.appendChild(top);
-          body.appendChild(footer);
-
-          card.appendChild(media);
-          card.appendChild(body);
-          grid.appendChild(card);
+          grid.appendChild(article);
         });
+
+        const extrasHtml = EXTRA_PRICES_BOARD.map(row => {
+          const matched = row.matchId ? menu.find(m => m.id === row.matchId) : null;
+          const active = matched ? isActive(matched, activeTruck) : true;
+          const price = matched ? matched.price : row.price;
+          return `<div class="price-row ${!active ? "sold-out" : ""}"><span>${esc(row.name)}</span><span>${fmtEur(price)}</span></div>`;
+        }).join("");
+        document.getElementById("saucesAndExtrasList").innerHTML = extrasHtml;
+
+        const drinksHtml = DRINK_BOARD_ROWS.map(row => {
+          const lookupId = row.matchId || row.id;
+          const matched = menu.find(m => m.id === lookupId);
+          const active = matched ? isActive(matched, activeTruck) : true;
+          const price = (matched && typeof matched.price === "number") ? matched.price : row.fallback;
+          return `<div class="price-row ${!active ? "sold-out" : ""}"><span>${esc(row.label)}</span><span>${fmtEur(price)}</span></div>`;
+        }).join("");
+        document.getElementById("drinksList").innerHTML = drinksHtml;
       }
 
-      function setSyncStatus(ok, text) {
+      document.getElementById("localImagesInput").addEventListener("change", e => {
+        const files = Array.from((e.target && e.target.files) || []);
+        files.forEach(file => {
+          const lower = file.name.toLowerCase();
+          const url = URL.createObjectURL(file);
+          Object.entries(FILENAME_TO_IDS).forEach(([needle, ids]) => {
+            if (lower.includes(needle)) {
+              ids.forEach(id => localPreviewUrls.set(id, url));
+            }
+          });
+        });
+        renderBoard(latestAppState);
+      });
+
+      document.getElementById("btnClearLocalImages").onclick = () => {
+        localPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+        localPreviewUrls.clear();
+        document.getElementById("localImagesInput").value = "";
+        renderBoard(latestAppState);
+      };
+
+      async function loadBoard() {
         const dot = document.getElementById("syncDot");
-        const label = document.getElementById("syncText");
-        dot.className = "status-dot " + (ok ? "status-dot--ok" : "status-dot--err");
-        label.textContent = text;
-      }
-
-      async function loadState() {
+        const lbl = document.getElementById("syncLabel");
         try {
-          const res = await fetch(`${FIREBASE_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
+          const res = await fetch(`${DB_URL}/appState.json`, { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
-          if (data && typeof data === "object") {
-            currentState = data;
-            setSyncStatus(true, "Live verbunden");
-          } else {
-            setSyncStatus(true, "Standardkarte aktiv");
-          }
-          document.getElementById("lastUpdated").textContent =
-            "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
-          render();
+          renderBoard(data || {});
+          dot.classList.add("live");
+          lbl.textContent = `Live · ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
         } catch (err) {
-          setSyncStatus(false, "Offline / Fallback");
-          render();
+          dot.classList.remove("live");
+          lbl.textContent = "Offline / Retry";
         }
       }
 
-      document.getElementById("localImagesInput").addEventListener("change", (ev) => {
-        const files = Array.from(ev.target.files || []);
-        files.forEach((file) => {
-          localImageUrls[file.name.toLowerCase()] = URL.createObjectURL(file);
-        });
-        render();
+      function setTruck(t) {
+        activeTruck = t;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("truck", t === "Truck 2" ? "2" : "1");
+        window.history.replaceState({}, "", nextUrl.toString());
+        loadBoard();
+      }
+
+      document.getElementById("btnT1").onclick = () => setTruck("Truck 1");
+      document.getElementById("btnT2").onclick = () => setTruck("Truck 2");
+      document.getElementById("btnRefresh").onclick = loadBoard;
+      document.getElementById("btnHideBar").onclick = () => document.getElementById("ctrlBar").classList.add("hidden-bar");
+      document.addEventListener("keydown", e => {
+        if (e.key === "h" || e.key === "H") document.getElementById("ctrlBar").classList.toggle("hidden-bar");
       });
 
-      render();
-      loadState();
-      setInterval(loadState, 30000);
+      renderBoard({});
+      loadBoard();
+      setInterval(() => { if (!document.hidden) loadBoard(); }, 12000);
     })();
   </script>
 </body>
