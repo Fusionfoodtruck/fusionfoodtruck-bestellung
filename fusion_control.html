@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion Control – Verwaltung | Fusion Food Truck GbR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#121212',
+            bgCard: '#1E1E1E',
+            bgCardHover: '#262626',
+            borderDark: '#2E2E2E',
+            ral6018: '#57A639',
+            ral6018Hover: '#4a9130',
+            ral6018Dim: 'rgba(87, 166, 57, 0.14)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #2E2E2E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #57A639; }
+    body { background-color: #121212; color: #F3F4F6; -webkit-tap-highlight-color: transparent; }
+    .nav-active { background-color: rgba(87, 166, 57, 0.16); color: #57A639; border-color: rgba(87, 166, 57, 0.45); }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .brand-logo-slot {
+      width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-logo-slot img, .brand-logo-slot svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    #printSheet { display: none; }
+    @page { size: A4 portrait; margin: 10mm; }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important; color: #111827 !important; margin: 0 !important; padding: 0 !important;
+        width: 100% !important; height: 100% !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      header, aside, main, nav, #sidebarOverlay, #toast, #resetModal { display: none !important; }
+      #printSheet {
+        display: flex !important; flex-direction: column !important; width: 100% !important;
+        height: 277mm !important; max-height: 277mm !important; box-sizing: border-box !important;
+        overflow: hidden !important; font-family: 'Inter', system-ui, sans-serif !important;
+        color: #111827 !important; background: #FFFFFF !important;
+      }
+      .pdf-header {
+        display: flex; justify-content: space-between; align-items: center;
+        background-color: #1A1A1A !important; color: #FFFFFF !important;
+        padding: 14px 18px; border-radius: 10px 10px 0 0;
+        border-bottom: 5px solid #57A639 !important; flex-shrink: 0;
+      }
+      .pdf-brand { display: flex; align-items: center; gap: 14px; }
+      .pdf-logo-wrap { width: 52px; height: 52px; flex-shrink: 0; border-radius: 11px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+      .pdf-logo-wrap img, .pdf-logo-wrap svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .pdf-company-name { font-size: 16pt; font-weight: 900; letter-spacing: 0.04em; color: #FFFFFF !important; margin: 0; line-height: 1.1; }
+      .pdf-slogan { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.16em; color: #57A639 !important; margin: 3px 0 0 0; text-transform: uppercase; }
+      .pdf-meta { text-align: right; }
+      .pdf-doc-type { display: inline-block; background-color: #57A639 !important; color: #FFFFFF !important; font-size: 7.5pt; font-weight: 800; letter-spacing: 0.12em; padding: 3px 9px; border-radius: 9999px; text-transform: uppercase; margin-bottom: 3px; }
+      .pdf-kw { font-size: 19pt; font-weight: 900; color: #FFFFFF !important; line-height: 1.05; margin: 0; }
+      .pdf-range { font-size: 8pt; color: #D1D5DB !important; margin: 2px 0 0 0; }
+      .pdf-col-head { display: grid; gap: 8px; padding: 7px 10px 5px 10px; background-color: #F3F4F6 !important; border-left: 1px solid #E5E7EB; border-right: 1px solid #E5E7EB; border-bottom: 1.5px solid #D1D5DB; font-size: 7.2pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #374151 !important; flex-shrink: 0; }
+      .pdf-col-head.cols-loc { grid-template-columns: 88px 1fr 1fr; }
+      .pdf-col-head.cols-shift { grid-template-columns: 80px 1fr 1fr 0.88fr; }
+      .pdf-col-sub { display: block; font-size: 6.4pt; font-weight: 600; color: #57A639 !important; text-transform: none; letter-spacing: 0.02em; }
+      .pdf-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; padding: 8px 0; min-height: 0; }
+      .pdf-day-row { flex: 1 1 0; display: grid; gap: 8px; align-items: stretch; border: 1px solid #E5E7EB; border-left: 4px solid #1A1A1A !important; border-radius: 7px; padding: 7px 10px; background-color: #FFFFFF !important; min-height: 0; box-sizing: border-box; }
+      .pdf-day-row.active-day { border-left-color: #57A639 !important; }
+      .pdf-day-row.weekend-row { background-color: #F9FAFB !important; }
+      .pdf-day-row.cols-loc { grid-template-columns: 88px 1fr 1fr; }
+      .pdf-day-row.cols-shift { grid-template-columns: 80px 1fr 1fr 0.88fr; }
+      .pdf-day-label { display: flex; flex-direction: column; justify-content: center; border-right: 1px dashed #D1D5DB; padding-right: 8px; }
+      .pdf-day-name { font-size: 10.5pt; font-weight: 900; color: #111827 !important; line-height: 1.15; }
+      .pdf-day-date { font-size: 8pt; font-weight: 600; color: #6B7280 !important; margin-top: 2px; }
+      .pdf-loc-card { display: flex; flex-direction: column; justify-content: center; padding: 7px 11px; border-radius: 6px; background-color: #F0F9EB !important; border: 1px solid #C6E3B7 !important; }
+      .pdf-loc-card.muted { background-color: #F3F4F6 !important; border: 1px solid #E5E7EB !important; }
+      .pdf-loc-title { font-size: 12pt; font-weight: 800; color: #111827 !important; line-height: 1.2; }
+      .pdf-loc-card.muted .pdf-loc-title { font-size: 9.5pt; font-weight: 600; color: #6B7280 !important; }
+      .pdf-time-badge { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 2px 7px; border-radius: 9999px; background-color: #57A639 !important; color: #FFFFFF !important; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.02em; }
+      .pdf-loc-card.muted .pdf-time-badge { background-color: #9CA3AF !important; }
+      .pdf-loc-note { margin-top: 4px; font-size: 7.2pt; color: #4B5563 !important; font-style: italic; line-height: 1.2; }
+      .pdf-shift-col { display: flex; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 5px 7px; border-radius: 6px; background-color: #F9FAFB !important; border: 1px solid #E5E7EB !important; min-height: 0; overflow: hidden; }
+      .pdf-shift-loc { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 2.5px 5px; border-radius: 4px; background-color: #EBF6E6 !important; border-left: 2.5px solid #57A639 !important; font-size: 7.2pt; font-weight: 800; color: #111827 !important; line-height: 1.15; }
+      .pdf-shift-loc.muted { background-color: #ECEEF0 !important; border-left-color: #9CA3AF !important; color: #6B7280 !important; font-weight: 600; }
+      .pdf-shift-loc-time { font-size: 6.2pt; font-weight: 700; color: #374151 !important; white-space: nowrap; }
+      .pdf-staff-list { display: flex; flex-direction: column; gap: 2.5px; margin-top: 1px; }
+      .pdf-person-badge { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 2.5px 6px; border-radius: 4px; background-color: #FFFFFF !important; border: 1px solid #D1D5DB !important; font-size: 7pt; line-height: 1.15; }
+      .pdf-person-name { font-weight: 700; color: #111827 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pdf-person-time { font-size: 6.2pt; font-weight: 700; color: #57A639 !important; white-space: nowrap; }
+      .pdf-empty { font-size: 6.8pt; color: #9CA3AF !important; font-style: italic; padding: 2px 3px; }
+      .pdf-footer { display: flex; justify-content: space-between; align-items: center; border-top: 2.5px solid #57A639 !important; padding-top: 6px; margin-top: 2px; font-size: 7.5pt; font-weight: 600; color: #4B5563 !important; flex-shrink: 0; }
+      .pdf-footer strong { color: #111827 !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col bg-bgBase text-gray-100">
+
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-bgCard border border-ral6018/60 text-white shadow-2xl text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-ral6018"></span>
+    <span id="toastText">Gespeichert</span>
+  </div>
+
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="bg-bgCard border border-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center font-bold">!</div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Lokale Daten zurücksetzen?</h3>
+          <p class="text-xs text-gray-400">Schlüssel: <code class="text-gray-300">fusion_control_v6_data</code></p>
+        </div>
+      </div>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        Alle gespeicherten Standorte, Dienstpläne, Wochenspecials, Logos und Links in diesem Browser werden auf die Standardwerte zurückgesetzt.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="cancelResetBtn" class="px-4 py-2 rounded-xl bg-bgBase border border-borderDark text-gray-200 text-sm font-semibold hover:border-gray-500 transition">Abbrechen</button>
+        <button type="button" id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition">Endgültig zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-bgCard/95 backdrop-blur border-b border-borderDark px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-bgBase border border-borderDark text-gray-200 hover:border-ral6018 transition" aria-label="Menü öffnen">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="headerLogoSlot" class="brand-logo-slot shadow-lg shadow-ral6018/20"></div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-wide leading-tight text-white">FUSION <span class="text-ral6018">CONTROL</span></h1>
+          <p class="text-[11px] text-gray-400 truncate">Admin: Thomas &amp; Verena · Best Burger in Town</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="cloudSyncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-bgBase border border-borderDark text-[11px] font-semibold text-gray-300">
+        <span class="w-2 h-2 rounded-full bg-amber-400" id="cloudSyncDot"></span>
+        <span id="cloudSyncText">Lokal</span>
+      </span>
+      <button type="button" id="openResetBtn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-bgBase border border-borderDark hover:border-red-500/60 text-gray-300 hover:text-red-300 font-semibold text-xs transition">Reset</button>
+      <button type="button" id="headerLeitstandBtn" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-xs sm:text-sm transition shadow-md shadow-ral6018/20">
+        <span class="hidden sm:inline">Bestell-App (Leitstand)</span>
+        <span class="sm:hidden">Leitstand</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-0 relative">
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-bgCard border-r border-borderDark flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out pt-4 lg:pt-5 pb-20 lg:pb-6 px-3 overflow-y-auto">
+      <div class="px-2 mb-3 flex items-center gap-2.5 pb-3 border-b border-borderDark">
+        <div id="sidebarLogoSlot" class="brand-logo-slot w-10 h-10"></div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-white truncate">Fusion Food Truck GbR</div>
+          <div class="text-[10px] font-semibold text-ral6018 tracking-wider uppercase truncate">Best Burger in Town</div>
+        </div>
+      </div>
+
+      <div class="px-2 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Hauptmodule</div>
+      <nav class="space-y-1">
+        <button type="button" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">Dashboard</button>
+        <button type="button" data-tab="standorte" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">Standorte (2 Wochen)</button>
+        <button type="button" data-tab="dienstplan" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">Dienstplan</button>
+        <button type="button" data-tab="speisekarte" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">
+          <span>Speisekarte &amp; Monitore</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-ral6018Dim text-ral6018 font-bold">Live</span>
+        </button>
+        <button type="button" data-tab="special" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">Wochenspecial</button>
+        <button type="button" data-tab="anbindung" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border border-transparent text-sm font-medium text-gray-300 hover:bg-bgCardHover transition">Anbindung &amp; Tools</button>
+      </nav>
+      <div class="px-2 mt-6 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Roadmap (Ausbau)</div>
+      <nav class="space-y-1">
+        <button type="button" data-tab="roadmap-fuhrpark" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-sm font-medium text-gray-400 hover:bg-bgCardHover hover:text-gray-200 transition"><span class="truncate">Fuhrpark &amp; Technik</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-bgBase border border-borderDark text-gray-400">Bald</span></button>
+        <button type="button" data-tab="roadmap-haccp" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-sm font-medium text-gray-400 hover:bg-bgCardHover hover:text-gray-200 transition"><span class="truncate">Hygiene &amp; HACCP</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-bgBase border border-borderDark text-gray-400">Bald</span></button>
+        <button type="button" data-tab="roadmap-einkauf" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-sm font-medium text-gray-400 hover:bg-bgCardHover hover:text-gray-200 transition"><span class="truncate">Einkauf &amp; Lager</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-bgBase border border-borderDark text-gray-400">Bald</span></button>
+        <button type="button" data-tab="roadmap-ausbildung" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-sm font-medium text-gray-400 hover:bg-bgCardHover hover:text-gray-200 transition"><span class="truncate">Team &amp; Ausbildung</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-bgBase border border-borderDark text-gray-400">Bald</span></button>
+      </nav>
+      <div class="mt-auto pt-6 px-2">
+        <div class="p-3 rounded-xl bg-bgBase border border-borderDark text-xs text-gray-400">
+          <div class="font-semibold text-gray-200 mb-1 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-ral6018"></span>Lokaler Speicher aktiv</div>
+          Alle Änderungen werden automatisch in <code class="text-gray-300">fusion_control_v6_data</code> gesichert.
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10">
+      <div class="max-w-7xl mx-auto">
+        <section id="view-dashboard" class="tab-view fade-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span id="dashKwBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-ral6018Dim text-ral6018 border border-ral6018/30 mb-2">KW --</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Tagesübersicht &amp; Leitstand</h2>
+              <p id="dashDateText" class="text-sm text-gray-400 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-goto-tab="speisekarte" class="px-3.5 py-2 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white text-xs sm:text-sm font-semibold transition">Speisekarte &amp; Monitore</button>
+              <button type="button" data-goto-tab="standorte" class="px-3.5 py-2 rounded-xl bg-bgCard border border-borderDark hover:border-ral6018 text-xs sm:text-sm font-medium transition">Standorte</button>
+              <button type="button" data-goto-tab="dienstplan" class="px-3.5 py-2 rounded-xl bg-bgCard border border-borderDark hover:border-ral6018 text-xs sm:text-sm font-medium transition">Dienstplan</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-5 hover:border-ral6018/50 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div><span class="text-xs font-semibold uppercase tracking-wider text-ral6018">Foodtruck 1</span><h3 class="text-lg font-bold text-white">Mercedes Sprinter</h3></div>
+                <span class="px-2.5 py-1 rounded-lg bg-bgBase border border-borderDark text-xs font-medium text-gray-300" id="dashT1Time">--</span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2 text-gray-200"><span class="w-2 h-2 rounded-full bg-ral6018 shrink-0"></span><span id="dashT1Loc" class="font-semibold">--</span></div>
+                <div class="text-gray-400">Team: <strong id="dashT1Team" class="text-gray-200">--</strong></div>
+                <p id="dashT1Note" class="text-xs text-gray-500 pt-1"></p>
+              </div>
+            </div>
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-5 hover:border-ral6018/50 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div><span class="text-xs font-semibold uppercase tracking-wider text-ral6018">Foodtruck 2</span><h3 class="text-lg font-bold text-white">Renault Master</h3></div>
+                <span class="px-2.5 py-1 rounded-lg bg-bgBase border border-borderDark text-xs font-medium text-gray-300" id="dashT2Time">--</span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2 text-gray-200"><span class="w-2 h-2 rounded-full bg-ral6018 shrink-0"></span><span id="dashT2Loc" class="font-semibold">--</span></div>
+                <div class="text-gray-400">Team: <strong id="dashT2Team" class="text-gray-200">--</strong></div>
+                <p id="dashT2Note" class="text-xs text-gray-500 pt-1"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-bgCard border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ral6018">Aktives Wochenspecial</span>
+                  <span id="dashSpecialStatus" class="text-xs px-2.5 py-0.5 rounded-full bg-ral6018Dim text-ral6018 font-semibold">Aktiv</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h3 id="dashSpecialName" class="text-xl font-bold text-white">--</h3>
+                  <span id="dashSpecialPrice" class="text-xl font-extrabold text-ral6018">--</span>
+                </div>
+                <p id="dashSpecialDesc" class="text-sm text-gray-400 mt-2 leading-relaxed">--</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+                <span id="dashSpecialCat" class="text-xs text-gray-500">Kategorie: --</span>
+                <button type="button" data-goto-tab="special" class="text-xs font-semibold text-ral6018 hover:underline">Special bearbeiten →</button>
+              </div>
+            </div>
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Vorbereitungsküche (Heute)</span>
+                <h3 id="dashPrepTeam" class="text-lg font-bold text-white mt-2">--</h3>
+                <p id="dashPrepNote" class="text-sm text-gray-400 mt-1">--</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-borderDark">
+                <button type="button" data-goto-tab="dienstplan" class="text-xs font-semibold text-ral6018 hover:underline">Zur Wochenplanung →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-bgCard border border-ral6018/40 rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div><h4 class="font-bold text-white text-base">Bestell-Leitstand</h4><p class="text-xs text-gray-400 mt-1">Eingehende Bestellungen im Truck live abarbeiten (?view=tablet).</p></div>
+              <button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="shrink-0 px-4 py-2.5 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-sm transition">Bestell-Leitstand öffnen</button>
+            </div>
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div><h4 class="font-bold text-white text-base">Kundenansicht</h4><p class="text-xs text-gray-400 mt-1">Öffnet die Bestell-App so, wie deine Gäste sie sehen.</p></div>
+              <button type="button" data-open-link="kundenUrl" data-link-label="Kundenansicht" class="shrink-0 px-4 py-2.5 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-gray-100 font-semibold text-sm transition">Kundenansicht öffnen</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-standorte" class="tab-view hidden fade-in space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><h2 class="text-2xl font-bold text-white">Standorte &amp; Kalenderwochen</h2><p class="text-sm text-gray-400">Plane beide Trucks für die laufende und kommende Woche. Jede Änderung speichert automatisch.</p></div>
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <div class="inline-flex bg-bgCard border border-borderDark p-1 rounded-xl gap-1" id="locWeekSwitcher"></div>
+              <button type="button" id="resetDefaultLocBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-bgCard border border-borderDark hover:border-ral6018 text-gray-200 hover:text-white text-xs font-semibold transition">Standard-Woche laden</button>
+              <button type="button" id="printLocBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-xs sm:text-sm transition shadow-lg shadow-ral6018/20 shrink-0">Standortplan als PDF / A4 drucken</button>
+            </div>
+          </div>
+          <div id="locationsContainer" class="space-y-3"></div>
+        </section>
+
+        <section id="view-dienstplan" class="tab-view hidden fade-in space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div><h2 class="text-2xl font-bold text-white">Dienstplan &amp; Team-Zuteilung</h2><p class="text-sm text-gray-400">Standorte und Schichtzeiten sind direkt bearbeitbar und mit dem Tab „Standorte“ synchron.</p></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex bg-bgCard border border-borderDark p-1 rounded-xl gap-1" id="shiftWeekSwitcher"></div>
+              <button type="button" id="printShiftBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-xs sm:text-sm transition shadow-lg shadow-ral6018/20 shrink-0">Dienstplan als PDF / A4 drucken</button>
+            </div>
+          </div>
+          <div class="bg-bgCard border border-borderDark rounded-2xl overflow-x-auto">
+            <table class="w-full min-w-[780px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-borderDark bg-bgBase/60 text-xs uppercase tracking-wider text-gray-400">
+                  <th class="p-3.5 w-36">Tag</th>
+                  <th class="p-3.5">Foodtruck 1 (Mercedes Sprinter)</th>
+                  <th class="p-3.5">Foodtruck 2 (Renault Master)</th>
+                  <th class="p-3.5">Vorbereitungsküche</th>
+                </tr>
+              </thead>
+              <tbody id="shiftsTableBody" class="divide-y divide-borderDark text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="view-speisekarte" class="tab-view hidden fade-in space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold text-white">Speisekarte &amp; Truck-Monitore</h2>
+              <p class="text-sm text-gray-400">Eine Hauptkarte für Bestell-App + beide Monitore. Ausverkauft-Status getrennt für Truck 1 &amp; Truck 2.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnPullFirebaseMenu" class="px-3.5 py-2 rounded-xl bg-bgCard border border-borderDark hover:border-ral6018 text-xs sm:text-sm font-semibold text-gray-200 transition">Aus Firebase laden</button>
+              <button type="button" id="btnSaveMenuToFirebase" class="px-4 py-2 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white text-xs sm:text-sm font-semibold transition">In Firebase veröffentlichen</button>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderDark rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-menu-filter="ALL" class="menu-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ral6018 text-white">Alle Artikel</button>
+                <button type="button" data-menu-filter="SOLDOUT_T1" class="menu-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgBase border border-borderDark text-gray-300">Ausverkauft Truck 1</button>
+                <button type="button" data-menu-filter="SOLDOUT_T2" class="menu-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgBase border border-borderDark text-gray-300">Ausverkauft Truck 2</button>
+                <input id="menuSearchInput" type="text" placeholder="Artikel suchen..." class="px-3 py-1.5 rounded-xl bg-bgBase border border-borderDark text-xs text-white w-48" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnReactivateMenuAll" class="px-3 py-1.5 rounded-xl bg-bgBase border border-ral6018/50 text-ral6018 text-xs font-bold hover:bg-ral6018Dim transition">Alle aktivieren (T1 &amp; T2)</button>
+                <a id="openMonitorT1Link" href="./monitor.html?truck=1&clean=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-xs font-semibold text-gray-200">Monitor Truck 1 ↗</a>
+                <a id="openMonitorT2Link" href="./monitor.html?truck=2&clean=1" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-xs font-semibold text-gray-200">Monitor Truck 2 ↗</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-borderDark text-xs">
+              <div class="p-3 rounded-xl bg-bgBase border border-borderDark">
+                <div class="font-bold text-ral6018 uppercase">Monitor-URL Truck 1 (Sprinter)</div>
+                <code id="monitorUrlT1Text" class="text-gray-300 break-all block mt-1"></code>
+              </div>
+              <div class="p-3 rounded-xl bg-bgBase border border-borderDark">
+                <div class="font-bold text-amber-400 uppercase">Monitor-URL Truck 2 (Master)</div>
+                <code id="monitorUrlT2Text" class="text-gray-300 break-all block mt-1"></code>
+              </div>
+              <div class="p-3 rounded-xl bg-bgBase border border-borderDark">
+                <div class="font-bold text-gray-200 uppercase">Team-PIN für Live-Sync</div>
+                <input id="adminCloudPinInput" type="password" autocomplete="current-password" placeholder="PIN für /.netlify/functions/save-state" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-bgCard border border-borderDark text-white text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div id="masterMenuContainer" class="space-y-4"></div>
+        </section>
+
+        <section id="view-special" class="tab-view hidden fade-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><h2 class="text-2xl font-bold text-white">Wochenspecial verwalten</h2><p class="text-sm text-gray-400">Pflege dein aktuelles Special und synchronisiere es mit Hauptkarte &amp; Bestell-App.</p></div>
+            <div class="inline-flex bg-bgCard border border-borderDark p-1 rounded-xl gap-1 self-start">
+              <button type="button" id="specBtnCurrent" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Diese Woche</button>
+              <button type="button" id="specBtnNext" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Nächste Woche</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <form id="specialForm" class="lg:col-span-3 bg-bgCard border border-borderDark rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2"><label class="block text-xs font-semibold text-gray-400 mb-1.5">Name des Specials</label><input id="spName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /></div>
+                <div><label class="block text-xs font-semibold text-gray-400 mb-1.5">Kategorie</label><select id="spCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018"><option value="Burger">Burger</option><option value="Beilage">Beilage</option><option value="Dessert">Dessert</option></select></div>
+                <div><label class="block text-xs font-semibold text-gray-400 mb-1.5">Verkaufspreis (€)</label><input id="spPrice" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /></div>
+              </div>
+              <div><label class="block text-xs font-semibold text-gray-400 mb-1.5">Beschreibung</label><textarea id="spDesc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018"></textarea></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold text-gray-400 mb-1.5">Status</label><select id="spStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018"><option value="Aktiv">Aktiv</option><option value="Geplant">Geplant</option><option value="Entwurf">Entwurf</option></select></div>
+                <div><label class="block text-xs font-semibold text-gray-400 mb-1.5">Einkaufs- / Prep-Notiz</label><input id="spNote" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /></div>
+              </div>
+              <div class="pt-2"><button type="submit" class="px-5 py-2.5 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-sm transition shadow-lg shadow-ral6018/20">Special speichern</button></div>
+            </form>
+            <div class="lg:col-span-2 flex flex-col gap-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-gray-400 px-1">Live-Vorschau</div>
+              <div class="bg-gradient-to-br from-[#1b2218] via-bgCard to-bgBase border border-ral6018/50 rounded-2xl p-6 shadow-xl flex flex-col justify-between min-h-[290px]">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-ral6018 text-white text-[11px] font-bold uppercase tracking-wider">Wochenspecial</span><span id="prevStatus" class="text-xs font-semibold text-ral6018">Aktiv</span></div>
+                  <p id="prevCategory" class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-1">Burger</p>
+                  <h3 id="prevName" class="text-2xl font-extrabold text-white leading-tight mb-3">--</h3>
+                  <p id="prevDesc" class="text-sm text-gray-300 leading-relaxed">--</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-end justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div id="specialLogoSlot" class="brand-logo-slot w-9 h-9"></div>
+                    <div><p class="text-[11px] text-gray-400 uppercase tracking-wider">Fusion Food Truck GbR</p><p class="text-xs text-ral6018 font-semibold">Best Burger in Town</p></div>
+                  </div>
+                  <div id="prevPrice" class="text-2xl font-black text-white bg-bgBase/80 px-3.5 py-1.5 rounded-xl border border-ral6018/40">--</div>
+                </div>
+              </div>
+              <div class="bg-bgCard border border-borderDark rounded-xl p-3.5 text-xs text-gray-400"><strong class="text-gray-200">Interne Prep-Notiz:</strong> <span id="prevNote">--</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-anbindung" class="tab-view hidden fade-in space-y-6">
+          <div><h2 class="text-2xl font-bold text-white">Anbindung &amp; Tools (Bestell-App)</h2><p class="text-sm text-gray-400">Hinterlege hier deine URLs, Firebase-Adresse und optional euer eigenes Logo für Seite &amp; PDFs.</p></div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="linksForm" class="lg:col-span-2 bg-bgCard border border-borderDark rounded-2xl p-5 sm:p-6 space-y-5">
+              <div><label class="block text-xs font-semibold text-gray-300 mb-1.5">Bestell-App Leitstand-URL</label><div class="flex flex-col sm:flex-row gap-2"><input id="inputLeitstandUrl" type="url" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /><button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="px-4 py-2.5 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white text-sm font-semibold transition shrink-0">Öffnen ↗</button></div></div>
+              <div><label class="block text-xs font-semibold text-gray-300 mb-1.5">Bestell-App Kundenansicht-URL</label><div class="flex flex-col sm:flex-row gap-2"><input id="inputKundenUrl" type="url" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /><button type="button" data-open-link="kundenUrl" data-link-label="Kundenansicht" class="px-4 py-2.5 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-white text-sm font-semibold transition shrink-0">Öffnen ↗</button></div></div>
+              <div><label class="block text-xs font-semibold text-gray-300 mb-1.5">Website-URL</label><div class="flex flex-col sm:flex-row gap-2"><input id="inputWebsiteUrl" type="url" class="flex-1 px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /><button type="button" data-open-link="websiteUrl" data-link-label="Website" class="px-4 py-2.5 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-white text-sm font-semibold transition shrink-0">Öffnen ↗</button></div></div>
+              <div><label class="block text-xs font-semibold text-gray-300 mb-1.5">Firebase Realtime Database URL</label><input id="inputFirebaseUrl" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-bgBase border border-borderDark text-white text-sm focus:outline-none focus:border-ral6018" /></div>
+
+              <div class="pt-2 border-t border-borderDark space-y-3">
+                <label class="block text-xs font-semibold text-gray-300">Eigenes Firmenlogo (PNG, JPG oder SVG)</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <div id="toolsLogoSlot" class="brand-logo-slot w-12 h-12 border border-borderDark"></div>
+                  <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="flex-1 min-w-[200px] text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-bgBase file:text-gray-100 file:font-semibold hover:file:bg-bgCardHover" />
+                  <button type="button" id="resetLogoBtn" class="px-3.5 py-2 rounded-xl bg-bgBase border border-borderDark hover:border-ral6018 text-xs font-semibold text-gray-200 transition">Standard-Logo</button>
+                </div>
+              </div>
+
+              <div class="pt-2"><button type="submit" class="px-5 py-2.5 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-sm transition">Links speichern</button></div>
+            </form>
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div><h3 class="font-bold text-white text-base mb-2">Zentrale Hauptkarte</h3><p class="text-sm text-gray-400 leading-relaxed">Änderungen im Tab <strong class="text-gray-200">Speisekarte &amp; Monitore</strong> werden in <code class="text-gray-300">appState.json</code> gespeichert und von Bestell-App sowie <code class="text-gray-300">monitor.html</code> gelesen.</p></div>
+              <div class="mt-5 pt-4 border-t border-borderDark text-xs text-gray-500">Status: Version 1.1 (Hauptkarte + Monitor-Sync)</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-roadmap" class="tab-view hidden fade-in">
+          <div class="bg-bgCard border border-borderDark rounded-2xl p-6 sm:p-8 max-w-3xl">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-bgBase border border-borderDark text-gray-300 mb-3">Geplantes Modul · Bald</span>
+            <h2 id="roadmapTitle" class="text-2xl font-bold text-white mb-2">--</h2>
+            <p id="roadmapDesc" class="text-sm text-gray-400 mb-6">--</p>
+            <div class="space-y-2.5 mb-6" id="roadmapFeatures"></div>
+            <button type="button" data-goto-tab="dashboard" class="px-4 py-2 rounded-xl bg-ral6018 hover:bg-ral6018Hover text-white font-semibold text-sm transition">Zurück zum Dashboard</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-bgCard/95 backdrop-blur border-t border-borderDark grid grid-cols-6 h-16">
+    <button type="button" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Start</span></button>
+    <button type="button" data-tab="standorte" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Orte</span></button>
+    <button type="button" data-tab="dienstplan" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Team</span></button>
+    <button type="button" data-tab="speisekarte" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Karte</span></button>
+    <button type="button" data-tab="special" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Special</span></button>
+    <button type="button" data-tab="anbindung" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-gray-400"><span>Links</span></button>
+  </nav>
+
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const DEFAULT_LINKS = {
+        leitstandUrl: 'https://fusionfoodtruck-bestellung.netlify.app/?view=tablet',
+        kundenUrl: 'https://fusionfoodtruck-bestellung.netlify.app/',
+        websiteUrl: 'https://www.fusionfoodtruck.de/',
+        firebaseUrl: 'https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app'
+      };
+      const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="14" fill="#57A639"/><path d="M18 19H46V27H27V31H42V38H27V47H18V19Z" fill="#FFFFFF"/><rect x="35" y="41" width="11" height="5" rx="2.5" fill="#1A1A1A"/><circle cx="48" cy="16" r="4" fill="#1A1A1A"/></svg>`;
+      const STORAGE_KEY = 'fusion_control_v6_data';
+      const PIN_SESSION_KEY = 'fusion_control_pin_v1';
+      const DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+      const LOCATION_OPTIONS = ['Vorbereitung / Zuhause', 'Zuhause', 'Königsbronn', 'Aalen', 'Oberkochen', 'Heidenheim', 'Neresheim', 'Nattheim', 'Catering / Event'];
+      const STAFF_SELECTABLE = ['Thomas', 'Verena', 'Petra (Teilzeit)', 'Nadine (Minijob)', 'Daniela (Minijob)', 'Max (Praktikant)', 'Vici (Praktikantin)'];
+      const SHIFT_PRESETS = [
+        { id: 'main', label: 'Hauptschicht (10:30 - 19:00)', time: '10:30 - 19:00 Uhr' },
+        { id: 'lunch', label: 'Mittags Stoßzeit (11:00 - 13:30)', time: '11:00 - 13:30 Uhr' },
+        { id: 'short', label: 'Kurzschicht (11:00 - 13:00)', time: '11:00 - 13:00 Uhr' },
+        { id: 'dinner', label: 'Stoßzeit Abend (16:30 - 19:00)', time: '16:30 - 19:00 Uhr' },
+        { id: 'custom', label: 'Individuell', time: '' }
+      ];
+      const DEFAULT_MASTER_MENU = [
+        { id: 'special', category: 'Wochenspecial', sortOrder: 0, name: 'Wochenspecial Burger', price: 13.90, desc: 'Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '1', category: 'Burger', sortOrder: 1, name: 'Smash Burger', price: 9.90, desc: 'Sesambun 100g, Rinderpatty 150g, Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '2', category: 'Burger', sortOrder: 2, name: 'Double Smash Burger', price: 14.90, desc: 'Sesambun 100g, doppeltes Rinderpatty, Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '3', category: 'Burger', sortOrder: 3, name: 'Geschmolzener Bulle', price: 12.00, desc: 'Sesambun 100g, Rinderpatty 150g, 2x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '4', category: 'Burger', sortOrder: 4, name: 'Doppelt geschmolzener Bulle', price: 18.80, desc: 'Sesambun 100g, doppeltes Rinderpatty, 4x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '5', category: 'Burger', sortOrder: 5, name: 'Bacon Beast Burger', price: 13.50, desc: 'Briochebun 100g, Rinderpatty 150g, 2x Cheddar, 2x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '6', category: 'Burger', sortOrder: 6, name: 'Double Bacon Beast Burger', price: 20.80, desc: 'Briochebun 100g, doppeltes Rinderpatty, 4x Cheddar, 4x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '7', category: 'Burger', sortOrder: 7, name: 'Quietschender Bock', price: 9.90, desc: 'Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '8', category: 'Burger', sortOrder: 8, name: 'Chicken Burger', price: 9.90, desc: 'Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '9', category: 'Burger', sortOrder: 15, name: 'Chicken Fingers', price: 10.90, desc: 'Hähnchen-Innenfilet in knuspriger Panade, Pommes & Soße deiner Wahl', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'tripple-cheese', category: 'Burger', sortOrder: 9, name: 'Tripple-Cheese-Burger', price: 12.50, desc: 'Sesambun 100g, Rinderpatty 150g, Cheddar, Gouda, Mozzarella, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'tripple-cheese-double', category: 'Burger', sortOrder: 10, name: 'Double Tripple-Cheese-Burger', price: 19.60, desc: 'Sesambun 100g, doppeltes Rinderpatty, Cheddar, Gouda, Mozzarella, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '15', category: 'Kids Burger', sortOrder: 11, name: 'Kids Hamburger (Normal)', price: 7.50, desc: 'Sesambun 75g, Rinderpatty 100g, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '16', category: 'Kids Burger', sortOrder: 12, name: 'Kids Hamburger (Double)', price: 11.90, desc: 'Sesambun 75g, doppeltes Rinderpatty, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '17', category: 'Kids Burger', sortOrder: 13, name: 'Kids Cheeseburger (Normal)', price: 7.90, desc: 'Sesambun 75g, Rinderpatty 100g, Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '18', category: 'Kids Burger', sortOrder: 14, name: 'Kids Cheeseburger (Double)', price: 12.00, desc: 'Sesambun 75g, doppeltes Rinderpatty, Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '12', category: 'Beilagen', sortOrder: 20, name: 'Pommes', price: 3.90, desc: 'Salz + Pfeffer, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '13', category: 'Beilagen', sortOrder: 21, name: 'Chilli Cheese Fries', price: 5.90, desc: 'Pommes, Käse-Jalapeños-Soße, Paprika, Mais, Zwiebelringe', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '11', category: 'Beilagen', sortOrder: 22, name: 'Coleslaw', price: 4.50, desc: 'Weißkohl, Karotte, schwarzer Sesam, Homemade Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'side-salat', category: 'Beilagen', sortOrder: 23, name: 'Gemischter Salat', price: 6.50, desc: 'Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-1', category: 'Saucen & Dips', sortOrder: 30, name: 'Tasty Soße (Cocktail)', price: 1.50, desc: 'Hausgemachte Cocktail-Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-2', category: 'Saucen & Dips', sortOrder: 31, name: 'Secret Soße (Rauchig)', price: 1.50, desc: 'Hausgemachte rauchige Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-3', category: 'Saucen & Dips', sortOrder: 32, name: 'Schmanddip', price: 1.50, desc: 'Frischer hausgemachter Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-4', category: 'Saucen & Dips', sortOrder: 33, name: 'Ketchup', price: 0.60, desc: 'Portion Ketchup', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-5', category: 'Saucen & Dips', sortOrder: 34, name: 'Mayo', price: 0.60, desc: 'Portion Mayonnaise', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-1', category: 'Getränke', sortOrder: 40, name: 'Afri Cola 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-2', category: 'Getränke', sortOrder: 41, name: 'Afri Cola Zero 0,5 l', price: 2.50, desc: 'Gekühlt, zuckerfrei 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-3', category: 'Getränke', sortOrder: 42, name: 'Paulaner Spezi 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-spezi-zero', category: 'Getränke', sortOrder: 43, name: 'Paulaner Spezi Zero 0,5 l', price: 2.50, desc: 'Gekühlt, zuckerfrei 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-4', category: 'Getränke', sortOrder: 44, name: 'Bluna 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-5', category: 'Getränke', sortOrder: 45, name: 'Apfelschorle 0,5 l', price: 2.50, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-6', category: 'Getränke', sortOrder: 46, name: 'Wasser still / medium 0,5 l', price: 2.00, desc: 'Gekühlt 0,5 l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } }
+      ];
+      const ROADMAP_META = {
+        'roadmap-fuhrpark': { title: 'Fuhrpark & Technik', desc: 'Wartungsintervalle, HU/AU, Gasprüfung sowie Mängelmelder.', features: ['Prüfkalender für beide Trucks & Anhänger', 'Mängelmelder', 'Pack- & Lade-Checklisten'] },
+        'roadmap-haccp': { title: 'Hygiene & HACCP', desc: 'Digitale Temperaturkontrollen und Reinigungspläne.', features: ['Kühlhaus, Saladette & Truhen', 'Reinigungspläne mit Namensstempel', 'PDF-Export'] },
+        'roadmap-einkauf': { title: 'Einkauf & Lager', desc: 'Zentrale Bestellliste für Patties, Buns, Soßen & Verpackungen.', features: ['Nachbestellungen aus den Trucks', 'Wochenspecial-Bedarf', 'Lieferanten-Notizen'] },
+        'roadmap-ausbildung': { title: 'Team & Ausbildung', desc: 'Urlaubsübersicht, Wochenaufgaben & Berichtshefte für Max & Vici.', features: ['Abwesenheiten', 'Wochenaufgaben', 'Späterer PIN-Login'] }
+      };
+
+      let activeTab = 'dashboard', selectedLocOffset = 0, selectedShiftOffset = 0, selectedSpecialSlot = 'current', menuFilter = 'ALL', menuSearch = '', toastTimer = null, remoteAppState = null, appState = createDefaultState();
+      const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+      const formatEur = v => `${Number(v || 0).toFixed(2).replace('.', ',')} €`;
+      const getDefaultLocationTime = (day, area, locName) => {
+        const l = (locName || '').toLowerCase();
+        if (!locName || l.includes('zuhause') || l.includes('vorbereitung')) return '—';
+        if (day === 'Donnerstag' && area === 't1' && l.includes('heidenheim')) return '11:00 - 13:00 Uhr';
+        return '11:00 - 19:00 Uhr';
+      };
+      function buildDefaultLocationsWeek() {
+        const plan = {
+          Montag:{t1:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'},t2:{loc:'Vorbereitung / Zuhause',note:'Nur Vorbereitung'}},
+          Dienstag:{t1:{loc:'Königsbronn',note:''},t2:{loc:'Aalen',note:''}},
+          Mittwoch:{t1:{loc:'Zuhause',note:'Bleibt zuhause'},t2:{loc:'Oberkochen',note:''}},
+          Donnerstag:{t1:{loc:'Heidenheim',note:'Kurzstand'},t2:{loc:'Neresheim',note:''}},
+          Freitag:{t1:{loc:'Aalen',note:''},t2:{loc:'Nattheim',note:''}},
+          Samstag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}},
+          Sonntag:{t1:{loc:'Zuhause',note:''},t2:{loc:'Zuhause',note:''}}
+        };
+        const out = {};
+        DAYS.forEach(day => { out[day] = { t1:{loc:plan[day].t1.loc,customLoc:'',time:getDefaultLocationTime(day,'t1',plan[day].t1.loc),note:plan[day].t1.note}, t2:{loc:plan[day].t2.loc,customLoc:'',time:getDefaultLocationTime(day,'t2',plan[day].t2.loc),note:plan[day].t2.note} }; });
+        return out;
+      }
+      function buildDefaultShiftsWeek() {
+        const out = {};
+        DAYS.forEach(day => { out[day] = { t1:day==='Montag'?[]:[{name:'Thomas',preset:'main',time:'10:30 - 19:00 Uhr'}], t2:day==='Montag'?[]:[{name:'Verena',preset:'main',time:'10:30 - 19:00 Uhr'}], prep:day==='Montag'?[{name:'Max (Praktikant)',preset:'custom',time:'08:30 - 16:00 Uhr'}]:[], note:'' }; });
+        return out;
+      }
+      function normalizeMasterMenu(rawMenu) {
+        const map = new Map(DEFAULT_MASTER_MENU.map(m => [m.id, JSON.parse(JSON.stringify(m))]));
+        if (Array.isArray(rawMenu)) {
+          rawMenu.forEach(item => {
+            if (!item || !item.id) return;
+            const base = map.get(item.id) || { id: item.id, category: item.category || 'Burger', sortOrder: item.sortOrder ?? 99, name: item.name || item.id, price: 0, desc: '', activeByTruck: { 'Truck 1': true, 'Truck 2': true } };
+            base.name = item.name || base.name;
+            base.desc = item.desc ?? base.desc;
+            if (typeof item.price === 'number' && !Number.isNaN(item.price)) base.price = item.price;
+            if (item.activeByTruck && typeof item.activeByTruck === 'object') {
+              base.activeByTruck = { 'Truck 1': item.activeByTruck['Truck 1'] !== false, 'Truck 2': item.activeByTruck['Truck 2'] !== false };
+            } else if (typeof item.active === 'boolean') {
+              base.activeByTruck = { 'Truck 1': item.active, 'Truck 2': item.active };
+            }
+            map.set(item.id, base);
+          });
+        }
+        return Array.from(map.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      }
+      function createDefaultState() {
+        return {
+          locations:{}, shifts:{},
+          specials:{
+            current:{name:'Wochenspecial Burger',category:'Burger',price:'13,90 €',desc:'Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.',status:'Aktiv',note:'Prep & Mengen vorab abstimmen'},
+            next:{name:'Crispy Chili Cheese Fries',category:'Beilage',price:'6,50 €',desc:'Goldbraune Pommes mit warmer Käsesoße, Jalapeños und knusprigen Röstzwiebeln.',status:'Geplant',note:'Jalapeños rechtzeitig bestellen'}
+          },
+          menu: normalizeMasterMenu(null),
+          links:{...DEFAULT_LINKS},
+          customLogoDataUrl:''
+        };
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const p = JSON.parse(raw), b = createDefaultState();
+          return {
+            locations:p.locations||b.locations, shifts:p.shifts||b.shifts,
+            specials:{current:{...b.specials.current,...(p.specials?.current||{})},next:{...b.specials.next,...(p.specials?.next||{})}},
+            menu: normalizeMasterMenu(p.menu),
+            links:{...DEFAULT_LINKS,...(p.links||{})},
+            customLogoDataUrl:typeof p.customLogoDataUrl==='string'?p.customLogoDataUrl:''
+          };
+        } catch { return createDefaultState(); }
+      }
+      function saveState(silent) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); if (!silent) showToast('Gespeichert'); } catch {}
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toast'), txt = document.getElementById('toastText');
+        if (!el || !txt) return;
+        txt.textContent = msg; el.classList.remove('hidden'); el.classList.add('flex');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2400);
+      }
+      function setCloudBadge(isLive, text) {
+        const dot = document.getElementById('cloudSyncDot'), lbl = document.getElementById('cloudSyncText');
+        if (dot) dot.className = `w-2 h-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400'}`;
+        if (lbl) lbl.textContent = text;
+      }
+
+      function getFusionLogoHtml() {
+        const custom = (appState.customLogoDataUrl || '').trim();
+        if (custom && (custom.startsWith('data:image/') || custom.startsWith('https://') || custom.startsWith('http://'))) {
+          return `<img src="${escapeHtml(custom)}" alt="Fusion Food Truck Logo" />`;
+        }
+        return DEFAULT_LOGO_SVG;
+      }
+      function renderLogoSlots() {
+        const html = getFusionLogoHtml();
+        ['headerLogoSlot', 'sidebarLogoSlot', 'specialLogoSlot', 'toolsLogoSlot'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = html;
+        });
+      }
+
+      const getMondayOfWeek = off => { const n=new Date(), d=n.getDay(), m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d===0?-6:1-d)+off*7); m.setHours(0,0,0,0); return m; };
+      const getIsoWeekInfo = date => { const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())), dn=d.getUTCDay()||7; d.setUTCDate(d.getUTCDate()+4-dn); const ys=new Date(Date.UTC(d.getUTCFullYear(),0,1)); return {kw:Math.ceil((((d-ys)/86400000)+1)/7),year:d.getUTCFullYear()}; };
+      const getWeekKey = off => { const m=getMondayOfWeek(off), i=getIsoWeekInfo(m); return `${i.year}-W${String(i.kw).padStart(2,'0')}`; };
+      const getWeekDateRange = off => { const m=getMondayOfWeek(off), s=new Date(m); s.setDate(m.getDate()+6); const i=getIsoWeekInfo(m), fmt=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}); return {kw:i.kw,year:i.year,rangeText:`${fmt(m)} – ${fmt(s)}.${s.getFullYear()}`,dayDates:DAYS.map((_,idx)=>{const dt=new Date(m);dt.setDate(m.getDate()+idx);return fmt(dt);})}; };
+      const getTodayDayName = () => { const i=new Date().getDay(); return DAYS[i===0?6:i-1]; };
+      const ensureWeekExists = off => { const k=getWeekKey(off); if(!appState.locations[k])appState.locations[k]=buildDefaultLocationsWeek(); if(!appState.shifts[k])appState.shifts[k]=buildDefaultShiftsWeek(); return k; };
+      const normalizeShiftEntries = v => Array.isArray(v)?v.map(it=>typeof it==='string'?{name:STAFF_SELECTABLE.includes(it)?it:STAFF_SELECTABLE[0],preset:'main',time:'10:30 - 19:00 Uhr'}:{name:STAFF_SELECTABLE.includes(it?.name)?it.name:STAFF_SELECTABLE[0],preset:it?.preset||'main',time:it?.time??'10:30 - 19:00 Uhr'}):[];
+      const getEffectiveLocationName = o => !o?'Vorbereitung / Zuhause':(o.loc==='Catering / Event'?((o.customLoc||'').trim()||'Catering / Event'):((o.loc||'').trim()||'Vorbereitung / Zuhause'));
+      const isMutedLocation = t => { const v=(t||'').trim().toLowerCase(); return !v||v.includes('zuhause')||v.includes('vorbereitung')||v.includes('ruhetag'); };
+      const hasWorkAssignment = sd => sd && ['t1','t2','prep'].some(a=>normalizeShiftEntries(sd[a]).length>0);
+
+      function toggleMobileSidebar(forceOpen) {
+        const sb=document.getElementById('sidebar'), ov=document.getElementById('sidebarOverlay');
+        const open = typeof forceOpen==='boolean'?forceOpen:sb.classList.contains('-translate-x-full');
+        sb.classList.toggle('-translate-x-full',!open); ov.classList.toggle('hidden',!open);
+      }
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+        if (tab.startsWith('roadmap-')) {
+          const m = ROADMAP_META[tab] || {title:'Modul',desc:'',features:[]};
+          document.getElementById('roadmapTitle').textContent = m.title;
+          document.getElementById('roadmapDesc').textContent = m.desc;
+          document.getElementById('roadmapFeatures').innerHTML = m.features.map(f=>`<div class="flex items-center gap-2.5 text-sm text-gray-200 bg-bgBase border border-borderDark rounded-xl px-3.5 py-2.5"><span class="w-2 h-2 rounded-full bg-ral6018"></span>${escapeHtml(f)}</div>`).join('');
+          document.getElementById('view-roadmap').classList.remove('hidden');
+        } else {
+          document.getElementById(`view-${tab}`)?.classList.remove('hidden');
+        }
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('nav-active',b.dataset.tab===tab));
+        document.querySelectorAll('.mobile-nav-btn').forEach(b=>{const a=b.dataset.tab===tab;b.classList.toggle('text-ral6018',a);b.classList.toggle('font-bold',a);b.classList.toggle('text-gray-400',!a);});
+        toggleMobileSidebar(false);
+        renderCurrentTab();
+      }
+      function renderCurrentTab() {
+        renderLogoSlots();
+        if (activeTab==='dashboard') renderDashboard();
+        else if (activeTab==='standorte') renderLocations();
+        else if (activeTab==='dienstplan') renderShifts();
+        else if (activeTab==='speisekarte') renderMasterMenu();
+        else if (activeTab==='special') renderSpecialForm();
+        else if (activeTab==='anbindung') renderLinksForm();
+      }
+      function renderDashboard() {
+        const k=ensureWeekExists(0), info=getWeekDateRange(0), today=getTodayDayName(), ld=appState.locations[k][today], sd=appState.shifts[k][today];
+        document.getElementById('dashKwBadge').textContent = `KW ${info.kw} · ${today}`;
+        document.getElementById('dashDateText').textContent = `Woche ${info.rangeText} · Mercedes Sprinter & Renault Master`;
+        document.getElementById('dashT1Loc').textContent = getEffectiveLocationName(ld.t1);
+        document.getElementById('dashT1Time').textContent = ld.t1.time || '—';
+        document.getElementById('dashT1Note').textContent = ld.t1.note || '';
+        document.getElementById('dashT1Team').textContent = normalizeShiftEntries(sd.t1).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Nicht besetzt';
+        document.getElementById('dashT2Loc').textContent = getEffectiveLocationName(ld.t2);
+        document.getElementById('dashT2Time').textContent = ld.t2.time || '—';
+        document.getElementById('dashT2Note').textContent = ld.t2.note || '';
+        document.getElementById('dashT2Team').textContent = normalizeShiftEntries(sd.t2).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Nicht besetzt';
+        document.getElementById('dashPrepTeam').textContent = normalizeShiftEntries(sd.prep).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ') || 'Keine Besetzung';
+        document.getElementById('dashPrepNote').textContent = sd.note || 'Keine Notiz für heute.';
+        const sp = appState.specials.current;
+        document.getElementById('dashSpecialName').textContent = sp.name || '--';
+        document.getElementById('dashSpecialPrice').textContent = sp.price || '--';
+        document.getElementById('dashSpecialDesc').textContent = sp.desc || '--';
+        document.getElementById('dashSpecialStatus').textContent = sp.status || 'Aktiv';
+        document.getElementById('dashSpecialCat').textContent = `Kategorie: ${sp.category || 'Burger'}`;
+      }
+      const renderWeekSwitcherHtml = off => [0,1].map(o=>{const i=getWeekDateRange(o);return `<button type="button" data-week-offset="${o}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${off===o?'bg-ral6018 text-white':'text-gray-400 hover:text-white'}">KW ${i.kw} (${i.rangeText.split(' – ')[0]})</button>`;}).join('');
+      function renderLocationSelectHtml(wk, day, area, locObj) {
+        const cur = locObj.loc || 'Vorbereitung / Zuhause';
+        const opts = (LOCATION_OPTIONS.includes(cur)?LOCATION_OPTIONS:[...LOCATION_OPTIONS,cur]).map(o=>`<option value="${escapeHtml(o)}" ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('');
+        const custom = cur==='Catering / Event'?`<input type="text" data-loc-custom="${wk}|${day}|${area}" value="${escapeHtml(locObj.customLoc||'')}" placeholder="Event-/Catering-Name..." class="mt-2 w-full px-3 py-2 rounded-xl bg-bgBase border border-ral6018/60 text-white text-xs focus:outline-none" />`:'';
+        return `<select data-loc-select="${wk}|${day}|${area}" class="w-full px-3 py-2 rounded-xl bg-bgBase border border-borderDark text-white text-sm font-semibold focus:outline-none focus:border-ral6018">${opts}</select>${custom}`;
+      }
+      function renderLocations() {
+        const k=ensureWeekExists(selectedLocOffset), info=getWeekDateRange(selectedLocOffset), today=getTodayDayName();
+        const sw=document.getElementById('locWeekSwitcher'); sw.innerHTML=renderWeekSwitcherHtml(selectedLocOffset);
+        sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedLocOffset=Number(b.dataset.weekOffset);renderLocations();}));
+        document.getElementById('locationsContainer').innerHTML = DAYS.map((day,idx)=>{
+          const isToday=selectedLocOffset===0&&day===today, d=appState.locations[k][day];
+          return `<div class="bg-bgCard border ${isToday?'border-ral6018':'border-borderDark'} rounded-2xl p-4 sm:p-5 space-y-4"><div class="flex items-center gap-2.5"><h3 class="text-base font-bold text-white">${day}</h3><span class="text-xs text-gray-400">${info.dayDates[idx]}</span>${isToday?'<span class="text-[11px] px-2 py-0.5 rounded-full bg-ral6018Dim text-ral6018 font-semibold">Heute</span>':''}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="bg-bgBase/70 border border-borderDark rounded-xl p-3.5 space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-ral6018">Foodtruck 1 · Mercedes Sprinter</div>${renderLocationSelectHtml(k,day,'t1',d.t1)}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="text" data-loc-time="${k}|${day}|t1" value="${escapeHtml(d.t1.time||'')}" class="px-3 py-2 rounded-xl bg-bgBase border border-borderDark text-white text-xs" /><input type="text" data-loc-note="${k}|${day}|t1" value="${escapeHtml(d.t1.note||'')}" placeholder="Notiz..." class="px-3 py-2 rounded-xl bg-bgBase border border-borderDark text-white text-xs" /></div></div><div class="bg-bgBase/70 border border-borderDark rounded-xl p-3.5 space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-ral6018">Foodtruck 2 · Renault Master</div>${renderLocationSelectHtml(k,day,'t2',d.t2)}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="text" data-loc-time="${k}|${day}|t2" value="${escapeHtml(d.t2.time||'')}" class="px-3 py-2 rounded-xl bg-bgBase border border-borderDark text-white text-xs" /><input type="text" data-loc-note="${k}|${day}|t2" value="${escapeHtml(d.t2.note||'')}" placeholder="Notiz..." class="px-3 py-2 rounded-xl bg-bgBase border border-borderDark text-white text-xs" /></div></div></div></div>`;
+        }).join('');
+      }
+      function renderShiftCell(wk, day, area, listVal) {
+        const entries = normalizeShiftEntries(listVal);
+        let locBlock = '';
+        if (area==='t1'||area==='t2') {
+          const lo = appState.locations[wk][day][area];
+          locBlock = `<div class="mb-2.5 p-2 rounded-xl bg-bgBase border border-borderDark space-y-1.5">${renderLocationSelectHtml(wk,day,area,lo)}<input type="text" data-loc-time="${wk}|${day}|${area}" value="${escapeHtml(lo.time||'')}" class="w-full px-2.5 py-1.5 rounded-lg bg-bgCard border border-borderDark text-gray-200 text-xs" /></div>`;
+        }
+        const cards = entries.map((e,idx)=>`<div class="p-2 rounded-xl bg-bgBase border border-borderDark space-y-1.5"><div class="flex items-center gap-1.5"><select data-shift-name="${wk}|${day}|${area}|${idx}" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg bg-bgCard border border-borderDark text-white text-xs font-semibold">${STAFF_SELECTABLE.map(n=>`<option value="${escapeHtml(n)}" ${n===e.name?'selected':''}>${escapeHtml(n)}</option>`).join('')}</select><button type="button" data-shift-remove="${wk}|${day}|${area}|${idx}" class="px-2 py-1.5 rounded-lg bg-red-500/15 text-red-300 text-xs font-bold">×</button></div><select data-shift-preset="${wk}|${day}|${area}|${idx}" class="w-full px-2 py-1.5 rounded-lg bg-bgCard border border-borderDark text-gray-200 text-xs">${SHIFT_PRESETS.map(p=>`<option value="${p.id}" ${p.id===e.preset?'selected':''}>${escapeHtml(p.label)}</option>`).join('')}</select><input type="text" data-shift-time="${wk}|${day}|${area}|${idx}" value="${escapeHtml(e.time||'')}" class="w-full px-2 py-1.5 rounded-lg bg-bgCard border border-borderDark text-ral6018 text-xs font-medium" /></div>`).join('');
+        return `${locBlock}<div class="space-y-2">${cards}</div><button type="button" data-shift-add="${wk}|${day}|${area}" class="mt-2 w-full py-1.5 rounded-xl border border-dashed border-borderDark hover:border-ral6018 text-xs font-semibold text-gray-300 hover:text-ral6018 transition">+ Person hinzufügen</button>`;
+      }
+      function renderShifts() {
+        const k=ensureWeekExists(selectedShiftOffset), wd=appState.shifts[k], today=getTodayDayName();
+        const sw=document.getElementById('shiftWeekSwitcher'); sw.innerHTML=renderWeekSwitcherHtml(selectedShiftOffset);
+        sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedShiftOffset=Number(b.dataset.weekOffset);renderShifts();}));
+        document.getElementById('shiftsTableBody').innerHTML = DAYS.map(day=>{
+          const isToday=selectedShiftOffset===0&&day===today, s=wd[day];
+          return `<tr class="${isToday?'bg-ral6018Dim/20':'hover:bg-bgCardHover/40'} transition"><td class="p-3.5 align-top"><div class="font-bold text-white flex items-center gap-1.5">${day}${isToday?'<span class="w-2 h-2 rounded-full bg-ral6018"></span>':''}</div><input type="text" data-shift-note="${k}|${day}" value="${escapeHtml(s.note||'')}" placeholder="Schicht-Notiz..." class="mt-2 w-full px-2 py-1 rounded-lg bg-bgBase border border-borderDark text-gray-300 text-xs" /></td><td class="p-3 align-top">${renderShiftCell(k,day,'t1',s.t1)}</td><td class="p-3 align-top">${renderShiftCell(k,day,'t2',s.t2)}</td><td class="p-3 align-top">${renderShiftCell(k,day,'prep',s.prep)}</td></tr>`;
+        }).join('');
+      }
+
+      function getMonitorOrigin() {
+        const webUrl = (appState.links?.websiteUrl || '').trim();
+        const appUrl = (appState.links?.kundenUrl || '').trim();
+        if (appUrl) { try { return new URL(appUrl).origin; } catch {} }
+        if (webUrl) { try { return new URL(webUrl).origin; } catch {} }
+        return window.location.origin || '.';
+      }
+
+      function renderMasterMenu() {
+        const base = getMonitorOrigin();
+        const u1 = `${base}/monitor.html?truck=1&clean=1`;
+        const u2 = `${base}/monitor.html?truck=2&clean=1`;
+        document.getElementById('monitorUrlT1Text').textContent = u1;
+        document.getElementById('monitorUrlT2Text').textContent = u2;
+        document.getElementById('openMonitorT1Link').href = u1;
+        document.getElementById('openMonitorT2Link').href = u2;
+
+        document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+          const active = btn.dataset.menuFilter === menuFilter;
+          btn.className = `menu-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-ral6018 text-white' : 'bg-bgBase border border-borderDark text-gray-300 hover:border-ral6018'}`;
+        });
+
+        const cats = ['Wochenspecial', 'Burger', 'Kids Burger', 'Beilagen', 'Saucen & Dips', 'Getränke'];
+        const container = document.getElementById('masterMenuContainer');
+        const q = menuSearch.trim().toLowerCase();
+
+        container.innerHTML = cats.map(cat => {
+          const items = (appState.menu || []).filter(item => {
+            if (item.category !== cat) return false;
+            const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
+            const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
+            if (menuFilter === 'SOLDOUT_T1' && t1Ok) return false;
+            if (menuFilter === 'SOLDOUT_T2' && t2Ok) return false;
+            if (q && !`${item.name} ${item.desc} ${item.id}`.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (!items.length) return '';
+
+          return `
+            <div class="bg-bgCard border border-borderDark rounded-2xl p-4 space-y-2.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-ral6018">${escapeHtml(cat)} (${items.length})</div>
+              <div class="space-y-2">
+                ${items.map(item => {
+                  const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
+                  const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
+                  return `
+                    <div class="p-3 rounded-xl bg-bgBase border border-borderDark flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="text-[11px] px-2 py-0.5 rounded bg-bgCard border border-borderDark text-gray-400 font-mono">#${escapeHtml(item.id)}</span>
+                          <strong class="text-sm text-white">${escapeHtml(item.name)}</strong>
+                          ${(!t1Ok || !t2Ok) ? `<span class="text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-bold">Ausverkauft: ${!t1Ok ? 'Truck 1' : ''}${!t1Ok && !t2Ok ? ' & ' : ''}${!t2Ok ? 'Truck 2' : ''}</span>` : ''}
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1 truncate">${escapeHtml(item.desc || '')}</div>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${t1Ok ? 'border-ral6018 bg-ral6018Dim text-white' : 'border-red-500/60 bg-red-500/15 text-red-300'}">
+                          <input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 1" ${t1Ok ? 'checked' : ''} class="accent-ral6018" />
+                          <span>Truck 1</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${t2Ok ? 'border-amber-400/70 bg-amber-500/15 text-white' : 'border-red-500/60 bg-red-500/15 text-red-300'}">
+                          <input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 2" ${t2Ok ? 'checked' : ''} class="accent-ral6018" />
+                          <span>Truck 2</span>
+                        </label>
+                        <input type="number" step="0.10" min="0" value="${Number(item.price || 0).toFixed(2)}" data-menu-price-input="${escapeHtml(item.id)}" class="w-24 px-2.5 py-1.5 rounded-lg bg-bgCard border border-borderDark text-white text-xs font-bold" />
+                        <button type="button" data-menu-save-price="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-lg bg-ral6018 hover:bg-ral6018Hover text-white text-xs font-bold">Preis</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('') || `<div class="bg-bgCard border border-borderDark rounded-2xl p-6 text-sm text-gray-400">Keine Artikel für diesen Filter gefunden.</div>`;
+      }
+
+      async function pullFromFirebase() {
+        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${dbUrl}/appState.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (remote && typeof remote === 'object') {
+            remoteAppState = remote;
+            appState.menu = normalizeMasterMenu(remote.menu);
+            if (remote.logoDataUrl && !appState.customLogoDataUrl) appState.customLogoDataUrl = remote.logoDataUrl;
+            const spItem = appState.menu.find(m => m.id === 'special');
+            if (spItem) {
+              appState.specials.current.name = spItem.name;
+              appState.specials.current.price = formatEur(spItem.price);
+              appState.specials.current.desc = spItem.desc;
+            }
+            saveState(false);
+            setCloudBadge(true, 'Firebase Live');
+            renderCurrentTab();
+          }
+        } catch {
+          setCloudBadge(false, 'Lokal (Offline)');
+        }
+      }
+
+      async function publishMenuToFirebase() {
+        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
+        if (!pin) {
+          showToast('Bitte Team-PIN im Feld „Team-PIN für Live-Sync“ eintragen');
+          return;
+        }
+        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+        const spItem = appState.menu.find(m => m.id === 'special');
+        const payloadState = {
+          ...(remoteAppState && typeof remoteAppState === 'object' ? remoteAppState : {}),
+          menu: appState.menu.map(item => ({
+            ...item,
+            active: Boolean(item.activeByTruck?.['Truck 1'] || item.activeByTruck?.['Truck 2'])
+          })),
+          logoDataUrl: appState.customLogoDataUrl || (remoteAppState?.logoDataUrl || './Logo_PNG.jpg')
+        };
+        if (spItem) payloadState.specialTitle = spItem.name;
+        try {
+          const res = await fetch('/.netlify/functions/save-state', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin, state: payloadState })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          remoteAppState = payloadState;
+          saveState(false);
+          setCloudBadge(true, 'Veröffentlicht');
+          showToast('Hauptkarte & Ausverkauft-Status an Firebase gesendet');
+        } catch {
+          setCloudBadge(false, 'Sync fehlgeschlagen');
+          showToast('Veröffentlichung fehlgeschlagen (PIN/Netz prüfen)');
+        }
+      }
+
+      function renderSpecialForm() {
+        const sp=appState.specials[selectedSpecialSlot];
+        document.getElementById('specBtnCurrent').className=`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${selectedSpecialSlot==='current'?'bg-ral6018 text-white':'text-gray-400 hover:text-white'}`;
+        document.getElementById('specBtnNext').className=`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${selectedSpecialSlot==='next'?'bg-ral6018 text-white':'text-gray-400 hover:text-white'}`;
+        ['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach((id,i)=>{const keys=['name','category','price','desc','status','note'];document.getElementById(id).value=sp[keys[i]]||'';});
+        updateSpecialPreview();
+      }
+      const updateSpecialPreview = () => {
+        document.getElementById('prevName').textContent=document.getElementById('spName').value||'Name des Specials';
+        document.getElementById('prevCategory').textContent=document.getElementById('spCategory').value||'Burger';
+        document.getElementById('prevPrice').textContent=document.getElementById('spPrice').value||'— €';
+        document.getElementById('prevDesc').textContent=document.getElementById('spDesc').value||'Beschreibung erscheint hier in Echtzeit.';
+        document.getElementById('prevStatus').textContent=document.getElementById('spStatus').value||'Entwurf';
+        document.getElementById('prevNote').textContent=document.getElementById('spNote').value||'Keine Notiz hinterlegt.';
+      };
+      const renderLinksForm = () => {
+        document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';
+        document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';
+        document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';
+        document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;
+        renderLogoSlots();
+      };
+      function openConfiguredLink(key,label){const u=(appState.links[key]||'').trim();if(!u){switchTab('anbindung');showToast(`Bitte zuerst die ${label}-URL hinterlegen`);return;}window.open(u,'_blank','noopener,noreferrer');}
+
+      const buildPdfHeaderHtml = (docType,info) => `<div class="pdf-header"><div class="pdf-brand"><div class="pdf-logo-wrap">${getFusionLogoHtml()}</div><div><h1 class="pdf-company-name">FUSION FOOD TRUCK GbR</h1><p class="pdf-slogan">BEST BURGER IN TOWN</p></div></div><div class="pdf-meta"><div class="pdf-doc-type">${docType}</div><p class="pdf-kw">KW ${info.kw}</p><p class="pdf-range">${info.rangeText}</p></div></div>`;
+      const buildPdfFooterHtml = (printedAt,extra) => `<div class="pdf-footer"><span><strong>www.fusionfoodtruck.de</strong> &bull; ${escapeHtml(extra||'Fusion Food Truck GbR')}</span><span>Stand: ${printedAt} Uhr &bull; Änderungen vorbehalten</span></div>`;
+
+      function printLocationPlan() {
+        const k=ensureWeekExists(selectedLocOffset), info=getWeekDateRange(selectedLocOffset);
+        const printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        const card = (day,area) => {
+          const lo=appState.locations[k][day][area]||{}, txt=getEffectiveLocationName(lo), muted=isMutedLocation(txt), tt=(lo.time||'').trim();
+          return `<div class="pdf-loc-card ${muted?'muted':''}"><div class="pdf-loc-title">${escapeHtml(txt)}</div>${tt&&tt!=='—'?`<span class="pdf-time-badge">${escapeHtml(tt)}</span>`:''}${lo.note?`<div class="pdf-loc-note">${escapeHtml(lo.note)}</div>`:''}</div>`;
+        };
+        const activeDays = DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2)));
+        const rowsHtml = activeDays.length
+          ? activeDays.map(({day,idx})=>`<div class="pdf-day-row cols-loc active-day ${day==='Samstag'||day==='Sonntag'?'weekend-row':''}"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${card(day,'t1')}${card(day,'t2')}</div>`).join('')
+          : `<div class="pdf-day-row cols-loc"><div class="pdf-empty" style="grid-column:1/-1;">Keine aktiven Truck-Standorte in dieser Kalenderwoche.</div></div>`;
+        document.getElementById('printSheet').innerHTML = `${buildPdfHeaderHtml('STANDORTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-loc"><div>Wochentag</div><div>Foodtruck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Foodtruck 2 <span class="pdf-col-sub">Renault Master</span></div></div><div class="pdf-body">${rowsHtml}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} aktive Einsatz-Tage`)}`;
+        window.print();
+      }
+      function buildShiftPdfColHtml(wk,day,area) {
+        const entries=normalizeShiftEntries(appState.shifts[wk][day][area]);
+        let locHtml='';
+        if (area==='t1'||area==='t2') {
+          const lo=appState.locations[wk][day][area]||{}, txt=getEffectiveLocationName(lo), muted=isMutedLocation(txt), tt=(lo.time||'').trim();
+          locHtml=`<div class="pdf-shift-loc ${muted?'muted':''}"><span>${escapeHtml(txt)}</span>${tt&&tt!=='—'?`<span class="pdf-shift-loc-time">${escapeHtml(tt.replace(' Uhr',''))}</span>`:''}</div>`;
+        }
+        if (!entries.length) return `<div class="pdf-shift-col">${locHtml}<div class="pdf-empty">Nicht besetzt</div></div>`;
+        return `<div class="pdf-shift-col">${locHtml}<div class="pdf-staff-list">${entries.map(e=>`<div class="pdf-person-badge"><span class="pdf-person-name">${escapeHtml(String(e.name||'').replace(/\s*\([^)]*\)/g,''))}</span><span class="pdf-person-time">${escapeHtml(String(e.time||'ohne Zeit').replace(' Uhr',''))}</span></div>`).join('')}</div></div>`;
+      }
+      function printWeeklyPlan() {
+        const k=ensureWeekExists(selectedShiftOffset), info=getWeekDateRange(selectedShiftOffset);
+        const printedAt=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        const activeDays = DAYS.map((day,idx)=>({day,idx})).filter(({day})=>!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2))||hasWorkAssignment(appState.shifts[k][day]));
+        const rowsHtml = activeDays.length
+          ? activeDays.map(({day,idx})=>{const active=!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t1))||!isMutedLocation(getEffectiveLocationName(appState.locations[k][day].t2));return `<div class="pdf-day-row cols-shift ${active?'active-day':''} ${day==='Samstag'||day==='Sonntag'?'weekend-row':''}"><div class="pdf-day-label"><div class="pdf-day-name">${day}</div><div class="pdf-day-date">${info.dayDates[idx]}</div></div>${buildShiftPdfColHtml(k,day,'t1')}${buildShiftPdfColHtml(k,day,'t2')}${buildShiftPdfColHtml(k,day,'prep')}</div>`;}).join('')
+          : `<div class="pdf-day-row cols-shift"><div class="pdf-empty" style="grid-column:1/-1;">Keine Truck-Einsätze oder Schichten in dieser Kalenderwoche.</div></div>`;
+        document.getElementById('printSheet').innerHTML = `${buildPdfHeaderHtml('DIENSTPLAN · AKTIVE TAGE',info)}<div class="pdf-col-head cols-shift"><div>Tag</div><div>Truck 1 <span class="pdf-col-sub">Mercedes Sprinter</span></div><div>Truck 2 <span class="pdf-col-sub">Renault Master</span></div><div>Vorbereitung <span class="pdf-col-sub">Prep-Küche</span></div></div><div class="pdf-body">${rowsHtml}</div>${buildPdfFooterHtml(printedAt,`${activeDays.length} Einsatz-Tage · KW ${info.kw}`)}`;
+        window.print();
+      }
+
+      function bindEvents() {
+        document.getElementById('mobileMenuBtn')?.addEventListener('click',()=>toggleMobileSidebar(true));
+        document.getElementById('sidebarOverlay')?.addEventListener('click',()=>toggleMobileSidebar(false));
+        document.getElementById('headerLeitstandBtn')?.addEventListener('click',()=>openConfiguredLink('leitstandUrl','Bestell-Leitstand'));
+        const rm=document.getElementById('resetModal');
+        document.getElementById('openResetBtn')?.addEventListener('click',()=>{rm.classList.remove('hidden');rm.classList.add('flex');});
+        document.getElementById('cancelResetBtn')?.addEventListener('click',()=>{rm.classList.add('hidden');rm.classList.remove('flex');});
+        document.getElementById('confirmResetBtn')?.addEventListener('click',()=>{try{localStorage.removeItem(STORAGE_KEY);}catch{}appState=createDefaultState();rm.classList.add('hidden');rm.classList.remove('flex');renderCurrentTab();showToast('Daten zurückgesetzt');});
+
+        document.addEventListener('click',e=>{
+          const tab=e.target.closest('[data-tab]'); if(tab){switchTab(tab.dataset.tab);return;}
+          const go=e.target.closest('[data-goto-tab]'); if(go){switchTab(go.dataset.gotoTab);return;}
+          const lnk=e.target.closest('[data-open-link]'); if(lnk){openConfiguredLink(lnk.dataset.openLink,lnk.dataset.linkLabel||'Link');return;}
+          const mf=e.target.closest('.menu-filter-btn'); if(mf){menuFilter=mf.dataset.menuFilter;renderMasterMenu();return;}
+          const mSave=e.target.closest('[data-menu-save-price]');
+          if (mSave) {
+            const id = mSave.dataset.menuSavePrice;
+            const inp = document.querySelector(`[data-menu-price-input="${CSS.escape(id)}"]`);
+            const val = parseFloat(String(inp?.value || '').replace(',', '.'));
+            if (!Number.isNaN(val) && val >= 0) {
+              const target = appState.menu.find(m => m.id === id);
+              if (target) {
+                target.price = val;
+                if (id === 'special') appState.specials.current.price = formatEur(val);
+                saveState(false);
+                renderMasterMenu();
+              }
+            }
+            return;
+          }
+          const add=e.target.closest('[data-shift-add]'); if(add){const[wk,day,area]=add.dataset.shiftAdd.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);l.push({name:STAFF_SELECTABLE[0],preset:'main',time:'10:30 - 19:00 Uhr'});appState.shifts[wk][day][area]=l;saveState(true);renderShifts();return;}
+          const rem=e.target.closest('[data-shift-remove]'); if(rem){const[wk,day,area,i]=rem.dataset.shiftRemove.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);l.splice(Number(i),1);appState.shifts[wk][day][area]=l;saveState(true);renderShifts();}
+        });
+
+        document.addEventListener('change',e=>{
+          const t=e.target;
+          if (t.matches('[data-menu-truck]')) {
+            const [id, truck] = t.dataset.menuTruck.split('|');
+            const item = appState.menu.find(m => m.id === id);
+            if (item) {
+              item.activeByTruck = { 'Truck 1': true, 'Truck 2': true, ...(item.activeByTruck || {}) };
+              item.activeByTruck[truck] = t.checked;
+              saveState(true);
+              renderMasterMenu();
+            }
+          } else if(t.matches('[data-loc-select]')){const[wk,day,area]=t.dataset.locSelect.split('|');const lo=appState.locations[wk][day][area];lo.loc=t.value;lo.time=getDefaultLocationTime(day,area,t.value);saveState(true);renderCurrentTab();}
+          else if(t.matches('[data-shift-name]')){const[wk,day,area,i]=t.dataset.shiftName.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);if(l[Number(i)])l[Number(i)].name=t.value;appState.shifts[wk][day][area]=l;saveState(true);}
+          else if(t.matches('[data-shift-preset]')){const[wk,day,area,i]=t.dataset.shiftPreset.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);const en=l[Number(i)];if(en){en.preset=t.value;const pr=SHIFT_PRESETS.find(p=>p.id===t.value);if(pr&&t.value!=='custom')en.time=pr.time;}appState.shifts[wk][day][area]=l;saveState(true);renderShifts();}
+        });
+
+        document.addEventListener('input',e=>{
+          const t=e.target;
+          if (t.id === 'menuSearchInput') { menuSearch = t.value; renderMasterMenu(); }
+          else if(t.matches('[data-loc-custom]')){const[wk,day,area]=t.dataset.locCustom.split('|');appState.locations[wk][day][area].customLoc=t.value;saveState(true);}
+          else if(t.matches('[data-loc-time]')){const[wk,day,area]=t.dataset.locTime.split('|');appState.locations[wk][day][area].time=t.value;saveState(true);}
+          else if(t.matches('[data-loc-note]')){const[wk,day,area]=t.dataset.locNote.split('|');appState.locations[wk][day][area].note=t.value;saveState(true);}
+          else if(t.matches('[data-shift-time]')){const[wk,day,area,i]=t.dataset.shiftTime.split('|');const l=normalizeShiftEntries(appState.shifts[wk][day][area]);if(l[Number(i)])l[Number(i)].time=t.value;appState.shifts[wk][day][area]=l;saveState(true);}
+          else if(t.matches('[data-shift-note]')){const[wk,day]=t.dataset.shiftNote.split('|');if(wk&&day&&appState.shifts[wk]?.[day]){appState.shifts[wk][day].note=t.value;saveState(true);}}
+        });
+
+        document.getElementById('btnPullFirebaseMenu')?.addEventListener('click', pullFromFirebase);
+        document.getElementById('btnSaveMenuToFirebase')?.addEventListener('click', publishMenuToFirebase);
+        document.getElementById('btnReactivateMenuAll')?.addEventListener('click', () => {
+          appState.menu.forEach(m => { m.activeByTruck = { 'Truck 1': true, 'Truck 2': true }; });
+          saveState(false);
+          renderMasterMenu();
+        });
+
+        document.getElementById('logoFileInput')?.addEventListener('change', e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => { appState.customLogoDataUrl = String(reader.result || ''); saveState(false); renderLogoSlots(); };
+          reader.readAsDataURL(file);
+        });
+        document.getElementById('resetLogoBtn')?.addEventListener('click', () => {
+          appState.customLogoDataUrl = '';
+          const inp = document.getElementById('logoFileInput'); if (inp) inp.value = '';
+          saveState(false); renderLogoSlots();
+        });
+
+        document.getElementById('resetDefaultLocBtn')?.addEventListener('click',()=>{const k=ensureWeekExists(selectedLocOffset);appState.locations[k]=buildDefaultLocationsWeek();saveState(false);renderLocations();});
+        document.getElementById('printLocBtn')?.addEventListener('click',printLocationPlan);
+        document.getElementById('printShiftBtn')?.addEventListener('click',printWeeklyPlan);
+        document.getElementById('specBtnCurrent')?.addEventListener('click',()=>{selectedSpecialSlot='current';renderSpecialForm();});
+        document.getElementById('specBtnNext')?.addEventListener('click',()=>{selectedSpecialSlot='next';renderSpecialForm();});
+        ['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach(id=>document.getElementById(id)?.addEventListener('input',updateSpecialPreview));
+        document.getElementById('specialForm')?.addEventListener('submit',e=>{
+          e.preventDefault();
+          const spData = {
+            name:document.getElementById('spName').value.trim(),
+            category:document.getElementById('spCategory').value,
+            price:document.getElementById('spPrice').value.trim(),
+            desc:document.getElementById('spDesc').value.trim(),
+            status:document.getElementById('spStatus').value,
+            note:document.getElementById('spNote').value.trim()
+          };
+          appState.specials[selectedSpecialSlot] = spData;
+          if (selectedSpecialSlot === 'current') {
+            const mSp = appState.menu.find(m => m.id === 'special');
+            if (mSp) {
+              mSp.name = spData.name;
+              mSp.desc = spData.desc;
+              const num = parseFloat(spData.price.replace(',', '.'));
+              if (!Number.isNaN(num)) mSp.price = num;
+            }
+          }
+          saveState(false);
+          updateSpecialPreview();
+        });
+        document.getElementById('linksForm')?.addEventListener('submit',e=>{
+          e.preventDefault();
+          appState.links.leitstandUrl=document.getElementById('inputLeitstandUrl').value.trim();
+          appState.links.kundenUrl=document.getElementById('inputKundenUrl').value.trim();
+          appState.links.websiteUrl=document.getElementById('inputWebsiteUrl').value.trim();
+          appState.links.firebaseUrl=document.getElementById('inputFirebaseUrl').value.trim() || DEFAULT_LINKS.firebaseUrl;
+          saveState(false);
+          renderMasterMenu();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded',()=>{
+        appState=loadState();
+        bindEvents();
+        switchTab('dashboard');
+        pullFromFirebase();
+      });
+    })();
+  </script>
+</body>
+</html>
