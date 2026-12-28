@@ -27,18 +27,18 @@
     }
 
     .board-frame {
-  width: min(100vw, 1120px);
-  height: 100vh;
-  min-height: 100vh;
-  margin: 0 auto;
-  background: var(--board-green);
-  border: 8px solid var(--ink);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  padding: 20px 22px 22px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
+      width: min(100vw, 1120px);
+      height: 100vh;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--board-green);
+      border: 8px solid var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 20px 22px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
 
     .ctrl-bar {
       position: sticky;
@@ -137,54 +137,47 @@
       text-transform: uppercase;
     }
 
-   .burger-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 8px;
-  border-bottom: 3px dashed var(--ink);
-  flex: 1 1 auto;
-  min-height: 0;
-}
+    .burger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 8px;
+      border-bottom: 3px dashed var(--ink);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
     .burger-cell {
-  height: 100%;
-  padding: 12px 12px;
-  border-right: 2px dashed var(--ink);
-  border-bottom: 2px dashed var(--ink);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  background: transparent;
-}
+      height: 100%;
+      padding: 10px 11px;
+      border-right: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: transparent;
+      overflow: hidden;
+    }
     .burger-cell:nth-child(3n) { border-right: none; }
     .burger-cell.is-special {
-  background: var(--ink);
-  color: #f4f6f0;
-  border: 3px solid var(--accent);
-}
-.burger-cell.is-special .cell-name {
-  color: var(--accent);
-}
-.burger-cell.is-special .cell-bullets {
-  color: #e5e7eb;
-}
-.burger-cell.is-special .price-block {
-  border-top-color: rgba(245, 183, 0, 0.45);
-}
-.burger-cell.is-special .price-line {
-  color: #f4f6f0;
-}
-.special-subtitle {
-  margin: 2px 0 4px;
-  font-family: "Anton", sans-serif;
-  font-size: 1.08rem;
-  letter-spacing: 0.03em;
-  color: #f4f6f0;
-  text-transform: uppercase;
-}
+      background: var(--ink);
+      color: #f4f6f0;
+      border: 3px solid var(--accent);
+    }
+    .burger-cell.is-special .cell-name { color: var(--accent); }
+    .burger-cell.is-special .cell-bullets { color: #e5e7eb; }
+    .burger-cell.is-special .price-block { border-top-color: rgba(245, 183, 0, 0.45); }
+    .burger-cell.is-special .price-line { color: #f4f6f0; }
+    .special-subtitle {
+      margin: 2px 0 4px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.04rem;
+      letter-spacing: 0.03em;
+      color: #f4f6f0;
+      text-transform: uppercase;
+    }
     .burger-cell.sold-out { opacity: 0.5; }
     .soldout-stamp {
       position: absolute;
@@ -204,28 +197,33 @@
     .cell-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      min-height: 0;
+    }
+    .cell-copy {
+      min-width: 0;
+      flex: 1;
     }
     .cell-name {
       margin: 0;
       font-family: "Anton", sans-serif;
-      font-size: 1.38rem;
+      font-size: 1.26rem;
       letter-spacing: 0.02em;
       line-height: 1.03;
     }
     .cell-bullets {
-      margin: 4px 0 0;
-      padding-left: 15px;
-      font-size: 0.77rem;
+      margin: 3px 0 0;
+      padding-left: 14px;
+      font-size: 0.66rem;
       font-weight: 800;
       text-transform: uppercase;
-      line-height: 1.24;
+      line-height: 1.14;
     }
     .thumb-circle {
-      width: 138px;
-      height: 138px;
-      border-radius: 50%;
+      width: 158px;
+      height: 158px;
+      border-radius: 16px;
       border: 3px solid var(--ink);
       box-shadow: 0 0 0 2px var(--board-green-dark), 0 8px 18px rgba(0, 0, 0, 0.38);
       background: radial-gradient(circle at 35% 30%, #242921, #090b08 78%);
@@ -242,20 +240,21 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.32);
+      transform: scale(1.14);
       transform-origin: center 46%;
       display: block;
     }
     .thumb-circle.is-bowl img {
-      transform: scale(1.24);
+      transform: scale(1.08);
       transform-origin: center center;
     }
     .price-block {
       border-top: 2px solid rgba(17, 20, 15, 0.35);
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      flex-shrink: 0;
     }
     .price-line {
       display: flex;
@@ -263,11 +262,11 @@
       align-items: baseline;
       gap: 8px;
       font-family: "Anton", sans-serif;
-      font-size: 1.24rem;
-      line-height: 1.08;
+      font-size: 1.14rem;
+      line-height: 1.06;
     }
     .price-line.is-double {
-      font-size: 1.08rem;
+      font-size: 0.98rem;
       color: #1a1f16;
     }
     .price-line.is-soldout {
@@ -276,7 +275,7 @@
     }
     .price-tag {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 900;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -369,7 +368,7 @@
       .burger-grid { grid-template-columns: 1fr; }
       .board-header { grid-template-columns: 58px 1fr 58px; }
       .logo-badge { width: 58px; height: 58px; }
-      .thumb-circle { width: 100px; height: 100px; }
+      .thumb-circle { width: 112px; height: 112px; border-radius: 12px; }
     }
   </style>
 </head>
@@ -442,7 +441,7 @@
       var DEFAULT_LOGO = "./Logo_PNG.jpg";
       var CACHE_KEY = "fft_monitor_state_v3";
 
-     var PRODUCT_IMAGES = {
+      var PRODUCT_IMAGES = {
         "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
         "3": { candidates: ["./images/geschmolzener-bulle.jpg", "./Geschmolzener Bulle.jpg"], bowl: false },
         "5": { candidates: ["./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
@@ -661,9 +660,9 @@
 
               var article = document.createElement("article");
               article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (allSoldOut ? " sold-out" : "");
-            article.innerHTML =
+              article.innerHTML =
                 (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
-                '<div class="cell-top"><div>' +
+                '<div class="cell-top"><div class="cell-copy">' +
                 (isSpecial
                   ? '<h2 class="cell-name">Wochenspecial</h2><div class="special-subtitle">' + esc(titleText) + '</div>'
                   : '<h2 class="cell-name">' + esc(titleText) + '</h2>') +
