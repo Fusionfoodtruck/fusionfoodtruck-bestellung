@@ -386,12 +386,11 @@
   <script>
     (function () {
       "use strict";
-      const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
-      const APP_ORIGIN = "https://fusionfoodtruck-bestellung.netlify.app";
-      const DEFAULT_LOGO = "./Logo_PNG.jpg";
-      const CACHE_KEY = "fft_monitor_state_v1";
+      var DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
+      var DEFAULT_LOGO = "./Logo_PNG.jpg";
+      var CACHE_KEY = "fft_monitor_state_v2";
 
-      const PRODUCT_IMAGES = {
+      var PRODUCT_IMAGES = {
         "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
         "2": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
         "15": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
@@ -410,30 +409,30 @@
         "side-salat": { candidates: ["./images/salat.jpg", "./Salat.jpg"], bowl: true }
       };
 
-      const FILENAME_TO_IDS = {
-        "smash": ["1", "2", "15", "16", "17", "18"],
-        "bulle": ["3", "4"],
-        "bacon": ["5", "6"],
-        "bock": ["7"],
-        "quitwchender": ["7"],
-        "chicken burger": ["8"],
-        "fingers": ["9"],
-        "pommes": ["12"],
-        "chilli": ["13"],
-        "salat": ["side-salat"]
-      };
+      var localPreviewUrls = {};
+      var latestAppState = {};
 
-      const localPreviewUrls = new Map();
-      let latestAppState = {};
-
-      const params = new URLSearchParams(window.location.search);
-      let activeTruck = params.get("truck") === "2" ? "Truck 2" : "Truck 1";
-      if (params.get("clean") === "1") {
-        document.body.classList.add("is-clean");
-        document.getElementById("ctrlBar").classList.add("hidden-bar");
+      function getQueryParam(name) {
+        var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search || "");
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
       }
 
-      const EXTRA_PRICES_BOARD = [
+      var activeTruck = getQueryParam("truck") === "2" ? "Truck 2" : "Truck 1";
+      var isClean = getQueryParam("clean") === "1";
+      if (isClean) {
+        document.body.className = (document.body.className ? document.body.className + " " : "") + "is-clean";
+        var barEl = document.getElementById("ctrlBar");
+        if (barEl) barEl.className += " hidden-bar";
+      }
+
+      var BOARD_CATS = {
+        "Wochenspecial": true,
+        "Burger": true,
+        "Kids Burger": true,
+        "Beilagen": true
+      };
+
+      var EXTRA_PRICES_BOARD = [
         { name: "Tasty Soße (Cocktail)", price: 1.50, matchId: "sauce-1" },
         { name: "Secret Soße (Rauchig)", price: 1.50, matchId: "sauce-2" },
         { name: "Schmanddip", price: 1.50, matchId: "sauce-3" },
@@ -445,7 +444,7 @@
         { name: "Rinderpatty ca. 150 g (Extra)", price: 5.50 }
       ];
 
-      const DRINK_BOARD_ROWS = [
+      var DRINK_BOARD_ROWS = [
         { id: "drink-1", label: "Afri Cola 0,5 l", fallback: 2.50 },
         { id: "drink-2", label: "Afri Cola Zero 0,5 l", fallback: 2.50 },
         { id: "drink-3", label: "Paulaner Spezi 0,5 l", fallback: 2.50 },
@@ -455,17 +454,35 @@
         { id: "drink-6", label: "Wasser still / medium 0,5 l", fallback: 2.00 }
       ];
 
+      function toMenuArray(rawMenu) {
+        if (!rawMenu) return [];
+        if (rawMenu instanceof Array) return rawMenu;
+        if (typeof rawMenu === "object") {
+          var arr = [];
+          for (var k in rawMenu) {
+            if (Object.prototype.hasOwnProperty.call(rawMenu, k) && rawMenu[k]) {
+              arr.push(rawMenu[k]);
+            }
+          }
+          return arr;
+        }
+        return [];
+      }
+
+      function findMenuItem(menu, id) {
+        for (var i = 0; i < menu.length; i++) {
+          if (menu[i] && String(menu[i].id) === String(id)) return menu[i];
+        }
+        return null;
+      }
+
       function fmtEur(v) {
-        return `${Number(v || 0).toFixed(2).replace(".", ",")} €`;
+        return Number(v || 0).toFixed(2).replace(".", ",") + " €";
       }
       function esc(s) {
-        return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-      }
-      function normalizeLogo(raw) {
-        if (typeof raw !== "string" || !raw.trim()) return DEFAULT_LOGO;
-        const t = raw.trim();
-        if (t.startsWith("./") || t.startsWith("/") || t.startsWith(APP_ORIGIN + "/") || /^data:image\/(png|jpeg|webp);base64,/i.test(t)) return t;
-        return DEFAULT_LOGO;
+        return String(s || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
       }
       function isActive(item, truck) {
         if (!item) return true;
@@ -476,236 +493,210 @@
       }
 
       function attachImageFallback(img, candidates, tag) {
-        let idx = 0;
-        const tryNext = () => {
+        var idx = 0;
+        function tryNext() {
           if (idx < candidates.length) {
             img.src = candidates[idx++];
           } else {
-            const slot = img.parentElement;
-            if (slot) slot.textContent = tag;
+            var slot = img.parentNode;
+            if (slot) slot.innerHTML = esc(tag);
           }
-        };
-        img.addEventListener("error", tryNext);
+        }
+        img.onerror = tryNext;
         tryNext();
       }
 
-      function renderLogo(url) {
-        const safe = normalizeLogo(url);
-        document.querySelectorAll("[data-logo-slot]").forEach(slot => {
-          slot.innerHTML = "";
-          const img = document.createElement("img");
+      function renderLogo() {
+        var slots = document.querySelectorAll("[data-logo-slot]");
+        for (var i = 0; i < slots.length; i++) {
+          slots[i].innerHTML = "";
+          var img = document.createElement("img");
           img.alt = "FusionFoodTruck Logo";
-          attachImageFallback(img, [safe, DEFAULT_LOGO], "FFT");
-          slot.appendChild(img);
-        });
-      }
-
-      function renderBoard(appState) {
-        latestAppState = appState || {};
-        const menu = Array.isArray(latestAppState.menu) ? latestAppState.menu : [];
-        renderLogo(latestAppState.logoDataUrl);
-
-        document.getElementById("btnT1").classList.toggle("active", activeTruck === "Truck 1");
-        document.getElementById("btnT2").classList.toggle("active", activeTruck === "Truck 2");
-        document.getElementById("truckBadge").textContent = `${activeTruck === "Truck 1" ? "Foodtruck 1 · Mercedes Sprinter" : "Foodtruck 2 · Renault Master"} · Live-Karte`;
-
-        const boardCats = new Set(["Wochenspecial", "Burger", "Kids Burger", "Beilagen"]);
-        const items = menu
-          .filter(m => m && boardCats.has(m.category))
-          .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-
-        const grid = document.getElementById("burgerGrid");
-        grid.innerHTML = "";
-
-        items.forEach(item => {
-          const active = isActive(item, activeTruck);
-          const isSpecial = item.id === "special";
-          const bullets = String(item.desc || "")
-            .split(",")
-            .map(s => s.trim())
-            .filter(Boolean)
-            .slice(0, 6);
-          const tag = /^\d+$/.test(String(item.id)) ? `#${item.id}` : (isSpecial ? "SPECIAL" : "ITEM");
-
-          const article = document.createElement("article");
-          article.className = `burger-cell ${isSpecial ? "is-special" : ""} ${!active ? "sold-out" : ""}`;
-          article.innerHTML = `
-            ${!active ? `<div class="soldout-stamp">AUSVERKAUFT</div>` : ""}
-            <div class="cell-top">
-              <div>
-                <h2 class="cell-name">${esc(item.name)}</h2>
-                <ul class="cell-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-              </div>
-              <div class="thumb-circle"></div>
-            </div>
-            <div class="price-lines">
-              <span>${esc(tag)}</span>
-              <span>${fmtEur(item.price)}</span>
-            </div>
-          `;
-
-          const thumbSlot = article.querySelector(".thumb-circle");
-          const itemId = String(item.id || "");
-          const media = PRODUCT_IMAGES[itemId];
-          const localUrl = localPreviewUrls.get(itemId);
-          const candidates = [
-            ...(localUrl ? [localUrl] : []),
-            ...((media && Array.isArray(media.candidates)) ? media.candidates : [])
-          ];
-
-          if (media && media.bowl) thumbSlot.classList.add("is-bowl");
-          if (candidates.length) {
-            const img = document.createElement("img");
-            img.alt = item.name || tag;
-            img.loading = "lazy";
-            attachImageFallback(img, candidates, tag);
-            thumbSlot.appendChild(img);
-          } else {
-            thumbSlot.textContent = tag;
-          }
-
-          grid.appendChild(article);
-        });
-
-        const extrasHtml = EXTRA_PRICES_BOARD.map(row => {
-          const matched = row.matchId ? menu.find(m => m.id === row.matchId) : null;
-          const active = matched ? isActive(matched, activeTruck) : true;
-          const price = matched ? matched.price : row.price;
-          return `<div class="price-row ${!active ? "sold-out" : ""}"><span>${esc(row.name)}</span><span>${fmtEur(price)}</span></div>`;
-        }).join("");
-        document.getElementById("saucesAndExtrasList").innerHTML = extrasHtml;
-
-        const drinksHtml = DRINK_BOARD_ROWS.map(row => {
-          const lookupId = row.matchId || row.id;
-          const matched = menu.find(m => m.id === lookupId);
-          const active = matched ? isActive(matched, activeTruck) : true;
-          const price = (matched && typeof matched.price === "number") ? matched.price : row.fallback;
-          return `<div class="price-row ${!active ? "sold-out" : ""}"><span>${esc(row.label)}</span><span>${fmtEur(price)}</span></div>`;
-        }).join("");
-        document.getElementById("drinksList").innerHTML = drinksHtml;
-      }
-
-      document.getElementById("localImagesInput").addEventListener("change", e => {
-        const files = Array.from((e.target && e.target.files) || []);
-        files.forEach(file => {
-          const lower = file.name.toLowerCase();
-          const url = URL.createObjectURL(file);
-          Object.entries(FILENAME_TO_IDS).forEach(([needle, ids]) => {
-            if (lower.includes(needle)) {
-              ids.forEach(id => localPreviewUrls.set(id, url));
-            }
-          });
-        });
-        renderBoard(latestAppState);
-      });
-
-      document.getElementById("btnClearLocalImages").onclick = () => {
-        localPreviewUrls.forEach(url => URL.revokeObjectURL(url));
-        localPreviewUrls.clear();
-        document.getElementById("localImagesInput").value = "";
-        renderBoard(latestAppState);
-      };
-
-      function readCachedState() {
-        try {
-          const raw = window.localStorage && window.localStorage.getItem(CACHE_KEY);
-          return raw ? JSON.parse(raw) : null;
-        } catch (_) {
-          return null;
+          attachImageFallback(img, [DEFAULT_LOGO], "FFT");
+          slots[i].appendChild(img);
         }
       }
 
+      function showDebugBox(msg) {
+        var grid = document.getElementById("burgerGrid");
+        if (!grid) return;
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:16px;background:#11140f;color:#f5b700;font-weight:800;">Monitor-Hinweis: ' + esc(msg) + "</div>";
+      }
+
+      function renderBoard(appState, statusNote) {
+        try {
+          latestAppState = appState || {};
+          var menu = toMenuArray(latestAppState.menu);
+          renderLogo();
+
+          var btnT1 = document.getElementById("btnT1");
+          var btnT2 = document.getElementById("btnT2");
+          if (btnT1) btnT1.className = activeTruck === "Truck 1" ? "active" : "";
+          if (btnT2) btnT2.className = activeTruck === "Truck 2" ? "active" : "";
+
+          var badge = document.getElementById("truckBadge");
+          if (badge) {
+            badge.innerHTML = (activeTruck === "Truck 1" ? "Foodtruck 1 · Mercedes Sprinter" : "Foodtruck 2 · Renault Master") + " · Live-Karte";
+          }
+
+          var items = [];
+          for (var i = 0; i < menu.length; i++) {
+            var m = menu[i];
+            if (m && BOARD_CATS[m.category]) items.push(m);
+          }
+          items.sort(function (a, b) {
+            return (a.sortOrder == null ? 999 : a.sortOrder) - (b.sortOrder == null ? 999 : b.sortOrder);
+          });
+
+          var grid = document.getElementById("burgerGrid");
+          grid.innerHTML = "";
+
+          if (!items.length) {
+            showDebugBox(statusNote || "Keine Burger/Beilagen in appState.menu gefunden.");
+          } else {
+            for (var j = 0; j < items.length; j++) {
+              var item = items[j];
+              var active = isActive(item, activeTruck);
+              var isSpecial = item.id === "special";
+              var rawBullets = String(item.desc || "").split(",");
+              var bullets = [];
+              for (var b = 0; b < rawBullets.length && bullets.length < 6; b++) {
+                var bt = rawBullets[b].replace(/^\s+|\s+$/g, "");
+                if (bt) bullets.push(bt);
+              }
+              var tag = /^\d+$/.test(String(item.id)) ? "#" + item.id : (isSpecial ? "SPECIAL" : "ITEM");
+
+              var article = document.createElement("article");
+              article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (!active ? " sold-out" : "");
+              var bulletsHtml = "";
+              for (var k = 0; k < bullets.length; k++) bulletsHtml += "<li>" + esc(bullets[k]) + "</li>";
+
+              article.innerHTML =
+                (!active ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
+                '<div class="cell-top"><div><h2 class="cell-name">' + esc(item.name) + '</h2><ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
+                '<div class="price-lines"><span>' + esc(tag) + "</span><span>" + fmtEur(item.price) + "</span></div>";
+
+              var thumbSlot = article.querySelector(".thumb-circle");
+              var itemId = String(item.id || "");
+              var media = PRODUCT_IMAGES[itemId];
+              var localUrl = localPreviewUrls[itemId];
+              var candidates = [];
+              if (localUrl) candidates.push(localUrl);
+              if (media && media.candidates) {
+                for (var c = 0; c < media.candidates.length; c++) candidates.push(media.candidates[c]);
+              }
+              if (media && media.bowl && thumbSlot) thumbSlot.className += " is-bowl";
+              if (candidates.length && thumbSlot) {
+                var img = document.createElement("img");
+                img.alt = item.name || tag;
+                attachImageFallback(img, candidates, tag);
+                thumbSlot.appendChild(img);
+              } else if (thumbSlot) {
+                thumbSlot.innerHTML = esc(tag);
+              }
+              grid.appendChild(article);
+            }
+          }
+
+          var extrasHtml = "";
+          for (var e = 0; e < EXTRA_PRICES_BOARD.length; e++) {
+            var row = EXTRA_PRICES_BOARD[e];
+            var matched = row.matchId ? findMenuItem(menu, row.matchId) : null;
+            var eActive = matched ? isActive(matched, activeTruck) : true;
+            var ePrice = matched ? matched.price : row.price;
+            extrasHtml += '<div class="price-row' + (!eActive ? " sold-out" : "") + '"><span>' + esc(row.name) + "</span><span>" + fmtEur(ePrice) + "</span></div>";
+          }
+          document.getElementById("saucesAndExtrasList").innerHTML = extrasHtml;
+
+          var drinksHtml = "";
+          for (var d = 0; d < DRINK_BOARD_ROWS.length; d++) {
+            var dRow = DRINK_BOARD_ROWS[d];
+            var lookupId = dRow.matchId || dRow.id;
+            var dMatched = findMenuItem(menu, lookupId);
+            var dActive = dMatched ? isActive(dMatched, activeTruck) : true;
+            var dPrice = (dMatched && typeof dMatched.price === "number") ? dMatched.price : dRow.fallback;
+            drinksHtml += '<div class="price-row' + (!dActive ? " sold-out" : "") + '"><span>' + esc(dRow.label) + "</span><span>" + fmtEur(dPrice) + "</span></div>";
+          }
+          document.getElementById("drinksList").innerHTML = drinksHtml;
+        } catch (err) {
+          showDebugBox("Render-Fehler: " + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      function readCachedState() {
+        try {
+          var raw = window.localStorage && window.localStorage.getItem(CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
       function writeCachedState(data) {
         try {
-          if (window.localStorage && data && Array.isArray(data.menu)) {
-            window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+          if (window.localStorage && data) {
+            var compact = { menu: data.menu };
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(compact));
           }
         } catch (_) {}
       }
 
-      function fetchJsonWithFallback(url, callback) {
-        if (typeof window.fetch === "function") {
-          window.fetch(url, { cache: "no-store" })
-            .then(res => {
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              return res.json();
-            })
-            .then(data => callback(null, data))
-            .catch(() => xhrJson(url, callback));
-        } else {
-          xhrJson(url, callback);
-        }
-      }
-
       function xhrJson(url, callback) {
         try {
-          const xhr = new XMLHttpRequest();
+          var xhr = new XMLHttpRequest();
           xhr.open("GET", url, true);
           xhr.timeout = 8000;
-          xhr.onload = () => {
+          xhr.onload = function () {
             if (xhr.status >= 200 && xhr.status < 300) {
-              try {
-                callback(null, JSON.parse(xhr.responseText || "{}"));
-              } catch (e) {
-                callback(e);
-              }
+              try { callback(null, JSON.parse(xhr.responseText || "{}")); }
+              catch (e) { callback(e); }
             } else {
               callback(new Error("HTTP " + xhr.status));
             }
           };
-          xhr.onerror = () => callback(new Error("XHR error"));
-          xhr.ontimeout = () => callback(new Error("XHR timeout"));
+          xhr.onerror = function () { callback(new Error("XHR error")); };
+          xhr.ontimeout = function () { callback(new Error("XHR timeout")); };
           xhr.send();
-        } catch (err) {
-          callback(err);
-        }
+        } catch (err) { callback(err); }
       }
 
       function loadBoard() {
-        const dot = document.getElementById("syncDot");
-        const lbl = document.getElementById("syncLabel");
-        const url = `${DB_URL}/appState.json?_t=${Date.now()}`;
+        var dot = document.getElementById("syncDot");
+        var lbl = document.getElementById("syncLabel");
+        var url = DB_URL + "/appState.json?_t=" + (new Date().getTime());
 
-        fetchJsonWithFallback(url, (err, data) => {
+        xhrJson(url, function (err, data) {
           if (err) {
-            dot.classList.remove("live");
-            lbl.textContent = "Offline / Retry";
+            if (dot) dot.className = "sync-dot";
+            if (lbl) lbl.innerHTML = "Offline / Retry";
+            if (!toMenuArray(latestAppState.menu).length) {
+              showDebugBox("Firebase-Abruf fehlgeschlagen (" + err.message + ")");
+            }
             return;
           }
-          const safeData = data || {};
+          var safeData = data || {};
           writeCachedState(safeData);
-          renderBoard(safeData);
-          dot.classList.add("live");
-          lbl.textContent = `Live · ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+          renderBoard(safeData, "appState.json geladen, aber menu ist leer.");
+          if (dot) dot.className = "sync-dot live";
+          if (lbl) lbl.innerHTML = "Live · " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         });
       }
 
-      function setTruck(t) {
-        activeTruck = t;
-        const nextUrl = new URL(window.location.href);
-        nextUrl.searchParams.set("truck", t === "Truck 2" ? "2" : "1");
-        try { window.history.replaceState({}, "", nextUrl.toString()); } catch (_) {}
-        loadBoard();
+      var btnT1 = document.getElementById("btnT1");
+      var btnT2 = document.getElementById("btnT2");
+      var btnRefresh = document.getElementById("btnRefresh");
+      var btnHideBar = document.getElementById("btnHideBar");
+      if (btnT1) btnT1.onclick = function () { activeTruck = "Truck 1"; loadBoard(); };
+      if (btnT2) btnT2.onclick = function () { activeTruck = "Truck 2"; loadBoard(); };
+      if (btnRefresh) btnRefresh.onclick = loadBoard;
+      if (btnHideBar) {
+        btnHideBar.onclick = function () {
+          document.body.className += " is-clean";
+          document.getElementById("ctrlBar").className += " hidden-bar";
+        };
       }
 
-      document.getElementById("btnT1").onclick = () => setTruck("Truck 1");
-      document.getElementById("btnT2").onclick = () => setTruck("Truck 2");
-      document.getElementById("btnRefresh").onclick = loadBoard;
-      document.getElementById("btnHideBar").onclick = () => {
-        document.body.classList.add("is-clean");
-        document.getElementById("ctrlBar").classList.add("hidden-bar");
-      };
-      document.addEventListener("keydown", e => {
-        if (e.key === "h" || e.key === "H") {
-          document.body.classList.toggle("is-clean");
-          document.getElementById("ctrlBar").classList.toggle("hidden-bar");
-        }
-      });
-
-      const cached = readCachedState();
-      renderBoard(cached || {});
+      var cached = readCachedState();
+      renderBoard(cached || {}, "Warte auf Daten aus Firebase…");
       loadBoard();
-      setInterval(() => { if (!document.hidden) loadBoard(); }, 12000);
+      setInterval(function () { if (!document.hidden) loadBoard(); }, 12000);
     })();
   </script>
 </body>
