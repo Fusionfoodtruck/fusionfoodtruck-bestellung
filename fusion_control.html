@@ -542,7 +542,7 @@
                 <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm"><label class="label" for="logoFileInput">Eigenes Firmenlogo (PNG, JPG oder SVG)</label><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><div id="toolsLogoSlot" class="brand-logo-slot lg"></div><input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input input-sm" style="flex:1;min-width:220px;" /><button type="button" id="resetLogoBtn" class="btn btn-secondary btn-sm">Standard-Logo</button></div></div>
                 <div><button type="submit" class="btn btn-primary">Links speichern</button></div>
               </form>
-              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> wird nur <strong>Ausverkauft / Verfügbar</strong> nach <code>appState.json</code> veröffentlicht.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.7 (ohne Wochenspecial-Tab)</div></div>
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> wird nur <strong>Ausverkauft / Verfügbar</strong> nach <code>appState.json</code> veröffentlicht.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.7 (Gegensync-Schutz aktiv)</div></div>
             </div>
           </section>
 
@@ -985,20 +985,56 @@
         };
       }
 
-      async function pullFromFirebase(){const dbUrl=(appState.links?.firebaseUrl||DEFAULT_LINKS.firebaseUrl).replace(/\/+$/,'');try{const res=await fetch(`${dbUrl}/appState.json`,{cache:'no-store'});if(!res.ok)throw new Error();const remote=await res.json();if(remote&&typeof remote==='object'){remoteAppState=remote;appState.menu=normalizeMasterMenu(remote.menu);syncSpecialFromMenu();saveState(false);setCloudBadge(true,'Firebase Live');renderCurrentTab();}}catch{setCloudBadge(false,'Lokal (Offline)');}}
+      async function pullFromFirebase() {
+        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, '');
+        try {
+          const res = await fetch(`${dbUrl}/appState.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error();
+          const remote = await res.json();
+          if (remote && typeof remote === 'object') {
+            remoteAppState = remote;
+            appState.menu = normalizeMasterMenu(remote.menu);
+            syncSpecialFromMenu();
+            saveState(true);
+            setCloudBadge(true, 'Firebase Live');
+            renderCurrentTab();
+          }
+        } catch {
+          setCloudBadge(false, 'Lokal (Offline)');
+        }
+      }
 
-      async function publishMenuToFirebase() {
-        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
-        if (!pin) { showToast('Bitte Team-PIN eintragen'); return; }
-        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+      function buildProtectedMenuForPublish(localMenu, remoteObj) {
+        const remoteList = Array.isArray(remoteObj?.menu) ? remoteObj.menu : [];
+        const remoteMap = new Map(remoteList.filter(m => m && m.id).map(m => [m.id, m]));
+        const remoteSpecial = remoteMap.get('special');
+        const localSpecial = (localMenu || []).find(m => m.id === 'special');
 
-        const remoteMap = new Map((Array.isArray(remoteAppState?.menu) ? remoteAppState.menu : []).map(m => [m.id, m]));
-        const mergedMenu = (appState.menu || []).map(item => {
+        const remoteTs = Number(remoteObj?.specialUpdatedAt || remoteSpecial?.updatedAt || 0);
+        const localTs = Number(appState?.specialUpdatedAt || localSpecial?.updatedAt || 0);
+        const useRemoteSpecial = Boolean(remoteSpecial && (!localTs || remoteTs >= localTs));
+
+        return (localMenu || []).map(item => {
           const rem = remoteMap.get(item.id) || {};
           const activeByTruck = {
             'Truck 1': item.activeByTruck?.['Truck 1'] !== false,
             'Truck 2': item.activeByTruck?.['Truck 2'] !== false
           };
+
+          if (item.id === 'special' && useRemoteSpecial) {
+            return {
+              ...rem,
+              id: 'special',
+              category: 'Wochenspecial',
+              sortOrder: 0,
+              name: remoteSpecial.name || item.name,
+              price: typeof remoteSpecial.price === 'number' ? remoteSpecial.price : item.price,
+              desc: remoteSpecial.desc ?? item.desc,
+              activeByTruck,
+              active: Boolean(activeByTruck['Truck 1'] || activeByTruck['Truck 2'])
+            };
+          }
+
           return {
             ...item,
             ...rem,
@@ -1006,8 +1042,37 @@
             active: Boolean(activeByTruck['Truck 1'] || activeByTruck['Truck 2'])
           };
         });
+      }
 
-        const payloadState = { ...(remoteAppState || {}), menu: mergedMenu };
+      async function publishMenuToFirebase() {
+        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
+        if (!pin) { showToast('Bitte Team-PIN eintragen'); return; }
+        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+
+        // Vor dem Veröffentlichen aktuellen Cloud-Stand ziehen, damit kein altes Special überschrieben wird
+        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, '');
+        try {
+          const freshRes = await fetch(`${dbUrl}/appState.json`, { cache: 'no-store' });
+          if (freshRes.ok) {
+            const freshRemote = await freshRes.json();
+            if (freshRemote && typeof freshRemote === 'object') remoteAppState = freshRemote;
+          }
+        } catch {}
+
+        const mergedMenu = buildProtectedMenuForPublish(appState.menu, remoteAppState);
+        const remoteSpecial = Array.isArray(remoteAppState?.menu) ? remoteAppState.menu.find(m => m && m.id === 'special') : null;
+        const effectiveSpecialTs = Math.max(
+          Number(remoteAppState?.specialUpdatedAt || 0),
+          Number(remoteSpecial?.updatedAt || 0),
+          Number(appState?.specialUpdatedAt || 0)
+        );
+
+        const payloadState = {
+          ...(remoteAppState || {}),
+          menu: mergedMenu,
+          ...(effectiveSpecialTs ? { specialUpdatedAt: effectiveSpecialTs } : {})
+        };
+
         try {
           const res = await fetch('/.netlify/functions/save-state', {
             method: 'POST',
@@ -1017,10 +1082,12 @@
           if (!res.ok) throw new Error();
           remoteAppState = payloadState;
           appState.menu = normalizeMasterMenu(mergedMenu);
+          if (effectiveSpecialTs) appState.specialUpdatedAt = effectiveSpecialTs;
           syncSpecialFromMenu();
           saveState(false);
           setCloudBadge(true, 'Veröffentlicht');
-          showToast('Ausverkauft-Status veröffentlicht');
+          showToast('Ausverkauft-Status veröffentlicht (Special geschützt)');
+          renderCurrentTab();
         } catch {
           setCloudBadge(false, 'Sync fehlgeschlagen');
           showToast('Fehler beim Veröffentlichen');
