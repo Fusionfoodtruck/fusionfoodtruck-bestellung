@@ -412,14 +412,14 @@
           </section>
 
           <section id="view-speisekarte" class="tab-view hidden fade-in stack-lg">
-            <div class="page-head"><div><h2 class="page-title">Speisekarte &amp; Truck-Monitore</h2><p class="page-sub">Eine Hauptkarte für Bestell-App + beide Monitore.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button><button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button></div></div>
+            <div class="page-head"><div><h2 class="page-title">Speisekarte &amp; Truck-Monitore (nur Ausverkauft)</h2><p class="page-sub">Hier schaltest du Artikel inkl. Getränke getrennt für Truck 1 &amp; Truck 2 ausverkauft. Preise, Namen &amp; Zutaten werden nur im Admin-Bereich der Bestell-App bearbeitet.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button><button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button></div></div>
             <div class="card stack-md">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                   <button type="button" data-menu-filter="ALL" class="menu-filter-btn btn btn-primary btn-sm">Alle Artikel</button>
                   <button type="button" data-menu-filter="SOLDOUT_T1" class="menu-filter-btn btn btn-secondary btn-sm">Ausverkauft Truck 1</button>
                   <button type="button" data-menu-filter="SOLDOUT_T2" class="menu-filter-btn btn btn-secondary btn-sm">Ausverkauft Truck 2</button>
-                  <input id="menuSearchInput" type="text" placeholder="Artikel suchen..." class="input input-sm" style="width:190px;" />
+                  <input id="menuSearchInput" type="text" placeholder="Artikel / Getränk suchen..." class="input input-sm" style="width:210px;" />
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                   <button type="button" id="btnReactivateMenuAll" class="btn btn-outline-green btn-sm">Alle aktivieren (T1 &amp; T2)</button>
@@ -564,7 +564,7 @@
                 <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm"><label class="label" for="logoFileInput">Eigenes Firmenlogo (PNG, JPG oder SVG)</label><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><div id="toolsLogoSlot" class="brand-logo-slot lg"></div><input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input input-sm" style="flex:1;min-width:220px;" /><button type="button" id="resetLogoBtn" class="btn btn-secondary btn-sm">Standard-Logo</button></div></div>
                 <div><button type="submit" class="btn btn-primary">Links speichern</button></div>
               </form>
-              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Änderungen im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> werden in <code>appState.json</code> gespeichert.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.5 (Catering Kompakt)</div></div>
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> wird nur <strong>Ausverkauft / Verfügbar</strong> nach <code>appState.json</code> veröffentlicht.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.6 (Ausverkauft inkl. Getränke)</div></div>
             </div>
           </section>
 
@@ -613,10 +613,29 @@
         { id: '6', category: 'Burger', sortOrder: 6, name: 'Double Bacon Beast Burger', price: 20.80, desc: 'Briochebun 100g, doppeltes Rinderpatty, 4x Cheddar, 4x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '7', category: 'Burger', sortOrder: 7, name: 'Quietschender Bock', price: 9.90, desc: 'Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '8', category: 'Burger', sortOrder: 8, name: 'Chicken Burger', price: 9.90, desc: 'Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'tripple-cheese', category: 'Burger', sortOrder: 9, name: 'Tripple-Cheese-Burger', price: 12.50, desc: 'Sesambun 100g, Rinderpatty 150g, 1x Cheddar, 1x Gouda, 1x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'tripple-cheese-double', category: 'Burger', sortOrder: 10, name: 'Double Tripple-Cheese-Burger', price: 19.60, desc: 'Sesambun 100g, doppeltes Rinderpatty, 2x Cheddar, 2x Gouda, 2x Mozzarella, Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '15', category: 'Kids Burger', sortOrder: 11, name: 'Kids Hamburger (Normal)', price: 7.50, desc: 'Sesambun 75g, Rinderpatty 100g, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '16', category: 'Kids Burger', sortOrder: 12, name: 'Kids Hamburger (Double)', price: 11.90, desc: 'Sesambun 75g, doppeltes Rinderpatty, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '17', category: 'Kids Burger', sortOrder: 13, name: 'Kids Cheeseburger (Normal)', price: 7.90, desc: 'Sesambun 75g, Rinderpatty 100g, 1x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: '18', category: 'Kids Burger', sortOrder: 14, name: 'Kids Cheeseburger (Double)', price: 12.00, desc: 'Sesambun 75g, doppeltes Rinderpatty, 2x Cheddar, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '9', category: 'Burger', sortOrder: 15, name: 'Chicken Fingers', price: 10.90, desc: 'Hähnchen-Innenfilet in knuspriger Panade, Pommes & Soße deiner Wahl', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '12', category: 'Beilagen', sortOrder: 20, name: 'Pommes', price: 3.90, desc: 'Salz + Pfeffer, Ketchup, Mayo', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
         { id: '13', category: 'Beilagen', sortOrder: 21, name: 'Chilli Cheese Fries', price: 5.90, desc: 'Pommes, Käse-Jalapeños-Soße, Paprika, Mais, Zwiebelringe', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
-        { id: 'side-salat', category: 'Beilagen', sortOrder: 23, name: 'Gemischter Salat', price: 6.50, desc: 'Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } }
+        { id: '11', category: 'Beilagen', sortOrder: 22, name: 'Coleslaw', price: 4.50, desc: 'Weißkohl, Karotte, schwarzer Sesam, Homemade Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'side-salat', category: 'Beilagen', sortOrder: 23, name: 'Gemischter Salat', price: 6.50, desc: 'Grüner Salat, Tomate, Gurke, Zwiebel, Oliven, Feta, Dressing', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-1', category: 'Saucen & Dips', sortOrder: 30, name: 'Tasty Soße (Cocktail)', price: 1.50, desc: 'Hausgemachte Cocktail-Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-2', category: 'Saucen & Dips', sortOrder: 31, name: 'Secret Soße (Rauchig)', price: 1.50, desc: 'Hausgemachte rauchige Burgersoße', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-3', category: 'Saucen & Dips', sortOrder: 32, name: 'Schmanddip', price: 1.50, desc: 'Frischer hausgemachter Schmanddip', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-4', category: 'Saucen & Dips', sortOrder: 33, name: 'Ketchup', price: 0.60, desc: 'Portion Ketchup', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'sauce-5', category: 'Saucen & Dips', sortOrder: 34, name: 'Mayo', price: 0.60, desc: 'Portion Mayonnaise', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-1', category: 'Getränke', sortOrder: 40, name: 'Afri Cola 0,5l', price: 2.50, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-2', category: 'Getränke', sortOrder: 41, name: 'Afri Cola Zero 0,5l', price: 2.50, desc: 'Gekühlt, zuckerfrei 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-3', category: 'Getränke', sortOrder: 42, name: 'Paulaner Spezi 0,5l', price: 2.50, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-4', category: 'Getränke', sortOrder: 43, name: 'Bluna 0,5l', price: 2.50, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-5', category: 'Getränke', sortOrder: 44, name: 'Apfelschorle 0,5l', price: 2.50, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-6', category: 'Getränke', sortOrder: 45, name: 'Wasser medium 0,5l', price: 2.00, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } },
+        { id: 'drink-7', category: 'Getränke', sortOrder: 46, name: 'Wasser still 0,5l', price: 2.00, desc: 'Gekühlt 0,5l', activeByTruck: { 'Truck 1': true, 'Truck 2': true } }
       ];
       const ROADMAP_META = {
         'roadmap-fuhrpark': { title: 'Fuhrpark & Technik', desc: 'Wartungsintervalle, HU/AU, Gasprüfung sowie Mängelmelder.', features: ['Prüfkalender für beide Trucks & Anhänger', 'Mängelmelder', 'Pack- & Lade-Checklisten'] },
@@ -913,22 +932,124 @@
       function renderShiftCell(wk,day,area,listVal){const entries=normalizeShiftEntries(listVal);let locBlock='';if(area==='t1'||area==='t2'){const lo=appState.locations[wk][day][area];locBlock=`<div class="storage-box stack-sm" style="margin-bottom:8px;padding:8px;">${renderLocationSelectHtml(wk,day,area,lo)}<input type="text" data-loc-time="${wk}|${day}|${area}" value="${escapeHtml(lo.time||'')}" class="input input-sm" /></div>`;}const cards=entries.map((e,idx)=>`<div class="storage-box stack-sm" style="padding:8px;margin-bottom:6px;"><div style="display:flex;gap:6px;"><select data-shift-name="${wk}|${day}|${area}|${idx}" class="select select-sm">${STAFF_SELECTABLE.map(n=>`<option value="${escapeHtml(n)}" ${n===e.name?'selected':''}>${escapeHtml(n)}</option>`).join('')}</select><button type="button" data-shift-remove="${wk}|${day}|${area}|${idx}" class="btn btn-danger-ghost btn-sm">×</button></div><select data-shift-preset="${wk}|${day}|${area}|${idx}" class="select select-sm">${SHIFT_PRESETS.map(p=>`<option value="${p.id}" ${p.id===e.preset?'selected':''}>${escapeHtml(p.label)}</option>`).join('')}</select><input type="text" data-shift-time="${wk}|${day}|${area}|${idx}" value="${escapeHtml(e.time||'')}" class="input input-sm" style="color:var(--ral-6018);font-weight:700;" /></div>`).join('');return `${locBlock}<div>${cards}</div><button type="button" data-shift-add="${wk}|${day}|${area}" class="btn btn-secondary btn-sm" style="width:100%;border-style:dashed;">+ Person hinzufügen</button>`;}
       function renderShifts(){const k=ensureWeekExists(selectedShiftOffset),wd=appState.shifts[k],today=getTodayDayName();const sw=document.getElementById('shiftWeekSwitcher');sw.innerHTML=renderWeekSwitcherHtml(selectedShiftOffset);sw.querySelectorAll('[data-week-offset]').forEach(b=>b.addEventListener('click',()=>{selectedShiftOffset=Number(b.dataset.weekOffset);renderShifts();}));document.getElementById('shiftsTableBody').innerHTML=DAYS.map(day=>{const isToday=selectedShiftOffset===0&&day===today,s=wd[day];return `<tr class="${isToday?'today-row':''}"><td><div style="font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;">${day}${isToday?'<span class="toast-dot"></span>':''}</div><input type="text" data-shift-note="${k}|${day}" value="${escapeHtml(s.note||'')}" placeholder="Schicht-Notiz..." class="input input-sm" style="margin-top:8px;" /></td><td>${renderShiftCell(k,day,'t1',s.t1)}</td><td>${renderShiftCell(k,day,'t2',s.t2)}</td><td>${renderShiftCell(k,day,'prep',s.prep)}</td></tr>`;}).join('');}
       function getMonitorOrigin(){const w=(appState.links?.websiteUrl||'').trim(),a=(appState.links?.kundenUrl||'').trim();if(a){try{return new URL(a).origin;}catch{}}if(w){try{return new URL(w).origin;}catch{}}return window.location.origin||'.';}
-      function renderMasterMenu(){const base=getMonitorOrigin(),u1=`${base}/monitor.html?truck=1&clean=1`,u2=`${base}/monitor.html?truck=2&clean=1`;document.getElementById('monitorUrlT1Text').textContent=u1;document.getElementById('monitorUrlT2Text').textContent=u2;document.getElementById('openMonitorT1Link').href=u1;document.getElementById('openMonitorT2Link').href=u2;document.querySelectorAll('.menu-filter-btn').forEach(btn=>{btn.className=`menu-filter-btn btn btn-sm ${btn.dataset.menuFilter===menuFilter?'btn-primary':'btn-secondary'}`;});const cats=['Wochenspecial','Burger','Beilagen'],q=menuSearch.trim().toLowerCase();document.getElementById('masterMenuContainer').innerHTML=cats.map(cat=>{const items=(appState.menu||[]).filter(item=>{if(item.category!==cat)return false;const t1Ok=item.activeByTruck?.['Truck 1']!==false,t2Ok=item.activeByTruck?.['Truck 2']!==false;if(menuFilter==='SOLDOUT_T1'&&t1Ok)return false;if(menuFilter==='SOLDOUT_T2'&&t2Ok)return false;if(q&&!`${item.name} ${item.desc} ${item.id}`.toLowerCase().includes(q))return false;return true;});if(!items.length)return '';return `<div class="card stack-sm"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">${escapeHtml(cat)} (${items.length})</div><div class="stack-sm">${items.map(item=>{const t1Ok=item.activeByTruck?.['Truck 1']!==false,t2Ok=item.activeByTruck?.['Truck 2']!==false;return `<div class="menu-item-row"><div style="min-width:220px;flex:1;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="nav-pill">#${escapeHtml(item.id)}</span><strong style="font-size:14px;color:#fff;">${escapeHtml(item.name)}</strong>${(!t1Ok||!t2Ok)?`<span class="soldout-tag">Ausverkauft</span>`:''}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(item.desc||'')}</div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><label class="truck-check ${t1Ok?'t1-on':'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 1" ${t1Ok?'checked':''} /><span>Truck 1</span></label><label class="truck-check ${t2Ok?'t2-on':'off'}"><input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 2" ${t2Ok?'checked':''} /><span>Truck 2</span></label><input type="number" step="0.10" min="0" value="${Number(item.price||0).toFixed(2)}" data-menu-price-input="${escapeHtml(item.id)}" class="input input-sm" style="width:96px;font-weight:700;" /><button type="button" data-menu-save-price="${escapeHtml(item.id)}" class="btn btn-primary btn-sm">Preis</button></div></div>`;}).join('')}</div></div>`;}).join('')||`<div class="card" style="color:var(--text-muted);font-size:13px;">Keine Artikel für diesen Filter gefunden.</div>`;}
-function syncSpecialFromMenu() {
-  const spItem = (appState.menu || []).find(m => m.id === 'special');
-  if (!spItem) return;
-  appState.specials = appState.specials || {};
-  appState.specials.current = {
-    ...(appState.specials.current || {}),
-    name: spItem.name || 'Wochenspecial Burger',
-    category: 'Burger',
-    price: `${Number(spItem.price || 0).toFixed(2).replace('.', ',')} €`,
-    desc: spItem.desc || '',
-    status: (appState.specials.current && appState.specials.current.status) || 'Aktiv'
-  };
-}
+
+      function renderMasterMenu() {
+        const base = getMonitorOrigin();
+        const u1 = `${base}/monitor.html?truck=1&clean=1`;
+        const u2 = `${base}/monitor.html?truck=2&clean=1`;
+        document.getElementById('monitorUrlT1Text').textContent = u1;
+        document.getElementById('monitorUrlT2Text').textContent = u2;
+        document.getElementById('openMonitorT1Link').href = u1;
+        document.getElementById('openMonitorT2Link').href = u2;
+
+        document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+          btn.className = `menu-filter-btn btn btn-sm ${btn.dataset.menuFilter === menuFilter ? 'btn-primary' : 'btn-secondary'}`;
+        });
+
+        const cats = ['Wochenspecial', 'Burger', 'Kids Burger', 'Beilagen', 'Saucen & Dips', 'Getränke'];
+        const q = menuSearch.trim().toLowerCase();
+
+        document.getElementById('masterMenuContainer').innerHTML = cats.map(cat => {
+          const items = (appState.menu || []).filter(item => {
+            if (item.category !== cat) return false;
+            const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
+            const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
+            if (menuFilter === 'SOLDOUT_T1' && t1Ok) return false;
+            if (menuFilter === 'SOLDOUT_T2' && t2Ok) return false;
+            if (q && !`${item.name} ${item.desc} ${item.id}`.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (!items.length) return '';
+
+          return `<div class="card stack-sm">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">${escapeHtml(cat)} (${items.length})</div>
+            <div class="stack-sm">
+              ${items.map(item => {
+                const t1Ok = item.activeByTruck?.['Truck 1'] !== false;
+                const t2Ok = item.activeByTruck?.['Truck 2'] !== false;
+                return `<div class="menu-item-row">
+                  <div style="min-width:220px;flex:1;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span class="nav-pill">#${escapeHtml(item.id)}</span>
+                      <strong style="font-size:14px;color:#fff;">${escapeHtml(item.name)}</strong>
+                      <span style="font-size:12px;color:var(--text-muted);">${formatEur(item.price)}</span>
+                      ${(!t1Ok || !t2Ok) ? `<span class="soldout-tag">Ausverkauft</span>` : ''}
+                    </div>
+                    ${item.desc ? `<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(item.desc)}</div>` : ''}
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                    <label class="truck-check ${t1Ok ? 't1-on' : 'off'}">
+                      <input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 1" ${t1Ok ? 'checked' : ''} />
+                      <span>Truck 1</span>
+                    </label>
+                    <label class="truck-check ${t2Ok ? 't2-on' : 'off'}">
+                      <input type="checkbox" data-menu-truck="${escapeHtml(item.id)}|Truck 2" ${t2Ok ? 'checked' : ''} />
+                      <span>Truck 2</span>
+                    </label>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }).join('') || `<div class="card" style="color:var(--text-muted);font-size:13px;">Keine Artikel für diesen Filter gefunden.</div>`;
+      }
+
+      function syncSpecialFromMenu() {
+        const spItem = (appState.menu || []).find(m => m.id === 'special');
+        if (!spItem) return;
+        appState.specials = appState.specials || {};
+        appState.specials.current = {
+          ...(appState.specials.current || {}),
+          name: spItem.name || 'Wochenspecial Burger',
+          category: 'Burger',
+          price: `${Number(spItem.price || 0).toFixed(2).replace('.', ',')} €`,
+          desc: spItem.desc || '',
+          status: (appState.specials.current && appState.specials.current.status) || 'Aktiv'
+        };
+      }
+
       async function pullFromFirebase(){const dbUrl=(appState.links?.firebaseUrl||DEFAULT_LINKS.firebaseUrl).replace(/\/+$/,'');try{const res=await fetch(`${dbUrl}/appState.json`,{cache:'no-store'});if(!res.ok)throw new Error();const remote=await res.json();if(remote&&typeof remote==='object'){remoteAppState=remote;appState.menu=normalizeMasterMenu(remote.menu);syncSpecialFromMenu();saveState(false);setCloudBadge(true,'Firebase Live');renderCurrentTab();}}catch{setCloudBadge(false,'Lokal (Offline)');}}
-      async function publishMenuToFirebase(){const pin=(document.getElementById('adminCloudPinInput')?.value||'').trim()||sessionStorage.getItem(PIN_SESSION_KEY)||'';if(!pin){showToast('Bitte Team-PIN eintragen');return;}try{sessionStorage.setItem(PIN_SESSION_KEY,pin);}catch{}const payloadState={...(remoteAppState||{}),menu:appState.menu.map(i=>({...i,active:Boolean(i.activeByTruck?.['Truck 1']||i.activeByTruck?.['Truck 2'])}))};try{const res=await fetch('/.netlify/functions/save-state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin,state:payloadState})});if(!res.ok)throw new Error();remoteAppState=payloadState;saveState(false);setCloudBadge(true,'Veröffentlicht');showToast('Veröffentlicht');}catch{setCloudBadge(false,'Sync fehlgeschlagen');showToast('Fehler beim Veröffentlichen');}}
+
+      async function publishMenuToFirebase() {
+        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
+        if (!pin) { showToast('Bitte Team-PIN eintragen'); return; }
+        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+
+        // Wichtig: Preise, Namen, Zutaten & Extras vom letzten Firebase-Stand beibehalten – nur Ausverkauft (activeByTruck) aktualisieren!
+        const remoteMap = new Map((Array.isArray(remoteAppState?.menu) ? remoteAppState.menu : []).map(m => [m.id, m]));
+        const mergedMenu = (appState.menu || []).map(item => {
+          const rem = remoteMap.get(item.id) || {};
+          const activeByTruck = {
+            'Truck 1': item.activeByTruck?.['Truck 1'] !== false,
+            'Truck 2': item.activeByTruck?.['Truck 2'] !== false
+          };
+          return {
+            ...item,
+            ...rem,
+            activeByTruck,
+            active: Boolean(activeByTruck['Truck 1'] || activeByTruck['Truck 2'])
+          };
+        });
+
+        const payloadState = { ...(remoteAppState || {}), menu: mergedMenu };
+        try {
+          const res = await fetch('/.netlify/functions/save-state', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin, state: payloadState })
+          });
+          if (!res.ok) throw new Error();
+          remoteAppState = payloadState;
+          appState.menu = normalizeMasterMenu(mergedMenu);
+          syncSpecialFromMenu();
+          saveState(false);
+          setCloudBadge(true, 'Veröffentlicht');
+          showToast('Ausverkauft-Status veröffentlicht');
+        } catch {
+          setCloudBadge(false, 'Sync fehlgeschlagen');
+          showToast('Fehler beim Veröffentlichen');
+        }
+      }
 
       function renderSpecialForm(){const sp=appState.specials[selectedSpecialSlot];document.getElementById('specBtnCurrent').className=`week-btn ${selectedSpecialSlot==='current'?'active':''}`;document.getElementById('specBtnNext').className=`week-btn ${selectedSpecialSlot==='next'?'active':''}`;['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach((id,i)=>{const keys=['name','category','price','desc','status','note'];document.getElementById(id).value=sp[keys[i]]||'';});updateSpecialPreview();}
       const updateSpecialPreview=()=>{document.getElementById('prevName').textContent=document.getElementById('spName').value||'Name des Specials';document.getElementById('prevCategory').textContent=document.getElementById('spCategory').value||'Burger';document.getElementById('prevPrice').textContent=document.getElementById('spPrice').value||'— €';document.getElementById('prevDesc').textContent=document.getElementById('spDesc').value||'Beschreibung erscheint hier in Echtzeit.';document.getElementById('prevStatus').textContent=document.getElementById('spStatus').value||'Entwurf';document.getElementById('prevNote').textContent=document.getElementById('spNote').value||'Keine Notiz hinterlegt.';};
@@ -956,8 +1077,6 @@ function syncSpecialFromMenu() {
           const go=e.target.closest('[data-goto-tab]'); if(go){switchTab(go.dataset.gotoTab);return;}
           const lnk=e.target.closest('[data-open-link]'); if(lnk){openConfiguredLink(lnk.dataset.openLink,lnk.dataset.linkLabel||'Link');return;}
           const mf=e.target.closest('.menu-filter-btn'); if(mf){menuFilter=mf.dataset.menuFilter;renderMasterMenu();return;}
-          const mSave=e.target.closest('[data-menu-save-price]');
-          if(mSave){const id=mSave.dataset.menuSavePrice,inp=document.querySelector(`[data-menu-price-input="${CSS.escape(id)}"]`),val=parseFloat(String(inp?.value||'').replace(',','.'));if(!Number.isNaN(val)&&val>=0){const target=appState.menu.find(m=>m.id===id);if(target){target.price=val;saveState(false);renderMasterMenu();}}return;}
           const qRem=e.target.closest('[data-qline-remove]');
           if(qRem){appState.quotes.draft.lines.splice(Number(qRem.dataset.qlineRemove),1);saveState(true);renderQuoteLinesOnly();updateQuoteSummaryDom();return;}
           const qLoad=e.target.closest('[data-quote-load]');
