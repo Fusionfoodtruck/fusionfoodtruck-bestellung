@@ -616,6 +616,7 @@
     schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
     cmtMode: { enabled: false, label: "Stuttgart — CMT Messe", truck: "Truck 2", truck1LocationByDay: { 1: "NONE", 2: "di-koenigsbronn", 3: "mi-oberkochen", 4: "do-heidenheim", 5: "di-aalen", 6: "NONE", 0: "NONE" }, startTime: "11:00", endTime: "20:00", deliveryFee: 0, freeDeliveryFrom: 0, deliveryPaused: false, deliveryBlockedDays: [], deliveryPauseFrom: "", deliveryPauseTo: "", deliveryPauseTimeFrom: "", deliveryPauseTimeTo: "" },
     menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
+    specialUpdatedAt: 0,
     orders: []
   };
 
@@ -632,7 +633,7 @@
     if (txt) txt.textContent = isLive ? "Live Sync" : "Lokal";
   }
 
-  function mergeMenuPreservingAvailability(remoteMenu) {
+  function mergeMenuPreservingAvailability(remoteMenu, remoteMeta) {
     const baseMap = new Map(DEFAULT_MENU.map(d => [d.id, JSON.parse(JSON.stringify(d))]));
     const localMap = new Map((state.menu || []).filter(i => i && i.id).map(i => [i.id, i]));
     const remoteList = Array.isArray(remoteMenu) ? remoteMenu : [];
@@ -640,6 +641,12 @@
       ...baseMap.keys(),
       ...remoteList.filter(r => r && r.id).map(r => r.id)
     ]);
+
+    const remoteSpecial = remoteList.find(r => r && r.id === "special");
+    const localSpecial = localMap.get("special");
+    const remoteTs = Number(remoteMeta?.specialUpdatedAt || remoteSpecial?.updatedAt || 0);
+    const localTs = Number(state?.specialUpdatedAt || localSpecial?.updatedAt || 0);
+    const preferLocalSpecial = Boolean(localSpecial && localTs > remoteTs);
 
     return Array.from(ids).map(id => {
       const base = baseMap.get(id) || {};
@@ -659,12 +666,15 @@
               }
             : { "Truck 1": true, "Truck 2": true };
 
+      const sourceForText = (id === "special" && preferLocalSpecial) ? loc : rem;
+
       const merged = {
         ...base,
         ...rem,
-        name: (typeof rem.name === "string" && rem.name.trim()) ? rem.name.trim() : (base.name || loc.name || ""),
-        desc: (typeof rem.desc === "string") ? rem.desc : (base.desc ?? loc.desc ?? ""),
-        price: (typeof rem.price === "number" && !Number.isNaN(rem.price)) ? rem.price : (base.price ?? loc.price ?? 0),
+        ...(id === "special" && preferLocalSpecial ? loc : {}),
+        name: (typeof sourceForText.name === "string" && sourceForText.name.trim()) ? sourceForText.name.trim() : (base.name || loc.name || ""),
+        desc: (typeof sourceForText.desc === "string") ? sourceForText.desc : (base.desc ?? loc.desc ?? ""),
+        price: (typeof sourceForText.price === "number" && !Number.isNaN(sourceForText.price)) ? sourceForText.price : (base.price ?? loc.price ?? 0),
         allowedExtras: Array.isArray(rem.allowedExtras) ? rem.allowedExtras : (base.allowedExtras || []),
         activeByTruck
       };
@@ -675,10 +685,13 @@
 
   function applyRemotePublicState(remote) {
     const { orders: _o, ...clean } = remote || {};
-    const mergedMenu = mergeMenuPreservingAvailability(clean.menu);
+    const remoteTs = Number(clean.specialUpdatedAt || 0);
+    const localTs = Number(state.specialUpdatedAt || 0);
+    const mergedMenu = mergeMenuPreservingAvailability(clean.menu, clean);
     state = {
       ...state,
       ...clean,
+      specialUpdatedAt: Math.max(remoteTs, localTs),
       pausedByTruck: (clean.pausedByTruck && typeof clean.pausedByTruck === "object") ? clean.pausedByTruck : state.pausedByTruck,
       features: { ...state.features, ...(clean.features || {}) },
       menu: mergedMenu,
@@ -782,10 +795,13 @@
   document.getElementById("btnSaveSpecial").onclick = async () => {
     const sp = state.menu.find(m => m.id === "special");
     if (!sp) return;
+    const nowTs = Date.now();
     sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
     const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
     if (!Number.isNaN(p) && p >= 0) sp.price = p;
     sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
+    sp.updatedAt = nowTs;
+    state.specialUpdatedAt = nowTs;
     renderMenu();
     await syncToFirebase();
     alert("Wochenspecial gespeichert.");
@@ -840,6 +856,9 @@
 
   function showSection(id) {
     ["viewShop", "viewKitchen", "viewAdmin"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+    document.getElementById("navShop")?.classList.toggle("active", id === "viewShop");
+    document.getElementById("navKitchen")?.classList.toggle("active", id === "viewKitchen");
+    document.getElementById("navAdmin")?.classList.toggle("active", id === "viewAdmin");
     if (id === "viewAdmin") renderAdmin();
   }
   document.getElementById("navShop").onclick = () => showSection("viewShop");
