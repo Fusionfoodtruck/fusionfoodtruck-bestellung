@@ -152,7 +152,15 @@
       background: transparent;
     }
     .burger-cell:nth-child(3n) { border-right: none; }
-    .burger-cell.is-special { background: rgba(245, 183, 0, 0.16); }
+    .burger-cell.is-special {
+  background: rgba(17, 20, 15, 0.14);
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px rgba(245, 183, 0, 0.75);
+}
+.burger-cell.is-special .cell-name::before {
+  content: "★ ";
+  color: var(--accent);
+  -webkit-text-stroke: 1px var(--ink);
+}
     .burger-cell.sold-out { opacity: 0.5; }
     .soldout-stamp {
       position: absolute;
