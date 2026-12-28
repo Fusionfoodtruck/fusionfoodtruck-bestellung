@@ -169,16 +169,12 @@
 .burger-cell.is-special .price-line {
   color: #f4f6f0;
 }
-.special-badge {
-  display: inline-block;
-  margin-bottom: 5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--ink);
+.special-subtitle {
+  margin: 2px 0 4px;
   font-family: "Anton", sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  font-size: 1.08rem;
+  letter-spacing: 0.03em;
+  color: #f4f6f0;
   text-transform: uppercase;
 }
     .burger-cell.sold-out { opacity: 0.5; }
@@ -658,11 +654,13 @@
               var article = document.createElement("article");
               article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (allSoldOut ? " sold-out" : "");
             article.innerHTML =
-  (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
-  '<div class="cell-top"><div>' +
-  (isSpecial ? '<div class="special-badge">Wochenspecial</div>' : "") +
-  '<h2 class="cell-name">' + esc(titleText) + '</h2><ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
-  '<div class="price-block">' + priceHtml + "</div>";
+                (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
+                '<div class="cell-top"><div>' +
+                (isSpecial
+                  ? '<h2 class="cell-name">Wochenspecial</h2><div class="special-subtitle">' + esc(titleText) + '</div>'
+                  : '<h2 class="cell-name">' + esc(titleText) + '</h2>') +
+                '<ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
+                '<div class="price-block">' + priceHtml + "</div>";
               var thumbSlot = article.querySelector(".thumb-circle");
               var media = PRODUCT_IMAGES[itemId];
               var localUrl = localPreviewUrls[itemId];
