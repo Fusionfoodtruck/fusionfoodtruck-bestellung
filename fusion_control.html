@@ -237,9 +237,6 @@
     .quote-sum-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 900; color: var(--ral-6018); padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-dark); }
     .saved-quote-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-base); border: 1px solid var(--border-dark); }
 
-    .special-preview { border-radius: 18px; padding: 22px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #1b2218 0%, var(--bg-card) 55%, var(--bg-base) 100%); border: 1px solid rgba(87, 166, 57, 0.55); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45); }
-    .price-pill { font-size: 22px; font-weight: 900; color: #fff; background: rgba(18, 18, 18, 0.85); padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(87, 166, 57, 0.45); }
-
     .mobile-menu-btn { display: none; padding: 8px; border-radius: 10px; background: var(--bg-base); border: 1px solid var(--border-dark); color: #E5E7EB; cursor: pointer; }
     .mobile-nav { display: none; position: fixed; inset: auto 0 0 0; z-index: 40; height: 64px; background: rgba(30, 30, 30, 0.97); backdrop-filter: blur(8px); border-top: 1px solid var(--border-dark); grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .mobile-nav-btn { background: transparent; border: none; color: var(--text-muted); font-size: 10px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -307,7 +304,6 @@
       .pdf-empty { font-size: 6.8pt; color: #9CA3AF !important; font-style: italic; }
       .pdf-footer { display: flex; justify-content: space-between; border-top: 2.5px solid #57A639 !important; padding-top: 6px; font-size: 7.5pt; color: #4B5563 !important; }
 
-      .quote-pdf-sender { font-size: 7.8pt; color: #4B5563 !important; border-bottom: 1px solid #D1D5DB; padding-bottom: 5px; margin-bottom: 2px; }
       .quote-pdf-box { padding: 14px 2px; display: flex; flex-direction: column; gap: 12px; }
       .quote-pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       .quote-pdf-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px 12px; background: #F9FAFB !important; font-size: 9pt; }
@@ -327,7 +323,7 @@
   <div id="resetModal" class="hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head"><div class="modal-warn">!</div><div><h3 class="modal-title">Lokale Daten zurücksetzen?</h3><p class="modal-sub">Schlüssel: <code>fusion_control_v6_data</code></p></div></div>
-      <p class="modal-text">Alle gespeicherten Standorte, Dienstpläne, Wochenspecials, Catering-Angebote, Logos und Links in diesem Browser werden auf die Standardwerte zurückgesetzt.</p>
+      <p class="modal-text">Alle gespeicherten Standorte, Dienstpläne, Catering-Angebote, Logos und Links in diesem Browser werden auf die Standardwerte zurückgesetzt.</p>
       <div class="modal-actions">
         <button type="button" id="cancelResetBtn" class="btn btn-secondary btn-sm">Abbrechen</button>
         <button type="button" id="confirmResetBtn" class="btn btn-danger btn-sm">Endgültig zurücksetzen</button>
@@ -361,7 +357,6 @@
           <button type="button" data-tab="standorte" class="nav-btn"><span>Standorte (2 Wochen)</span></button>
           <button type="button" data-tab="dienstplan" class="nav-btn"><span>Dienstplan</span></button>
           <button type="button" data-tab="speisekarte" class="nav-btn"><span>Speisekarte &amp; Monitore</span><span class="nav-pill live">Live</span></button>
-          <button type="button" data-tab="special" class="nav-btn"><span>Wochenspecial</span></button>
           <button type="button" data-tab="catering" class="nav-btn"><span>Catering-Angebote</span></button>
           <button type="button" data-tab="anbindung" class="nav-btn"><span>Anbindung &amp; Tools</span></button>
         </nav>
@@ -392,7 +387,7 @@
               <div class="card stack-sm"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;"><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Foodtruck 2</div><h3 style="margin:2px 0 0;font-size:18px;color:#fff;">Renault Master</h3></div><span id="dashT2Time" class="nav-pill">--</span></div><div id="dashT2Loc" style="font-size:15px;font-weight:700;color:#fff;">--</div><div style="font-size:13px;color:var(--text-muted);">Team: <strong id="dashT2Team" style="color:#E5E7EB;">--</strong></div><div id="dashT2Note" style="font-size:12px;color:var(--text-dim);"></div></div>
             </div>
             <div class="grid-3">
-              <div class="card col-span-2" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Aktives Wochenspecial</span><span id="dashSpecialStatus" class="nav-pill live">Aktiv</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><h3 id="dashSpecialName" style="margin:0;font-size:20px;color:#fff;">--</h3><span id="dashSpecialPrice" style="font-size:20px;font-weight:900;color:var(--ral-6018);">--</span></div><p id="dashSpecialDesc" style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">--</p></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-dark);"><span id="dashSpecialCat" style="font-size:12px;color:var(--text-dim);">Kategorie: --</span><button type="button" data-goto-tab="special" class="btn btn-secondary btn-sm">Special bearbeiten →</button></div></div>
+              <div class="card col-span-2" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ral-6018);">Aktives Wochenspecial</span><span id="dashSpecialStatus" class="nav-pill live">Aktiv</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><h3 id="dashSpecialName" style="margin:0;font-size:20px;color:#fff;">--</h3><span id="dashSpecialPrice" style="font-size:20px;font-weight:900;color:var(--ral-6018);">--</span></div><p id="dashSpecialDesc" style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">--</p></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-dark);"><span id="dashSpecialCat" style="font-size:12px;color:var(--text-dim);">Pflege in Bestell-App (Admin &amp; QR)</span><button type="button" data-open-link="leitstandUrl" data-link-label="Bestell-Leitstand" class="btn btn-secondary btn-sm">Bestell-App öffnen →</button></div></div>
               <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Vorbereitungsküche (Heute)</div><h3 id="dashPrepTeam" style="margin:8px 0 4px;font-size:17px;color:#fff;">--</h3><p id="dashPrepNote" style="margin:0;font-size:13px;color:var(--text-muted);">--</p></div><div style="padding-top:10px;border-top:1px solid var(--border-dark);"><button type="button" data-goto-tab="dienstplan" class="btn btn-secondary btn-sm">Zur Wochenplanung →</button></div></div>
             </div>
             <div class="grid-2">
@@ -412,7 +407,7 @@
           </section>
 
           <section id="view-speisekarte" class="tab-view hidden fade-in stack-lg">
-            <div class="page-head"><div><h2 class="page-title">Speisekarte &amp; Truck-Monitore (nur Ausverkauft)</h2><p class="page-sub">Hier schaltest du Artikel inkl. Getränke getrennt für Truck 1 &amp; Truck 2 ausverkauft. Preise, Namen &amp; Zutaten werden nur im Admin-Bereich der Bestell-App bearbeitet.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button><button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button></div></div>
+            <div class="page-head"><div><h2 class="page-title">Speisekarte &amp; Truck-Monitore (nur Ausverkauft)</h2><p class="page-sub">Hier schaltest du Artikel inkl. Getränke getrennt für Truck 1 &amp; Truck 2 ausverkauft. Preise, Namen &amp; Wochenspecial werden nur im Admin-Bereich der Bestell-App bearbeitet.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;"><button type="button" id="btnPullFirebaseMenu" class="btn btn-secondary btn-sm">Aus Firebase laden</button><button type="button" id="btnSaveMenuToFirebase" class="btn btn-primary btn-sm">In Firebase veröffentlichen</button></div></div>
             <div class="card stack-md">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -434,23 +429,6 @@
               </div>
             </div>
             <div id="masterMenuContainer" class="stack-md"></div>
-          </section>
-
-          <section id="view-special" class="tab-view hidden fade-in stack-lg">
-            <div class="page-head"><div><h2 class="page-title">Wochenspecial verwalten</h2><p class="page-sub">Pflege dein aktuelles Special.</p></div><div class="week-switcher"><button type="button" id="specBtnCurrent" class="week-btn active">Diese Woche</button><button type="button" id="specBtnNext" class="week-btn">Nächste Woche</button></div></div>
-            <div class="grid-5">
-              <form id="specialForm" class="card col-span-3 stack-md">
-                <div class="grid-2"><div class="col-span-2"><label class="label" for="spName">Name des Specials</label><input id="spName" type="text" required class="input" /></div><div><label class="label" for="spCategory">Kategorie</label><select id="spCategory" class="select"><option value="Burger">Burger</option><option value="Beilage">Beilage</option><option value="Dessert">Dessert</option></select></div><div><label class="label" for="spPrice">Verkaufspreis (€)</label><input id="spPrice" type="text" required class="input" /></div></div>
-                <div><label class="label" for="spDesc">Beschreibung</label><textarea id="spDesc" rows="3" class="textarea"></textarea></div>
-                <div class="grid-2"><div><label class="label" for="spStatus">Status</label><select id="spStatus" class="select"><option value="Aktiv">Aktiv</option><option value="Geplant">Geplant</option><option value="Entwurf">Entwurf</option></select></div><div><label class="label" for="spNote">Einkaufs- / Prep-Notiz</label><input id="spNote" type="text" class="input" /></div></div>
-                <div><button type="submit" class="btn btn-primary">Special speichern</button></div>
-              </form>
-              <div class="col-span-2 stack-sm">
-                <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--text-muted);padding-left:4px;">Live-Vorschau</div>
-                <div class="special-preview"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="btn-primary btn-sm" style="border-radius:9999px;padding:4px 10px;font-size:11px;text-transform:uppercase;">Wochenspecial</span><span id="prevStatus" style="font-size:12px;font-weight:700;color:var(--ral-6018);">Aktiv</span></div><div id="prevCategory" style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);font-weight:700;">Burger</div><h3 id="prevName" style="margin:4px 0 10px;font-size:24px;font-weight:900;color:#fff;">--</h3><p id="prevDesc" style="margin:0;font-size:13px;color:#D1D5DB;line-height:1.5;">--</p></div><div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;margin-top:20px;border-top:1px solid rgba(255,255,255,0.12);"><div style="display:flex;align-items:center;gap:10px;"><div id="specialLogoSlot" class="brand-logo-slot sm"></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Fusion Food Truck GbR</div><div style="font-size:12px;font-weight:700;color:var(--ral-6018);">Best Burger in Town</div></div></div><div id="prevPrice" class="price-pill">--</div></div></div>
-                <div class="storage-box"><strong style="display:inline;color:#E5E7EB;">Interne Prep-Notiz:</strong> <span id="prevNote">--</span></div>
-              </div>
-            </div>
           </section>
 
           <section id="view-catering" class="tab-view hidden fade-in stack-lg">
@@ -564,7 +542,7 @@
                 <div style="padding-top:12px;border-top:1px solid var(--border-dark);" class="stack-sm"><label class="label" for="logoFileInput">Eigenes Firmenlogo (PNG, JPG oder SVG)</label><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><div id="toolsLogoSlot" class="brand-logo-slot lg"></div><input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input input-sm" style="flex:1;min-width:220px;" /><button type="button" id="resetLogoBtn" class="btn btn-secondary btn-sm">Standard-Logo</button></div></div>
                 <div><button type="submit" class="btn btn-primary">Links speichern</button></div>
               </form>
-              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> wird nur <strong>Ausverkauft / Verfügbar</strong> nach <code>appState.json</code> veröffentlicht.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.6 (Ausverkauft inkl. Getränke)</div></div>
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;"><div><h3 style="margin:0 0 8px;font-size:16px;color:#fff;">Zentrale Hauptkarte</h3><p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Im Tab <strong style="color:#E5E7EB;">Speisekarte &amp; Monitore</strong> wird nur <strong>Ausverkauft / Verfügbar</strong> nach <code>appState.json</code> veröffentlicht.</p></div><div style="padding-top:12px;border-top:1px solid var(--border-dark);font-size:12px;color:var(--text-dim);">Status: Version 1.7 (ohne Wochenspecial-Tab)</div></div>
             </div>
           </section>
 
@@ -662,7 +640,7 @@
         };
       }
 
-      let activeTab = 'dashboard', selectedLocOffset = 0, selectedShiftOffset = 0, selectedSpecialSlot = 'current', menuFilter = 'ALL', menuSearch = '', toastTimer = null, remoteAppState = null, appState = createDefaultState();
+      let activeTab = 'dashboard', selectedLocOffset = 0, selectedShiftOffset = 0, menuFilter = 'ALL', menuSearch = '', toastTimer = null, remoteAppState = null, appState = createDefaultState();
       const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
       const formatEur = v => `${Number(v || 0).toFixed(2).replace('.', ',')} €`;
       const getDefaultLocationTime = (day, area, locName) => { const l=(locName||'').toLowerCase(); if(!locName||l.includes('zuhause')||l.includes('vorbereitung'))return '—'; if(day==='Donnerstag'&&area==='t1'&&l.includes('heidenheim'))return '11:00 - 13:00 Uhr'; return '11:00 - 19:00 Uhr'; };
@@ -721,7 +699,7 @@
       function showToast(msg) { const el=document.getElementById('toast'),txt=document.getElementById('toastText'); if(!el||!txt)return; txt.textContent=msg; el.classList.remove('hidden'); el.classList.add('flex'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.classList.add('hidden');el.classList.remove('flex');},2400); }
       function setCloudBadge(isLive, text) { const dot=document.getElementById('cloudSyncDot'),lbl=document.getElementById('cloudSyncText'); if(dot)dot.style.background=isLive?'#34D399':'#FBBF24'; if(lbl)lbl.textContent=text; }
       function getFusionLogoHtml() { const c=(appState.customLogoDataUrl||'').trim(); return (c&&(c.startsWith('data:image/')||c.startsWith('https://')||c.startsWith('http://')))?`<img src="${escapeHtml(c)}" alt="Fusion Food Truck Logo" />`:DEFAULT_LOGO_SVG; }
-      function renderLogoSlots() { const h=getFusionLogoHtml(); ['headerLogoSlot','sidebarLogoSlot','specialLogoSlot','toolsLogoSlot'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=h;}); }
+      function renderLogoSlots() { const h=getFusionLogoHtml(); ['headerLogoSlot','sidebarLogoSlot','toolsLogoSlot'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=h;}); }
 
       const getMondayOfWeek = off => { const n=new Date(),d=n.getDay(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d===0?-6:1-d)+off*7);m.setHours(0,0,0,0);return m; };
       const getIsoWeekInfo = date => { const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())),dn=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-dn);const ys=new Date(Date.UTC(d.getUTCFullYear(),0,1));return{kw:Math.ceil((((d-ys)/86400000)+1)/7),year:d.getUTCFullYear()}; };
@@ -749,7 +727,6 @@
         else if(activeTab==='standorte')renderLocations();
         else if(activeTab==='dienstplan')renderShifts();
         else if(activeTab==='speisekarte')renderMasterMenu();
-        else if(activeTab==='special')renderSpecialForm();
         else if(activeTab==='catering')renderCateringView();
         else if(activeTab==='anbindung')renderLinksForm();
       }
@@ -924,7 +901,7 @@
         document.getElementById('dashT1Loc').textContent=getEffectiveLocationName(ld.t1); document.getElementById('dashT1Time').textContent=ld.t1.time||'—'; document.getElementById('dashT1Note').textContent=ld.t1.note||''; document.getElementById('dashT1Team').textContent=normalizeShiftEntries(sd.t1).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Nicht besetzt';
         document.getElementById('dashT2Loc').textContent=getEffectiveLocationName(ld.t2); document.getElementById('dashT2Time').textContent=ld.t2.time||'—'; document.getElementById('dashT2Note').textContent=ld.t2.note||''; document.getElementById('dashT2Team').textContent=normalizeShiftEntries(sd.t2).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Nicht besetzt';
         document.getElementById('dashPrepTeam').textContent=normalizeShiftEntries(sd.prep).map(e=>`${e.name} (${e.time||'ohne Zeit'})`).join(', ')||'Keine Besetzung'; document.getElementById('dashPrepNote').textContent=sd.note||'Keine Notiz für heute.';
-        const sp=appState.specials.current; document.getElementById('dashSpecialName').textContent=sp.name||'--'; document.getElementById('dashSpecialPrice').textContent=sp.price||'--'; document.getElementById('dashSpecialDesc').textContent=sp.desc||'--'; document.getElementById('dashSpecialStatus').textContent=sp.status||'Aktiv'; document.getElementById('dashSpecialCat').textContent=`Kategorie: ${sp.category||'Burger'}`;
+        const sp=appState.specials.current; document.getElementById('dashSpecialName').textContent=sp.name||'--'; document.getElementById('dashSpecialPrice').textContent=sp.price||'--'; document.getElementById('dashSpecialDesc').textContent=sp.desc||'--'; document.getElementById('dashSpecialStatus').textContent=sp.status||'Aktiv';
       }
       const renderWeekSwitcherHtml = off => [0,1].map(o=>{const i=getWeekDateRange(o);return `<button type="button" data-week-offset="${o}" class="week-btn ${off===o?'active':''}">KW ${i.kw} (${i.rangeText.split(' – ')[0]})</button>`;}).join('');
       function renderLocationSelectHtml(wk,day,area,locObj){const cur=locObj.loc||'Vorbereitung / Zuhause';const opts=(LOCATION_OPTIONS.includes(cur)?LOCATION_OPTIONS:[...LOCATION_OPTIONS,cur]).map(o=>`<option value="${escapeHtml(o)}" ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('');const custom=cur==='Catering / Event'?`<input type="text" data-loc-custom="${wk}|${day}|${area}" value="${escapeHtml(locObj.customLoc||'')}" placeholder="Event-/Catering-Name..." class="input input-sm" style="margin-top:6px;border-color:rgba(87,166,57,0.6);" />`:'';return `<select data-loc-select="${wk}|${day}|${area}" class="select select-sm">${opts}</select>${custom}`;}
@@ -1015,7 +992,6 @@
         if (!pin) { showToast('Bitte Team-PIN eintragen'); return; }
         try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
 
-        // Wichtig: Preise, Namen, Zutaten & Extras vom letzten Firebase-Stand beibehalten – nur Ausverkauft (activeByTruck) aktualisieren!
         const remoteMap = new Map((Array.isArray(remoteAppState?.menu) ? remoteAppState.menu : []).map(m => [m.id, m]));
         const mergedMenu = (appState.menu || []).map(item => {
           const rem = remoteMap.get(item.id) || {};
@@ -1051,8 +1027,6 @@
         }
       }
 
-      function renderSpecialForm(){const sp=appState.specials[selectedSpecialSlot];document.getElementById('specBtnCurrent').className=`week-btn ${selectedSpecialSlot==='current'?'active':''}`;document.getElementById('specBtnNext').className=`week-btn ${selectedSpecialSlot==='next'?'active':''}`;['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach((id,i)=>{const keys=['name','category','price','desc','status','note'];document.getElementById(id).value=sp[keys[i]]||'';});updateSpecialPreview();}
-      const updateSpecialPreview=()=>{document.getElementById('prevName').textContent=document.getElementById('spName').value||'Name des Specials';document.getElementById('prevCategory').textContent=document.getElementById('spCategory').value||'Burger';document.getElementById('prevPrice').textContent=document.getElementById('spPrice').value||'— €';document.getElementById('prevDesc').textContent=document.getElementById('spDesc').value||'Beschreibung erscheint hier in Echtzeit.';document.getElementById('prevStatus').textContent=document.getElementById('spStatus').value||'Entwurf';document.getElementById('prevNote').textContent=document.getElementById('spNote').value||'Keine Notiz hinterlegt.';};
       const renderLinksForm=()=>{document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;renderLogoSlots();};
       function openConfiguredLink(key,label){const u=(appState.links[key]||'').trim();if(!u){switchTab('anbindung');showToast(`Bitte zuerst die ${label}-URL hinterlegen`);return;}window.open(u,'_blank','noopener,noreferrer');}
 
@@ -1135,10 +1109,6 @@
         document.getElementById('resetDefaultLocBtn')?.addEventListener('click',()=>{const k=ensureWeekExists(selectedLocOffset);appState.locations[k]=buildDefaultLocationsWeek();saveState(false);renderLocations();});
         document.getElementById('printLocBtn')?.addEventListener('click',printLocationPlan);
         document.getElementById('printShiftBtn')?.addEventListener('click',printWeeklyPlan);
-        document.getElementById('specBtnCurrent')?.addEventListener('click',()=>{selectedSpecialSlot='current';renderSpecialForm();});
-        document.getElementById('specBtnNext')?.addEventListener('click',()=>{selectedSpecialSlot='next';renderSpecialForm();});
-        ['spName','spCategory','spPrice','spDesc','spStatus','spNote'].forEach(id=>document.getElementById(id)?.addEventListener('input',updateSpecialPreview));
-        document.getElementById('specialForm')?.addEventListener('submit',e=>{e.preventDefault();appState.specials[selectedSpecialSlot]={name:document.getElementById('spName').value.trim(),category:document.getElementById('spCategory').value,price:document.getElementById('spPrice').value.trim(),desc:document.getElementById('spDesc').value.trim(),status:document.getElementById('spStatus').value,note:document.getElementById('spNote').value.trim()};saveState(false);updateSpecialPreview();});
         document.getElementById('linksForm')?.addEventListener('submit',e=>{e.preventDefault();appState.links.leitstandUrl=document.getElementById('inputLeitstandUrl').value.trim();appState.links.kundenUrl=document.getElementById('inputKundenUrl').value.trim();appState.links.websiteUrl=document.getElementById('inputWebsiteUrl').value.trim();appState.links.firebaseUrl=document.getElementById('inputFirebaseUrl').value.trim()||DEFAULT_LINKS.firebaseUrl;saveState(false);renderMasterMenu();});
       }
 
