@@ -102,4 +102,659 @@
       font-family: "Anton", sans-serif;
       font-size: 1.5rem;
     }
-    .logo-badge img { width: 100%;
+    .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .board-title-wrap { text-align: center; }
+    .board-title {
+      margin: 0;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: clamp(2.2rem, 5.4vw, 4rem);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .board-sub {
+      margin-top: 6px;
+      font-size: clamp(0.78rem, 1.5vw, 1.02rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .truck-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #d9f99d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .burger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 8px;
+      border-bottom: 3px dashed var(--ink);
+    }
+    .burger-cell {
+      padding: 10px 11px;
+      border-right: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: transparent;
+    }
+    .burger-cell:nth-child(3n) { border-right: none; }
+    .burger-cell.is-special { background: rgba(245, 183, 0, 0.16); }
+    .burger-cell.sold-out { opacity: 0.5; }
+    .soldout-stamp {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      transform: rotate(3deg);
+    }
+    .cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cell-name {
+      margin: 0;
+      font-family: "Anton", sans-serif;
+      font-size: 1.38rem;
+      letter-spacing: 0.02em;
+      line-height: 1.03;
+    }
+    .cell-bullets {
+      margin: 4px 0 0;
+      padding-left: 15px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.24;
+    }
+    .thumb-circle {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 2px var(--board-green-dark), 0 8px 18px rgba(0, 0, 0, 0.38);
+      background: radial-gradient(circle at 35% 30%, #242921, #090b08 78%);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .thumb-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.32);
+      transform-origin: center 46%;
+      display: block;
+    }
+    .thumb-circle.is-bowl img {
+      transform: scale(1.24);
+      transform-origin: center center;
+    }
+    .price-block {
+      border-top: 2px solid rgba(17, 20, 15, 0.35);
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.24rem;
+      line-height: 1.08;
+    }
+    .price-line.is-double {
+      font-size: 1.08rem;
+      color: #1a1f16;
+    }
+    .price-line.is-soldout {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+    .price-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .menu-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      background: rgba(17, 20, 15, 0.09);
+    }
+    .menu-script {
+      font-family: "Anton", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      transform: rotate(-4deg);
+    }
+    .menu-plus {
+      background: var(--accent);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.4rem;
+      white-space: nowrap;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .bottom-box {
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bottom-box h3 {
+      margin: 0 0 6px;
+      font-family: "Anton", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      border-bottom: 1px dotted rgba(17, 20, 15, 0.35);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row.sold-out { opacity: 0.45; text-decoration: line-through; }
+
+    .board-footer {
+      margin-top: 14px;
+      background: var(--ink);
+      color: var(--board-green);
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .board-footer strong {
+      display: block;
+      font-family: "Anton", sans-serif;
+      font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+      letter-spacing: 0.04em;
+    }
+    .board-footer span {
+      display: block;
+      color: #e5e7eb;
+      font-size: 0.72rem;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 820px) {
+      .burger-grid { grid-template-columns: 1fr 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .burger-grid { grid-template-columns: 1fr; }
+      .board-header { grid-template-columns: 58px 1fr 58px; }
+      .logo-badge { width: 58px; height: 58px; }
+      .thumb-circle { width: 100px; height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ctrl-bar" id="ctrlBar">
+    <div class="ctrl-group">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">Verbinde mit Firebase…</span>
+      <button type="button" id="btnT1" class="active">Truck 1</button>
+      <button type="button" id="btnT2">Truck 2</button>
+    </div>
+    <div class="ctrl-group">
+      <label class="btn-file" title="Produktbilder lokal in diesem Tab testen">
+        Bilder lokal testen
+        <input type="file" id="localImagesInput" accept="image/*" multiple hidden />
+      </label>
+      <button type="button" id="btnClearLocalImages">Lokal leeren</button>
+      <button type="button" id="btnRefresh">Jetzt sync</button>
+      <button type="button" id="btnHideBar">Leiste ausblenden (H)</button>
+    </div>
+  </div>
+  <script>
+    if (/[?&]clean=1(?:&|$)/.test(window.location.search)) {
+      document.body.className = (document.body.className ? document.body.className + " " : "") + "is-clean";
+    }
+  </script>
+
+  <div class="board-frame" id="boardFrame">
+    <header class="board-header">
+      <div class="logo-badge" data-logo-slot>FFT</div>
+      <div class="board-title-wrap">
+        <h1 class="board-title">FESTES UND FLÜSSIGES</h1>
+        <div class="board-sub">Alle Burger mit Rinderpatty werden gesmashed</div>
+        <div class="truck-pill" id="truckBadge">Foodtruck 1 · Live-Karte</div>
+      </div>
+      <div class="logo-badge" data-logo-slot>FFT</div>
+    </header>
+
+    <section class="burger-grid" id="burgerGrid"></section>
+
+    <section class="menu-banner">
+      <div class="menu-script">Menü</div>
+      <div style="font-weight:800;font-size:0.9rem;text-transform:uppercase;">
+        Burger + Pommes + Getränk (0,5 l) — frisch für dich zusammengestellt
+      </div>
+      <div class="menu-plus">+ 5,00 €</div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="bottom-box">
+        <h3>Soßen &amp; Extras</h3>
+        <div id="saucesAndExtrasList"></div>
+      </div>
+      <div class="bottom-box">
+        <h3>Getränke</h3>
+        <div id="drinksList"></div>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <strong>GERNE KÖNNT IHR UNS AUCH FÜR PRIVATE FEIERN ODER EVENTS BUCHEN</strong>
+      <span>Alle unsere Produkte können Allergene und Zusatzstoffe enthalten · Live-Sync über FusionFoodTruck</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
+      var DEFAULT_LOGO = "./Logo_PNG.jpg";
+      var CACHE_KEY = "fft_monitor_state_v3";
+
+      var PRODUCT_IMAGES = {
+        "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "3": { candidates: ["./images/geschmolzener-bulle.jpg", "./Geschmolzener Bulle.jpg"], bowl: false },
+        "5": { candidates: ["./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
+        "7": { candidates: ["./images/quietschender-bock.jpg", "./Quitwchender Bock.jpg"], bowl: false },
+        "8": { candidates: ["./images/chicken-burger.jpg", "./Chicken Burger.jpg"], bowl: false },
+        "9": { candidates: ["./images/chicken-fingers.jpg", "./Chicken Fingers.jpg"], bowl: true },
+        "11": { candidates: ["./images/coleslaw.jpg", "./Coleslaw.jpg"], bowl: true },
+        "12": { candidates: ["./images/pommes.jpg", "./Pommes.jpg"], bowl: true },
+        "13": { candidates: ["./images/chilli-cheese-fries.jpg", "./Chilli Cheese Fries.jpg"], bowl: true },
+        "15": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "17": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
+        "tripple-cheese": { candidates: ["./images/tripple-cheese.jpg", "./images/smash-burger.jpg"], bowl: false },
+        "side-salat": { candidates: ["./images/salat.jpg", "./Salat.jpg"], bowl: true }
+      };
+
+      var DOUBLE_PAIR_MAP = {
+        "1": { doubleId: "2", label: "Smash Burger", doubleLabel: "Double" },
+        "3": { doubleId: "4", label: "Geschmolzener Bulle", doubleLabel: "Double" },
+        "5": { doubleId: "6", label: "Bacon Beast Burger", doubleLabel: "Double" },
+        "tripple-cheese": { doubleId: "tripple-cheese-double", label: "Tripple-Cheese-Burger", doubleLabel: "Double" },
+        "15": { doubleId: "16", label: "Kids Hamburger", doubleLabel: "Double" },
+        "17": { doubleId: "18", label: "Kids Cheeseburger", doubleLabel: "Double" }
+      };
+
+      var SKIP_STANDALONE_IDS = {
+        "2": true,
+        "4": true,
+        "6": true,
+        "16": true,
+        "18": true,
+        "tripple-cheese-double": true
+      };
+
+      var localPreviewUrls = {};
+      var latestAppState = {};
+
+      function getQueryParam(name) {
+        var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search || "");
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+      }
+
+      var activeTruck = getQueryParam("truck") === "2" ? "Truck 2" : "Truck 1";
+      var isClean = getQueryParam("clean") === "1";
+      if (isClean) {
+        document.body.className = (document.body.className ? document.body.className + " " : "") + "is-clean";
+        var barEl = document.getElementById("ctrlBar");
+        if (barEl) barEl.className += " hidden-bar";
+      }
+
+      var BOARD_CATS = {
+        "Wochenspecial": true,
+        "Burger": true,
+        "Kids Burger": true,
+        "Beilagen": true
+      };
+
+      var EXTRA_PRICES_BOARD = [
+        { name: "Tasty Soße (Cocktail)", price: 1.50, matchId: "sauce-1" },
+        { name: "Secret Soße (Rauchig)", price: 1.50, matchId: "sauce-2" },
+        { name: "Schmanddip", price: 1.50, matchId: "sauce-3" },
+        { name: "Jalapenos", price: 0.50 },
+        { name: "Cheddar", price: 0.80 },
+        { name: "Bacon", price: 1.00 },
+        { name: "Halloumi (Extra)", price: 3.50 },
+        { name: "Chickenpatty (Extra)", price: 4.00 },
+        { name: "Rinderpatty ca. 150 g (Extra)", price: 5.50 }
+      ];
+
+      var DRINK_BOARD_ROWS = [
+        { id: "drink-1", label: "Afri Cola 0,5 l", fallback: 2.50 },
+        { id: "drink-2", label: "Afri Cola Zero 0,5 l", fallback: 2.50 },
+        { id: "drink-3", label: "Paulaner Spezi 0,5 l", fallback: 2.50 },
+        { id: "drink-spezi-zero", label: "Paulaner Spezi Zero 0,5 l", matchId: "drink-3", fallback: 2.50 },
+        { id: "drink-4", label: "Bluna 0,5 l", fallback: 2.50 },
+        { id: "drink-5", label: "Apfelschorle 0,5 l", fallback: 2.50 },
+        { id: "drink-6", label: "Wasser still / medium 0,5 l", fallback: 2.00 }
+      ];
+
+      function toMenuArray(rawMenu) {
+        if (!rawMenu) return [];
+        if (rawMenu instanceof Array) return rawMenu;
+        if (typeof rawMenu === "object") {
+          var arr = [];
+          for (var k in rawMenu) {
+            if (Object.prototype.hasOwnProperty.call(rawMenu, k) && rawMenu[k]) {
+              arr.push(rawMenu[k]);
+            }
+          }
+          return arr;
+        }
+        return [];
+      }
+
+      function findMenuItem(menu, id) {
+        for (var i = 0; i < menu.length; i++) {
+          if (menu[i] && String(menu[i].id) === String(id)) return menu[i];
+        }
+        return null;
+      }
+
+      function fmtEur(v) {
+        return Number(v || 0).toFixed(2).replace(".", ",") + " €";
+      }
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+      function isActive(item, truck) {
+        if (!item) return true;
+        if (item.activeByTruck && typeof item.activeByTruck === "object") {
+          return item.activeByTruck[truck] !== false;
+        }
+        return item.active !== false;
+      }
+
+      function attachImageFallback(img, candidates, tag) {
+        var idx = 0;
+        function tryNext() {
+          if (idx < candidates.length) {
+            img.src = candidates[idx++];
+          } else {
+            var slot = img.parentNode;
+            if (slot) slot.innerHTML = esc(tag);
+          }
+        }
+        img.onerror = tryNext;
+        tryNext();
+      }
+
+      function renderLogo() {
+        var slots = document.querySelectorAll("[data-logo-slot]");
+        for (var i = 0; i < slots.length; i++) {
+          slots[i].innerHTML = "";
+          var img = document.createElement("img");
+          img.alt = "FusionFoodTruck Logo";
+          attachImageFallback(img, [DEFAULT_LOGO], "FFT");
+          slots[i].appendChild(img);
+        }
+      }
+
+      function showDebugBox(msg) {
+        var grid = document.getElementById("burgerGrid");
+        if (!grid) return;
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:16px;background:#11140f;color:#f5b700;font-weight:800;">Monitor-Hinweis: ' + esc(msg) + "</div>";
+      }
+
+      function renderBoard(appState, statusNote) {
+        try {
+          latestAppState = appState || {};
+          var menu = toMenuArray(latestAppState.menu);
+          renderLogo();
+
+          var btnT1 = document.getElementById("btnT1");
+          var btnT2 = document.getElementById("btnT2");
+          if (btnT1) btnT1.className = activeTruck === "Truck 1" ? "active" : "";
+          if (btnT2) btnT2.className = activeTruck === "Truck 2" ? "active" : "";
+
+          var badge = document.getElementById("truckBadge");
+          if (badge) {
+            badge.innerHTML = (activeTruck === "Truck 1" ? "Foodtruck 1 · Mercedes Sprinter" : "Foodtruck 2 · Renault Master") + " · Live-Karte";
+          }
+
+          var items = [];
+          for (var i = 0; i < menu.length; i++) {
+            var m = menu[i];
+            if (!m || !BOARD_CATS[m.category]) continue;
+            if (SKIP_STANDALONE_IDS[String(m.id)]) continue;
+            items.push(m);
+          }
+          items.sort(function (a, b) {
+            return (a.sortOrder == null ? 999 : a.sortOrder) - (b.sortOrder == null ? 999 : b.sortOrder);
+          });
+
+          var grid = document.getElementById("burgerGrid");
+          grid.innerHTML = "";
+
+          if (!items.length) {
+            showDebugBox(statusNote || "Keine Burger/Beilagen in appState.menu gefunden.");
+          } else {
+            for (var j = 0; j < items.length; j++) {
+              var item = items[j];
+              var itemId = String(item.id || "");
+              var pair = DOUBLE_PAIR_MAP[itemId];
+              var doubleItem = pair ? findMenuItem(menu, pair.doubleId) : null;
+
+              var active = isActive(item, activeTruck);
+              var doubleActive = doubleItem ? isActive(doubleItem, activeTruck) : true;
+              var allSoldOut = !active && (!doubleItem || !doubleActive);
+
+              var isSpecial = itemId === "special";
+              var rawBullets = String(item.desc || "").split(",");
+              var bullets = [];
+              for (var b = 0; b < rawBullets.length && bullets.length < 5; b++) {
+                var bt = rawBullets[b].replace(/^\s+|\s+$/g, "");
+                if (bt) bullets.push(bt);
+              }
+
+              var singleTag = /^\d+$/.test(itemId) ? "#" + itemId + " NORMAL" : (isSpecial ? "SPECIAL" : "NORMAL");
+              var titleText = pair ? pair.label : item.name;
+              var bulletsHtml = "";
+              for (var k = 0; k < bullets.length; k++) bulletsHtml += "<li>" + esc(bullets[k]) + "</li>";
+
+              var priceHtml =
+                '<div class="price-line' + (!active ? " is-soldout" : "") + '">' +
+                '<span class="price-tag">' + esc(singleTag) + "</span>" +
+                "<span>" + fmtEur(item.price) + "</span></div>";
+
+              if (doubleItem) {
+                var doubleTag = /^\d+$/.test(String(doubleItem.id)) ? "#" + doubleItem.id + " " + pair.doubleLabel : pair.doubleLabel;
+                priceHtml +=
+                  '<div class="price-line is-double' + (!doubleActive ? " is-soldout" : "") + '">' +
+                  '<span class="price-tag">' + esc(doubleTag) + "</span>" +
+                  "<span>" + fmtEur(doubleItem.price) + "</span></div>";
+              }
+
+              var article = document.createElement("article");
+              article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (allSoldOut ? " sold-out" : "");
+              article.innerHTML =
+                (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
+                '<div class="cell-top"><div><h2 class="cell-name">' + esc(titleText) + '</h2><ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
+                '<div class="price-block">' + priceHtml + "</div>";
+
+              var thumbSlot = article.querySelector(".thumb-circle");
+              var media = PRODUCT_IMAGES[itemId];
+              var localUrl = localPreviewUrls[itemId];
+              var candidates = [];
+              if (localUrl) candidates.push(localUrl);
+              if (media && media.candidates) {
+                for (var c = 0; c < media.candidates.length; c++) candidates.push(media.candidates[c]);
+              }
+              if (media && media.bowl && thumbSlot) thumbSlot.className += " is-bowl";
+              if (candidates.length && thumbSlot) {
+                var img = document.createElement("img");
+                img.alt = titleText;
+                attachImageFallback(img, candidates, singleTag);
+                thumbSlot.appendChild(img);
+              } else if (thumbSlot) {
+                thumbSlot.innerHTML = esc(singleTag);
+              }
+              grid.appendChild(article);
+            }
+          }
+
+          var extrasHtml = "";
+          for (var e = 0; e < EXTRA_PRICES_BOARD.length; e++) {
+            var row = EXTRA_PRICES_BOARD[e];
+            var matched = row.matchId ? findMenuItem(menu, row.matchId) : null;
+            var eActive = matched ? isActive(matched, activeTruck) : true;
+            var ePrice = matched ? matched.price : row.price;
+            extrasHtml += '<div class="price-row' + (!eActive ? " sold-out" : "") + '"><span>' + esc(row.name) + "</span><span>" + fmtEur(ePrice) + "</span></div>";
+          }
+          document.getElementById("saucesAndExtrasList").innerHTML = extrasHtml;
+
+          var drinksHtml = "";
+          for (var d = 0; d < DRINK_BOARD_ROWS.length; d++) {
+            var dRow = DRINK_BOARD_ROWS[d];
+            var lookupId = dRow.matchId || dRow.id;
+            var dMatched = findMenuItem(menu, lookupId);
+            var dActive = dMatched ? isActive(dMatched, activeTruck) : true;
+            var dPrice = (dMatched && typeof dMatched.price === "number") ? dMatched.price : dRow.fallback;
+            drinksHtml += '<div class="price-row' + (!dActive ? " sold-out" : "") + '"><span>' + esc(dRow.label) + "</span><span>" + fmtEur(dPrice) + "</span></div>";
+          }
+          document.getElementById("drinksList").innerHTML = drinksHtml;
+        } catch (err) {
+          showDebugBox("Render-Fehler: " + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      function readCachedState() {
+        try {
+          var raw = window.localStorage && window.localStorage.getItem(CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+      function writeCachedState(data) {
+        try {
+          if (window.localStorage && data) {
+            var compact = { menu: data.menu };
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(compact));
+          }
+        } catch (_) {}
+      }
+
+      function xhrJson(url, callback) {
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open("GET", url, true);
+          xhr.timeout = 8000;
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try { callback(null, JSON.parse(xhr.responseText || "{}")); }
+              catch (e) { callback(e); }
+            } else {
+              callback(new Error("HTTP " + xhr.status));
+            }
+          };
+          xhr.onerror = function () { callback(new Error("XHR error")); };
+          xhr.ontimeout = function () { callback(new Error("XHR timeout")); };
+          xhr.send();
+        } catch (err) { callback(err); }
+      }
+
+      function loadBoard() {
+        var dot = document.getElementById("syncDot");
+        var lbl = document.getElementById("syncLabel");
+        var url = DB_URL + "/appState.json?_t=" + (new Date().getTime());
+
+        xhrJson(url, function (err, data) {
+          if (err) {
+            if (dot) dot.className = "sync-dot";
+            if (lbl) lbl.innerHTML = "Offline / Retry";
+            if (!toMenuArray(latestAppState.menu).length) {
+              showDebugBox("Firebase-Abruf fehlgeschlagen (" + err.message + ")");
+            }
+            return;
+          }
+          var safeData = data || {};
+          writeCachedState(safeData);
+          renderBoard(safeData, "appState.json geladen, aber menu ist leer.");
+          if (dot) dot.className = "sync-dot live";
+          if (lbl) lbl.innerHTML = "Live · " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        });
+      }
+
+      var btnT1 = document.getElementById("btnT1");
+      var btnT2 = document.getElementById("btnT2");
+      var btnRefresh = document.getElementById("btnRefresh");
+      var btnHideBar = document.getElementById("btnHideBar");
+      if (btnT1) btnT1.onclick = function () { activeTruck = "Truck 1"; loadBoard(); };
+      if (btnT2) btnT2.onclick = function () { activeTruck = "Truck 2"; loadBoard(); };
+      if (btnRefresh) btnRefresh.onclick = loadBoard;
+      if (btnHideBar) {
+        btnHideBar.onclick = function () {
+          document.body.className += " is-clean";
+          document.getElementById("ctrlBar").className += " hidden-bar";
+        };
+      }
+
+      var cached = readCachedState();
+      renderBoard(cached || {}, "Warte auf Daten aus Firebase…");
+      loadBoard();
+      setInterval(function () { if (!document.hidden) loadBoard(); }, 12000);
+    })();
+  </script>
+</body>
+</html>
