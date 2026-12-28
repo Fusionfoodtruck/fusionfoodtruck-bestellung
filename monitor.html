@@ -27,14 +27,17 @@
     }
 
     .board-frame {
-      width: min(100vw, 1120px);
-      margin: 0 auto;
-      background: var(--board-green);
-      border: 8px solid var(--ink);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      padding: 16px 18px 18px;
-      position: relative;
-    }
+  width: min(100vw, 1120px);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--board-green);
+  border: 8px solid var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  padding: 20px 22px 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
 
     .ctrl-bar {
       position: sticky;
@@ -134,12 +137,14 @@
     }
 
     .burger-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin-top: 8px;
-      border-bottom: 3px dashed var(--ink);
-    }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 8px;
+  border-bottom: 3px dashed var(--ink);
+  flex: 1 1 auto;
+  align-content: stretch;
+}
     .burger-cell {
       padding: 10px 11px;
       border-right: 2px dashed var(--ink);
@@ -333,7 +338,7 @@
     .price-row.sold-out { opacity: 0.45; text-decoration: line-through; }
 
     .board-footer {
-      margin-top: 14px;
+      margin-top: 18px;
       background: var(--ink);
       color: var(--board-green);
       text-align: center;
