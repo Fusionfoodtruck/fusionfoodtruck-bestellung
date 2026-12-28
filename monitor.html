@@ -51,7 +51,8 @@
       font-size: 0.82rem;
       border-bottom: 2px solid var(--board-green);
     }
-    .ctrl-bar.hidden-bar { display: none; }
+    .ctrl-bar.hidden-bar,
+    body.is-clean .ctrl-bar { display: none; }
     .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .ctrl-bar button, .ctrl-bar label.btn-file {
       background: #232820;
@@ -338,6 +339,11 @@
       <button type="button" id="btnHideBar">Leiste ausblenden (H)</button>
     </div>
   </div>
+  <script>
+    if (/[?&]clean=1(?:&|$)/.test(window.location.search)) {
+      document.body.className = (document.body.className ? document.body.className + " " : "") + "is-clean";
+    }
+  </script>
 
   <div class="board-frame" id="boardFrame">
     <header class="board-header">
@@ -383,6 +389,7 @@
       const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
       const APP_ORIGIN = "https://fusionfoodtruck-bestellung.netlify.app";
       const DEFAULT_LOGO = "./Logo_PNG.jpg";
+      const CACHE_KEY = "fft_monitor_state_v1";
 
       const PRODUCT_IMAGES = {
         "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
@@ -422,6 +429,7 @@
       const params = new URLSearchParams(window.location.search);
       let activeTruck = params.get("truck") === "2" ? "Truck 2" : "Truck 1";
       if (params.get("clean") === "1") {
+        document.body.classList.add("is-clean");
         document.getElementById("ctrlBar").classList.add("hidden-bar");
       }
 
@@ -598,39 +606,104 @@
         renderBoard(latestAppState);
       };
 
-      async function loadBoard() {
+      function readCachedState() {
+        try {
+          const raw = window.localStorage && window.localStorage.getItem(CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCachedState(data) {
+        try {
+          if (window.localStorage && data && Array.isArray(data.menu)) {
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+          }
+        } catch (_) {}
+      }
+
+      function fetchJsonWithFallback(url, callback) {
+        if (typeof window.fetch === "function") {
+          window.fetch(url, { cache: "no-store" })
+            .then(res => {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(data => callback(null, data))
+            .catch(() => xhrJson(url, callback));
+        } else {
+          xhrJson(url, callback);
+        }
+      }
+
+      function xhrJson(url, callback) {
+        try {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", url, true);
+          xhr.timeout = 8000;
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                callback(null, JSON.parse(xhr.responseText || "{}"));
+              } catch (e) {
+                callback(e);
+              }
+            } else {
+              callback(new Error("HTTP " + xhr.status));
+            }
+          };
+          xhr.onerror = () => callback(new Error("XHR error"));
+          xhr.ontimeout = () => callback(new Error("XHR timeout"));
+          xhr.send();
+        } catch (err) {
+          callback(err);
+        }
+      }
+
+      function loadBoard() {
         const dot = document.getElementById("syncDot");
         const lbl = document.getElementById("syncLabel");
-        try {
-          const res = await fetch(`${DB_URL}/appState.json`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          renderBoard(data || {});
+        const url = `${DB_URL}/appState.json?_t=${Date.now()}`;
+
+        fetchJsonWithFallback(url, (err, data) => {
+          if (err) {
+            dot.classList.remove("live");
+            lbl.textContent = "Offline / Retry";
+            return;
+          }
+          const safeData = data || {};
+          writeCachedState(safeData);
+          renderBoard(safeData);
           dot.classList.add("live");
           lbl.textContent = `Live · ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
-        } catch (err) {
-          dot.classList.remove("live");
-          lbl.textContent = "Offline / Retry";
-        }
+        });
       }
 
       function setTruck(t) {
         activeTruck = t;
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set("truck", t === "Truck 2" ? "2" : "1");
-        window.history.replaceState({}, "", nextUrl.toString());
+        try { window.history.replaceState({}, "", nextUrl.toString()); } catch (_) {}
         loadBoard();
       }
 
       document.getElementById("btnT1").onclick = () => setTruck("Truck 1");
       document.getElementById("btnT2").onclick = () => setTruck("Truck 2");
       document.getElementById("btnRefresh").onclick = loadBoard;
-      document.getElementById("btnHideBar").onclick = () => document.getElementById("ctrlBar").classList.add("hidden-bar");
+      document.getElementById("btnHideBar").onclick = () => {
+        document.body.classList.add("is-clean");
+        document.getElementById("ctrlBar").classList.add("hidden-bar");
+      };
       document.addEventListener("keydown", e => {
-        if (e.key === "h" || e.key === "H") document.getElementById("ctrlBar").classList.toggle("hidden-bar");
+        if (e.key === "h" || e.key === "H") {
+          document.body.classList.toggle("is-clean");
+          document.getElementById("ctrlBar").classList.toggle("hidden-bar");
+        }
       });
 
-      renderBoard({});
+      const cached = readCachedState();
+      renderBoard(cached || {});
       loadBoard();
       setInterval(() => { if (!document.hidden) loadBoard(); }, 12000);
     })();
