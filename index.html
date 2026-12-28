@@ -665,19 +665,30 @@
   async function syncToFirebase() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, orders: undefined })); } catch (e) {}
     const pin = getStaffPin();
-    if (!pin) return;
-    try {
-      const res = await fetch("/.netlify/functions/save-state", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, state: { ...state, orders: undefined } })
-      });
-      if (res.ok) {
-        document.getElementById("syncDot").className = "dot-live";
-        document.getElementById("syncText").textContent = "Live Sync";
-      }
-    } catch (e) {}
+    if (!pin) {
+  console.warn("Kein PIN im Session-Speicher – kein Cloud-Save.");
+  return;
+}
+try {
+  const payloadState = { ...state };
+  delete payloadState.orders;
+  const res = await fetch("/.netlify/functions/save-state", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pin, state: payloadState })
+  });
+  if (res.ok) {
+    document.getElementById("syncDot").className = "dot-live";
+    document.getElementById("syncText").textContent = "Live Sync";
+  } else {
+    const errText = await res.text();
+    console.error("save-state Fehler:", res.status, errText);
+    alert("Cloud-Speichern fehlgeschlagen (" + res.status + "). Bitte PIN prüfen.");
   }
+} catch (e) {
+  console.error("save-state Netzwerkfehler:", e);
+  alert("Netzwerkfehler beim Cloud-Speichern.");
+}
 
   function isItemActiveForTruck(item, truck) {
     if (!item) return false;
