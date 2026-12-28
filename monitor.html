@@ -153,13 +153,33 @@
     }
     .burger-cell:nth-child(3n) { border-right: none; }
     .burger-cell.is-special {
-  background: rgba(17, 20, 15, 0.14);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px rgba(245, 183, 0, 0.75);
+  background: var(--ink);
+  color: #f4f6f0;
+  border: 3px solid var(--accent);
 }
-.burger-cell.is-special .cell-name::before {
-  content: "★ ";
+.burger-cell.is-special .cell-name {
   color: var(--accent);
-  -webkit-text-stroke: 1px var(--ink);
+}
+.burger-cell.is-special .cell-bullets {
+  color: #e5e7eb;
+}
+.burger-cell.is-special .price-block {
+  border-top-color: rgba(245, 183, 0, 0.45);
+}
+.burger-cell.is-special .price-line {
+  color: #f4f6f0;
+}
+.special-badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: "Anton", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
     .burger-cell.sold-out { opacity: 0.5; }
     .soldout-stamp {
@@ -637,11 +657,12 @@
 
               var article = document.createElement("article");
               article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (allSoldOut ? " sold-out" : "");
-              article.innerHTML =
-                (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
-                '<div class="cell-top"><div><h2 class="cell-name">' + esc(titleText) + '</h2><ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
-                '<div class="price-block">' + priceHtml + "</div>";
-
+            article.innerHTML =
+  (allSoldOut ? '<div class="soldout-stamp">AUSVERKAUFT</div>' : "") +
+  '<div class="cell-top"><div>' +
+  (isSpecial ? '<div class="special-badge">Wochenspecial</div>' : "") +
+  '<h2 class="cell-name">' + esc(titleText) + '</h2><ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
+  '<div class="price-block">' + priceHtml + "</div>";
               var thumbSlot = article.querySelector(".thumb-circle");
               var media = PRODUCT_IMAGES[itemId];
               var localUrl = localPreviewUrls[itemId];
