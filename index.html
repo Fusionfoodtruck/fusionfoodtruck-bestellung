@@ -535,7 +535,7 @@
 <div class="modal-backdrop hidden" id="checkoutModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">Deine Bestellung &amp; Abholzeit</h3><button class="btn btn-sm" id="closeCheckoutModal">✕</button></div><div id="checkoutItemsList" style="margin:12px 0 10px;"></div><button type="button" class="btn-continue-shop" id="btnContinueShoppingTop">➕ Weiter einkaufen</button><div class="slot-grid" id="slotGrid"></div><div id="cmtFulfillmentBox" class="pay-box hidden"><label class="pay-option"><input type="radio" name="cmtFulfillment" id="cmtOptPickup" value="pickup" checked /><span>🍔 Selbstabholung</span></label><label class="pay-option" id="cmtOptDeliveryLabel"><input type="radio" name="cmtFulfillment" id="cmtOptDelivery" value="delivery" /><span id="cmtOptDeliveryText">🚚 Lieferung</span></label><div id="cmtDeliveryPausedNote" class="lock-note hidden"></div><div id="cmtDeliveryFields" class="hidden"><input type="text" id="cmtHallInput" placeholder="Halle *" /><input type="text" id="cmtGateInput" placeholder="Tor *" /></div></div><div class="confirm-box"><div id="checkoutConfirmHeading" style="font-size:0.78rem;color:var(--muted);font-weight:700;">Gewählter Abholort &amp; Uhrzeit</div><div id="checkoutLocationDisplay" style="font-weight:800;margin:3px 0 8px;"></div><label style="display:flex;gap:8px;font-size:0.84rem;"><input type="checkbox" id="confirmLocationCheck" /><span id="confirmLocationLabelText">Bestätigung</span></label></div><div class="row-flex"><input type="text" id="customerNameInput" placeholder="Dein Name *" style="flex:1;" /><input type="tel" id="customerPhoneInput" placeholder="Handynummer *" style="flex:1;" /></div><div class="row-flex" style="margin-top:6px;"><label style="font-size:0.8rem;"><input type="checkbox" id="rememberCustomerCheck" checked /> Daten merken</label><a id="clearSavedCustomerBtn" class="hidden">Löschen</a></div><div class="pay-box"><label class="pay-option"><input type="radio" name="onlinePayMethod" value="Stripe Checkout" checked /><span>Stripe Checkout</span></label></div><label style="display:flex;gap:8px;font-size:0.8rem;margin:10px 0;"><input type="checkbox" id="confirmPrivacyCheck" /><span><a id="inlinePrivacyLink" style="color:var(--ral-6018);">Datenschutz &amp; Impressum</a> akzeptiert</span></label><div class="row-flex" style="justify-content:space-between;"><strong id="checkoutTotalText">Gesamt: 0,00 €</strong><div class="row-flex"><button type="button" class="btn" id="btnContinueShoppingBottom">← Weiter einkaufen</button><button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen &amp; bestellen</button></div></div></div></div>
 <div class="modal-backdrop hidden" id="legalModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 id="legalModalTitle" style="margin:0;"></h3><button class="btn btn-sm" id="closeLegalModal">✕</button></div><div id="legalModalBody"></div></div></div>
 <div class="modal-backdrop hidden" id="pwaGuideModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 style="margin:0;">📲 Als App speichern</h3><button type="button" class="btn btn-sm" id="closePwaGuideModal">✕</button></div><div id="pwaGuideIos" class="pwa-step-box"></div><div id="pwaGuideAndroid" class="pwa-step-box"></div><button type="button" class="btn btn-primary btn-sm" id="btnClosePwaGuideOk">Verstanden</button></div></div>
-<div class="modal-backdrop hidden" id="changelogModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 id="changelogModalTitle" style="margin:0;"></h3><button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button></div><ul class="changelog-list" id="changelogModalList"></ul><button type="button" class="btn btn-primary btn-sm" id="btnCloseChangelogOk">OK</button></div></div>
+<div class="modal-backdrop hidden" id="changelogModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 id="changelogModalTitle" style="margin:0;"></h3><button class="btn btn-sm" id="closeChangelogModal">✕</button></div><ul class="changelog-list" id="changelogModalList"></ul><button type="button" class="btn btn-primary btn-sm" id="btnCloseChangelogOk">OK</button></div></div>
 <div class="modal-backdrop hidden" id="pinModal"><div class="modal" style="max-width:360px;"><h3 id="pinModalTitle">Team-Zugang (PIN)</h3><div id="pinInputMount" style="margin-bottom:12px;"></div><div class="row-flex" style="justify-content:flex-end;"><button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button><button class="btn btn-primary btn-sm" id="confirmPinBtn">Bestätigen</button></div></div></div>
 
 <script>
@@ -625,28 +625,52 @@
   const formatEur = v => `${Number(v || 0).toFixed(2).replace(".", ",")} €`;
   const getStaffPin = () => { try { return sessionStorage.getItem(STAFF_PIN_SESSION_KEY) || ""; } catch (e) { return ""; } };
 
+  function setSyncPill(isLive) {
+    const dot = document.getElementById("syncDot");
+    const txt = document.getElementById("syncText");
+    if (dot) dot.className = isLive ? "dot-live" : "dot-local";
+    if (txt) txt.textContent = isLive ? "Live Sync" : "Lokal";
+  }
+
   function mergeMenuPreservingAvailability(remoteMenu) {
-    const remoteMap = new Map();
-    if (Array.isArray(remoteMenu)) remoteMenu.forEach(r => { if (r && r.id) remoteMap.set(r.id, r); });
     const baseMap = new Map(DEFAULT_MENU.map(d => [d.id, JSON.parse(JSON.stringify(d))]));
-    (state.menu || []).forEach(localItem => {
-      if (!localItem || !localItem.id) return;
-      const base = baseMap.get(localItem.id) || { ...localItem };
-      const rem = remoteMap.get(localItem.id);
+    const localMap = new Map((state.menu || []).filter(i => i && i.id).map(i => [i.id, i]));
+    const remoteList = Array.isArray(remoteMenu) ? remoteMenu : [];
+    const ids = new Set([
+      ...baseMap.keys(),
+      ...remoteList.filter(r => r && r.id).map(r => r.id)
+    ]);
+
+    return Array.from(ids).map(id => {
+      const base = baseMap.get(id) || {};
+      const rem = remoteList.find(r => r && r.id === id) || {};
+      const loc = localMap.get(id) || {};
+
+      const activeByTruck =
+        (rem.activeByTruck && typeof rem.activeByTruck === "object")
+          ? {
+              "Truck 1": rem.activeByTruck["Truck 1"] !== false,
+              "Truck 2": rem.activeByTruck["Truck 2"] !== false
+            }
+          : (loc.activeByTruck && typeof loc.activeByTruck === "object")
+            ? {
+                "Truck 1": loc.activeByTruck["Truck 1"] !== false,
+                "Truck 2": loc.activeByTruck["Truck 2"] !== false
+              }
+            : { "Truck 1": true, "Truck 2": true };
+
       const merged = {
         ...base,
-        name: localItem.name || base.name,
-        desc: localItem.desc ?? base.desc,
-        price: typeof localItem.price === "number" ? localItem.price : base.price,
-        allowedExtras: Array.isArray(localItem.allowedExtras) ? localItem.allowedExtras : base.allowedExtras,
-        activeByTruck: (rem && rem.activeByTruck && typeof rem.activeByTruck === "object")
-          ? { "Truck 1": rem.activeByTruck["Truck 1"] !== false, "Truck 2": rem.activeByTruck["Truck 2"] !== false }
-          : (localItem.activeByTruck || { "Truck 1": true, "Truck 2": true })
+        ...rem,
+        name: (typeof rem.name === "string" && rem.name.trim()) ? rem.name.trim() : (base.name || loc.name || ""),
+        desc: (typeof rem.desc === "string") ? rem.desc : (base.desc ?? loc.desc ?? ""),
+        price: (typeof rem.price === "number" && !Number.isNaN(rem.price)) ? rem.price : (base.price ?? loc.price ?? 0),
+        allowedExtras: Array.isArray(rem.allowedExtras) ? rem.allowedExtras : (base.allowedExtras || []),
+        activeByTruck
       };
       merged.active = merged.activeByTruck["Truck 1"] || merged.activeByTruck["Truck 2"];
-      baseMap.set(localItem.id, merged);
-    });
-    return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      return merged;
+    }).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
   }
 
   function applyRemotePublicState(remote) {
@@ -663,20 +687,32 @@
   }
 
   async function syncToFirebase() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, orders: undefined })); } catch (e) {}
+    const cleanState = { ...state, orders: undefined };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState)); } catch (e) {}
     const pin = getStaffPin();
-    if (!pin) return;
+    if (!pin) {
+      setSyncPill(false);
+      return;
+    }
     try {
       const res = await fetch("/.netlify/functions/save-state", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, state: { ...state, orders: undefined } })
+        body: JSON.stringify({ pin, state: cleanState })
       });
       if (res.ok) {
-        document.getElementById("syncDot").className = "dot-live";
-        document.getElementById("syncText").textContent = "Live Sync";
+        setSyncPill(true);
+      } else {
+        const errText = await res.text();
+        console.error("save-state Fehler:", res.status, errText);
+        setSyncPill(false);
+        alert("Cloud-Speichern fehlgeschlagen (" + res.status + "). Bitte PIN prüfen.");
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error("save-state Netzwerkfehler:", e);
+      setSyncPill(false);
+      alert("Netzwerkfehler beim Cloud-Speichern.");
+    }
   }
 
   function isItemActiveForTruck(item, truck) {
@@ -691,7 +727,7 @@
     const sp = state.menu.find(m => m.id === "special");
     if (sp) {
       document.getElementById("specialTitleInput").value = sp.name || "";
-      document.getElementById("specialPriceInput").value = sp.price || "";
+      document.getElementById("specialPriceInput").value = sp.price ?? "";
       document.getElementById("specialDescInput").value = sp.desc || "";
     }
     const list = document.getElementById("adminMenuList");
@@ -748,7 +784,7 @@
     if (!sp) return;
     sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
     const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
-    if (!Number.isNaN(p) && p > 0) sp.price = p;
+    if (!Number.isNaN(p) && p >= 0) sp.price = p;
     sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
     renderMenu();
     await syncToFirebase();
@@ -816,10 +852,23 @@
 
   (async function init() {
     try {
-      const r = await fetch(`${DB_URL}/appState.json`, { cache: "no-store" });
-      if (r.ok) applyRemotePublicState(await r.json());
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (cached && typeof cached === "object") applyRemotePublicState(cached);
     } catch (e) {}
+
+    let loadedFromCloud = false;
+    try {
+      const r = await fetch(`${DB_URL}/appState.json`, { cache: "no-store" });
+      if (r.ok) {
+        applyRemotePublicState(await r.json());
+        loadedFromCloud = true;
+      }
+    } catch (e) {}
+
+    setSyncPill(loadedFromCloud);
     renderMenu();
+    if (adminUnlocked) renderAdmin();
+
     if (isTabletMode) {
       document.getElementById("pinInputMount").innerHTML = `<input type="password" id="pinInput" placeholder="Team-PIN" style="width:100%;" />`;
       document.getElementById("pinModal").classList.remove("hidden");
