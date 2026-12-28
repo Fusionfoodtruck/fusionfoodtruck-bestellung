@@ -57,754 +57,146 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .brand-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    user-select: none;
-  }
+  .brand-box { display: flex; align-items: center; gap: 12px; user-select: none; }
   .emblem-wrap {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 3px solid var(--ral-6018);
-    background: #141715;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 0 0 2px rgba(97, 153, 26, 0.25);
+    width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ral-6018);
+    background: #141715; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(97, 153, 26, 0.25);
   }
   .emblem-wrap img { width: 100%; height: 100%; object-fit: cover; }
   .brand-title { font-size: 1.05rem; line-height: 1.1; font-weight: 800; }
   .brand-sub { font-size: 0.72rem; color: var(--ral-6018); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 
-  .staff-nav {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .staff-nav { display: none; align-items: center; gap: 8px; flex-wrap: wrap; }
   .staff-nav.visible { display: flex; }
   .btn {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.15s ease;
   }
   .btn:hover { border-color: var(--ral-6018); }
-  .btn.active, .btn-primary {
-    background: var(--ral-6018);
-    border-color: var(--ral-6018);
-    color: #fff;
-  }
+  .btn.active, .btn-primary { background: var(--ral-6018); border-color: var(--ral-6018); color: #fff; }
   .btn-primary:hover { background: var(--ral-6018-dark); }
   .btn-danger { background: rgba(224, 72, 60, 0.18); border-color: var(--danger); color: #ff9991; }
   .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
   .btn-lg { padding: 12px 16px; font-size: 0.95rem; border-radius: 12px; }
 
-  main.container {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 18px 16px 120px;
-  }
+  main.container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 120px; }
   .hidden { display: none !important; }
 
-  .pause-banner {
-    background: rgba(224, 72, 60, 0.16);
-    border: 1px solid var(--danger);
-    color: #ffd0cc;
-    padding: 14px 16px;
-    border-radius: var(--radius);
-    margin-bottom: 18px;
-    font-weight: 600;
-  }
-  .app-offline-banner {
-    background: linear-gradient(145deg, rgba(245, 183, 0, 0.2), rgba(224, 72, 60, 0.14));
-    border: 2px solid var(--accent);
-    color: #fff3cc;
-    padding: 16px 18px;
-    border-radius: var(--radius);
-    margin-bottom: 18px;
-    font-weight: 600;
-    line-height: 1.45;
-    box-shadow: var(--shadow);
-  }
-  .sync-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
+  .pause-banner { background: rgba(224, 72, 60, 0.16); border: 1px solid var(--danger); color: #ffd0cc; padding: 14px 16px; border-radius: var(--radius); margin-bottom: 18px; font-weight: 600; }
+  .app-offline-banner { background: linear-gradient(145deg, rgba(245, 183, 0, 0.2), rgba(224, 72, 60, 0.14)); border: 2px solid var(--accent); color: #fff3cc; padding: 16px 18px; border-radius: var(--radius); margin-bottom: 18px; font-weight: 600; line-height: 1.45; box-shadow: var(--shadow); }
+  .sync-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
   .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
   .dot-local { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
-  .loc-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .loc-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   select, input[type="text"], input[type="tel"], input[type="number"], input[type="password"], textarea {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-family: inherit;
-    font-size: 0.9rem;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.9rem;
   }
-  select:focus, input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--ral-6018);
-  }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--ral-6018); }
 
-  .cat-heading {
-    margin: 26px 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--ral-6018);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .cat-heading { margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--ral-6018); display: flex; align-items: center; justify-content: space-between; }
   .cat-heading h2 { margin: 0; font-size: 1.35rem; }
-  .grid-menu {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 14px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: var(--shadow);
-  }
-  .card.special-card {
-    border-color: var(--ral-6018);
-    background: linear-gradient(145deg, rgba(97, 153, 26, 0.16), var(--surface) 65%);
-  }
-  .badge-special {
-    display: inline-block;
-    background: var(--accent);
-    color: #111;
-    font-weight: 800;
-    font-size: 0.74rem;
-    padding: 3px 8px;
-    border-radius: 7px;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+  .grid-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
+  .card.special-card { border-color: var(--ral-6018); background: linear-gradient(145deg, rgba(97, 153, 26, 0.16), var(--surface) 65%); }
+  .badge-special { display: inline-block; background: var(--accent); color: #111; font-weight: 800; font-size: 0.74rem; padding: 3px 8px; border-radius: 7px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
   .card-title { font-size: 1.08rem; font-weight: 800; margin: 0 0 6px; }
   .card-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.4; margin: 0; }
   .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
   .price { font-size: 1.08rem; font-weight: 800; color: #fff; }
 
-  .cart-bar {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 14px;
-    z-index: 45;
-    max-width: 1088px;
-    margin: 0 auto;
-    background: var(--ral-6018);
-    color: #fff;
-    border-radius: 14px;
-    padding: 13px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    cursor: pointer;
-    font-weight: 800;
-  }
+  .cart-bar { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 45; max-width: 1088px; margin: 0 auto; background: var(--ral-6018); color: #fff; border-radius: 14px; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); cursor: pointer; font-weight: 800; }
 
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(0, 0, 0, 0.76);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-  }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    width: 100%;
-    max-width: 580px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 20px;
-    box-shadow: var(--shadow);
-  }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.76); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow); }
   .opt-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 16px; }
-  .opt-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.88rem;
-  }
-  .lock-note {
-    background: rgba(245, 183, 0, 0.12);
-    border: 1px solid rgba(245, 183, 0, 0.4);
-    color: #ffe28a;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    margin: 10px 0;
-  }
-  .confirm-box {
-    background: rgba(97, 153, 26, 0.12);
-    border: 1px solid rgba(97, 153, 26, 0.45);
-    border-radius: 12px;
-    padding: 12px;
-    margin: 12px 0;
-  }
-  .pay-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin: 12px 0;
-  }
-  .pay-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 0.86rem;
-    margin-top: 6px;
-  }
+  .opt-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; }
+  .lock-note { background: rgba(245, 183, 0, 0.12); border: 1px solid rgba(245, 183, 0, 0.4); color: #ffe28a; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; margin: 10px 0; }
+  .confirm-box { background: rgba(97, 153, 26, 0.12); border: 1px solid rgba(97, 153, 26, 0.45); border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .pay-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .pay-option { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 700; font-size: 0.86rem; margin-top: 6px; }
 
-  .slot-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-    gap: 8px;
-    margin: 10px 0 16px;
-  }
-  .slot-btn {
-    padding: 9px 6px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 0.82rem;
-    cursor: pointer;
-    text-align: center;
-  }
+  .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+  .slot-btn { padding: 9px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center; }
   .slot-btn.selected { background: var(--ral-6018); border-color: var(--ral-6018); color: #fff; }
   .slot-btn.full { opacity: 0.42; cursor: not-allowed; text-decoration: line-through; }
 
-  .order-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 6px solid var(--ral-6018);
-    border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 12px;
-  }
-  .order-card.status-new {
-    border-color: rgba(245, 183, 0, 0.65);
-    box-shadow: 0 0 0 1px rgba(245, 183, 0, 0.35);
-  }
+  .order-card { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--ral-6018); border-radius: 14px; padding: 15px; margin-bottom: 12px; }
+  .order-card.status-new { border-color: rgba(245, 183, 0, 0.65); box-shadow: 0 0 0 1px rgba(245, 183, 0, 0.35); }
   .order-card.status-prep { border-left-color: var(--accent); }
   .order-card.status-done { opacity: 0.62; border-left-color: var(--muted); }
-  .badge-pay {
-    display: inline-block;
-    background: rgba(46, 164, 79, 0.18);
-    border: 1px solid var(--ok);
-    color: #8ce99a;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .admin-panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 18px;
-  }
+  .badge-pay { display: inline-block; background: rgba(46, 164, 79, 0.18); border: 1px solid var(--ok); color: #8ce99a; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
   .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-  footer.legal-footer {
-    margin-top: 38px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  footer.legal-footer a {
-    color: var(--ral-6018);
-    text-decoration: none;
-    font-weight: 700;
-    cursor: pointer;
-  }
+  footer.legal-footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer.legal-footer a { color: var(--ral-6018); text-decoration: none; font-weight: 700; cursor: pointer; }
   footer.legal-footer a:hover { text-decoration: underline; }
 
-  .btn-notaus {
-    background: #c92a2a;
-    border: 2px solid #ff6b6b;
-    color: #fff;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    box-shadow: 0 4px 14px rgba(201, 42, 42, 0.45);
-  }
-  .btn-notaus.active {
-    background: #2b8a3e;
-    border-color: #69db7c;
-    box-shadow: 0 4px 14px rgba(43, 138, 62, 0.45);
-  }
-  .guest-tracker-card {
-    background: linear-gradient(145deg, rgba(97, 153, 26, 0.22), var(--surface) 70%);
-    border: 2px solid var(--ral-6018);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
-  }
-  .guest-tracker-card.ready {
-    background: linear-gradient(145deg, rgba(46, 164, 79, 0.34), var(--surface) 75%);
-    border-color: #51cf66;
-  }
-  .switch-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 11px 14px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .switch-row input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--ral-6018);
-    cursor: pointer;
-  }
+  .btn-notaus { background: #c92a2a; border: 2px solid #ff6b6b; color: #fff; font-weight: 800; letter-spacing: 0.03em; box-shadow: 0 4px 14px rgba(201, 42, 42, 0.45); }
+  .btn-notaus.active { background: #2b8a3e; border-color: #69db7c; box-shadow: 0 4px 14px rgba(43, 138, 62, 0.45); }
+  .guest-tracker-card { background: linear-gradient(145deg, rgba(97, 153, 26, 0.22), var(--surface) 70%); border: 2px solid var(--ral-6018); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .guest-tracker-card.ready { background: linear-gradient(145deg, rgba(46, 164, 79, 0.34), var(--surface) 75%); border-color: #51cf66; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface-2); border: 1px solid var(--border); padding: 11px 14px; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+  .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ral-6018); cursor: pointer; }
 
-  .schedule-day-group {
-    margin-bottom: 12px;
-    padding: 10px 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-  }
-  .schedule-day-title {
-    font-weight: 800;
-    font-size: 0.86rem;
-    color: var(--ral-6018);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 8px;
-  }
-  .schedule-slot-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 7px 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    margin-bottom: 6px;
-  }
+  .schedule-day-group { margin-bottom: 12px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .schedule-day-title { font-weight: 800; font-size: 0.86rem; color: var(--ral-6018); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .schedule-slot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; }
   .schedule-slot-row:last-child { margin-bottom: 0; }
-  .truck-override-badge {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: rgba(245, 183, 0, 0.18);
-    border: 1px solid rgba(245, 183, 0, 0.55);
-    color: #ffe28a;
-  }
+  .truck-override-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(245, 183, 0, 0.18); border: 1px solid rgba(245, 183, 0, 0.55); color: #ffe28a; }
 
-  details.admin-accordion {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 14px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  details.admin-accordion[open] {
-    border-color: rgba(97, 153, 26, 0.55);
-  }
-  details.admin-accordion > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 15px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-weight: 800;
-    font-size: 1.02rem;
-    background: linear-gradient(145deg, rgba(255,255,255,0.03), transparent);
-    user-select: none;
-  }
-  details.admin-accordion > summary::-webkit-details-marker {
-    display: none;
-  }
-  details.admin-accordion > summary:hover {
-    background: rgba(97, 153, 26, 0.1);
-  }
-  .acc-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .acc-subtitle {
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--muted);
-    display: block;
-    margin-top: 2px;
-  }
-  .acc-chevron {
-    font-size: 0.85rem;
-    color: var(--ral-6018);
-    transition: transform 0.2s ease;
-    flex-shrink: 0;
-  }
-  details.admin-accordion[open] > summary .acc-chevron {
-    transform: rotate(180deg);
-  }
-  .admin-accordion-body {
-    padding: 4px 16px 16px;
-    border-top: 1px solid var(--border);
-  }
-  .admin-cat-group {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 10px;
-    overflow: hidden;
-  }
-  .admin-cat-group > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 11px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 800;
-    font-size: 0.9rem;
-    color: var(--ral-6018);
-    user-select: none;
-  }
-  .admin-cat-group > summary::-webkit-details-marker {
-    display: none;
-  }
-  .admin-cat-group-body {
-    padding: 8px 12px 12px;
-    border-top: 1px solid var(--border);
-  }
+  details.admin-accordion { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  details.admin-accordion[open] { border-color: rgba(97, 153, 26, 0.55); }
+  details.admin-accordion > summary { list-style: none; cursor: pointer; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 1.02rem; background: linear-gradient(145deg, rgba(255,255,255,0.03), transparent); user-select: none; }
+  details.admin-accordion > summary::-webkit-details-marker { display: none; }
+  details.admin-accordion > summary:hover { background: rgba(97, 153, 26, 0.1); }
+  .acc-title-wrap { display: flex; align-items: center; gap: 10px; }
+  .acc-subtitle { font-size: 0.78rem; font-weight: 500; color: var(--muted); display: block; margin-top: 2px; }
+  .acc-chevron { font-size: 0.85rem; color: var(--ral-6018); transition: transform 0.2s ease; flex-shrink: 0; }
+  details.admin-accordion[open] > summary .acc-chevron { transform: rotate(180deg); }
+  .admin-accordion-body { padding: 4px 16px 16px; border-top: 1px solid var(--border); }
+  .admin-cat-group { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .admin-cat-group > summary { list-style: none; cursor: pointer; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 0.9rem; color: var(--ral-6018); user-select: none; }
+  .admin-cat-group > summary::-webkit-details-marker { display: none; }
+  .admin-cat-group-body { padding: 8px 12px 12px; border-top: 1px solid var(--border); }
 
-  :root {
-    --bon-scale: 1;
-  }
+  :root { --bon-scale: 1; }
   #thermalPrintArea { display: none; }
-  @page {
-    size: 72mm auto;
-    margin: 0mm;
-  }
+  @page { size: 72mm auto; margin: 0mm; }
   @media print {
-    @page {
-      size: 72mm auto;
-      margin: 0mm;
-    }
-    html, body {
-      width: 72mm !important;
-      max-width: 72mm !important;
-      height: fit-content !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #fff !important;
-      overflow: hidden !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-    header.topbar, main.container, .cart-bar, .modal-backdrop, script, link, style {
-      display: none !important;
-    }
-    #thermalPrintArea {
-      display: block !important;
-      position: static !important;
-      float: left !important;
-      box-sizing: border-box !important;
-      width: 72mm !important;
-      max-width: 72mm !important;
-      height: fit-content !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 1mm 1.5mm 1mm !important;
-      color: #000 !important;
-      background: #fff !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: calc(14pt * var(--bon-scale, 1)) !important;
-      line-height: 1.22 !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-      page-break-after: avoid !important;
-      break-after: avoid !important;
-    }
-    #thermalPrintArea > :last-child {
-      margin-bottom: 0 !important;
-      padding-bottom: 0 !important;
-      border-bottom: none !important;
-    }
-    #thermalPrintArea * {
-      color: #000 !important;
-      background: #fff !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-    }
+    html, body { width: 72mm !important; max-width: 72mm !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    header.topbar, main.container, .cart-bar, .modal-backdrop, script, link, style { display: none !important; }
+    #thermalPrintArea { display: block !important; width: 72mm !important; max-width: 72mm !important; margin: 0 !important; padding: 1mm 1.5mm !important; color: #000 !important; background: #fff !important; font-family: Arial, Helvetica, sans-serif !important; }
   }
 
-  .header-cart-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 12px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 800;
-    font-size: 0.84rem;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-  }
-  .header-cart-btn:hover { border-color: var(--ral-6018); }
-  .header-cart-btn.has-items {
-    background: var(--ral-6018);
-    border-color: var(--ral-6018);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(97, 153, 26, 0.35);
-  }
-  .header-cart-badge {
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    font-size: 0.74rem;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .header-cart-btn.has-items .header-cart-badge {
-    background: #0f1110;
-    color: #fff;
-  }
+  .header-cart-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 12px; cursor: pointer; font-weight: 800; font-size: 0.84rem; transition: all 0.15s ease; flex-shrink: 0; }
+  .header-cart-btn.has-items { background: var(--ral-6018); border-color: var(--ral-6018); color: #fff; box-shadow: 0 4px 14px rgba(97, 153, 26, 0.35); }
+  .header-cart-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 0.74rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .header-cart-btn.has-items .header-cart-badge { background: #0f1110; color: #fff; }
 
-  .recent-orders-box {
-    background: var(--surface);
-    border: 1px solid rgba(97, 153, 26, 0.45);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow);
-  }
-  .recent-order-item {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 12px;
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .recent-orders-box { background: var(--surface); border: 1px solid rgba(97, 153, 26, 0.45); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .recent-order-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
-  .pwa-step-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 13px 14px;
-    margin-bottom: 12px;
-  }
-  .pwa-step-box.highlight {
-    border-color: var(--ral-6018);
-    background: linear-gradient(145deg, rgba(97, 153, 26, 0.14), var(--surface-2) 70%);
-  }
+  .pwa-step-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; }
+  .pwa-step-box.highlight { border-color: var(--ral-6018); background: linear-gradient(145deg, rgba(97, 153, 26, 0.14), var(--surface-2) 70%); }
   .pwa-step-list { margin: 8px 0 0; padding-left: 20px; font-size: 0.86rem; line-height: 1.55; color: var(--text); }
   .pwa-step-list li { margin-bottom: 6px; }
 
   .card.sold-out-card { opacity: 0.55; border-color: rgba(224, 72, 60, 0.45); }
-  .badge-soldout {
-    display: inline-block;
-    background: rgba(224, 72, 60, 0.22);
-    border: 1px solid var(--danger);
-    color: #ff9991;
-    font-weight: 800;
-    font-size: 0.72rem;
-    padding: 3px 8px;
-    border-radius: 7px;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+  .badge-soldout { display: inline-block; background: rgba(224, 72, 60, 0.22); border: 1px solid var(--danger); color: #ff9991; font-weight: 800; font-size: 0.72rem; padding: 3px 8px; border-radius: 7px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
   .btn:disabled { opacity: 0.48; cursor: not-allowed; }
-  input[type="time"], input[type="date"] {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 7px 9px;
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
-  input[type="time"]:focus, input[type="date"]:focus {
-    outline: none;
-    border-color: var(--ral-6018);
-  }
-  .delivery-callout {
-    background: rgba(245, 183, 0, 0.14);
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    padding: 8px 11px;
-    margin: 7px 0;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #ffe28a;
-  }
-  .day-pill-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-  }
-  .day-pill-check.blocked {
-    border-color: var(--danger);
-    background: rgba(224, 72, 60, 0.18);
-    color: #ff9991;
-  }
+  input[type="time"], input[type="date"] { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-family: inherit; font-size: 0.84rem; font-weight: 700; }
+  .delivery-callout { background: rgba(245, 183, 0, 0.14); border: 2px solid var(--accent); border-radius: 10px; padding: 8px 11px; margin: 7px 0; font-size: 0.92rem; font-weight: 800; color: #ffe28a; }
+  .day-pill-check { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .day-pill-check.blocked { border-color: var(--danger); background: rgba(224, 72, 60, 0.18); color: #ff9991; }
 
-  .update-banner {
-    background: linear-gradient(145deg, rgba(97, 153, 26, 0.28), var(--surface) 75%);
-    border: 2px solid var(--ral-6018);
-    border-radius: var(--radius);
-    padding: 13px 16px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: var(--shadow);
-  }
+  .update-banner { background: linear-gradient(145deg, rgba(97, 153, 26, 0.28), var(--surface) 75%); border: 2px solid var(--ral-6018); border-radius: var(--radius); padding: 13px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
   .changelog-list { margin: 10px 0 14px; padding-left: 20px; font-size: 0.88rem; line-height: 1.55; color: var(--text); }
   .changelog-list li { margin-bottom: 7px; }
-  .btn-continue-shop {
-    width: 100%;
-    background: var(--ral-6018-soft);
-    border: 1.5px dashed var(--ral-6018);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 11px;
-    font-weight: 800;
-    font-size: 0.88rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.15s ease;
-    margin-bottom: 14px;
-  }
-  .btn-continue-shop:hover {
-    background: rgba(97, 153, 26, 0.28);
-    border-style: solid;
-  }
-  .cart-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 74px;
-    transform: translateX(-50%);
-    z-index: 55;
-    background: #141715;
-    color: #fff;
-    border: 1.5px solid var(--ral-6018);
-    border-radius: 999px;
-    padding: 9px 16px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    pointer-events: none;
-    white-space: nowrap;
-    max-width: 92vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .btn-continue-shop { width: 100%; background: var(--ral-6018-soft); border: 1.5px dashed var(--ral-6018); color: #fff; padding: 10px 14px; border-radius: 11px; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease; margin-bottom: 14px; }
+  .cart-toast { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 55; background: #141715; color: #fff; border: 1.5px solid var(--ral-6018); border-radius: 999px; padding: 9px 16px; font-size: 0.84rem; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 
   @media (max-width: 720px) {
     header.topbar { padding: 8px 12px; }
@@ -859,9 +251,7 @@
     <div id="pauseBanner" class="pause-banner hidden">
       🛑 NOT-AUS AKTIV: Aktuell ist vor Ort am Truck extrem viel los – Online-Vorbestellungen sind vorübergehend gestoppt! Bitte versuche es später nochmal oder komm direkt an den Truck.
     </div>
-
     <div id="guestLiveTracker" class="guest-tracker-card hidden"></div>
-
     <div id="pwaInstallBanner" class="loc-bar hidden" style="border-color: var(--ral-6018); background: linear-gradient(145deg, rgba(97, 153, 26, 0.16), var(--surface) 75%);">
       <div style="flex:1;min-width:200px;">
         <div style="font-weight:800;font-size:0.9rem;color:#fff;">📲 Als App auf deinem Smartphone speichern</div>
@@ -872,7 +262,6 @@
         <button type="button" class="btn btn-sm" id="btnDismissPwaBanner" title="Ausblenden">✕</button>
       </div>
     </div>
-
     <div id="recentOrdersBox" class="recent-orders-box hidden"></div>
 
     <div class="loc-bar">
@@ -919,7 +308,7 @@
           <option value="ALL">Alle inkl. Erledigt</option>
           <option value="DONE">Nur Erledigt</option>
         </select>
-        <button type="button" class="btn btn-sm" id="btnTestSound" title="Signalton prüfen und auf dem Tablet aktivieren">🔔 Ton testen</button>
+        <button type="button" class="btn btn-sm" id="btnTestSound">🔔 Ton testen</button>
         <button type="button" class="btn btn-sm btn-notaus" id="btnTogglePauseT1">🛑 Not-Aus Truck 1</button>
         <button type="button" class="btn btn-sm btn-notaus" id="btnTogglePauseT2">🛑 Not-Aus Truck 2</button>
       </div>
@@ -943,7 +332,7 @@
           <span style="font-size:1.25rem;">🛑</span>
           <div>
             <div>App-Schalter, Not-Aus, Slots &amp; Wochenspecial</div>
-            <span class="acc-subtitle">App generell EIN/AUS mit Hinweis, Not-Aus je Truck, Slot-Limit &amp; Wochenspecial</span>
+            <span class="acc-subtitle">App EIN/AUS, Not-Aus je Truck, Slot-Limit &amp; Wochenspecial zentral pflegen</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
@@ -953,17 +342,17 @@
           <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;">⚡ Genereller App-Schalter (gesamte Vorbestell-App)</div>
           <div class="row-flex" style="margin-bottom:10px;">
             <button type="button" class="btn btn-primary" id="btnAdminToggleAppOnline">🟢 App ist EIN — Klicken zum Ausschalten</button>
-            <span id="adminAppOnlineStatusText" style="font-size:0.84rem;color:var(--ok);font-weight:700;">Status: App ONLINE (Vorbestellungen möglich)</span>
+            <span id="adminAppOnlineStatusText" style="font-size:0.84rem;color:var(--ok);font-weight:700;">Status: App ONLINE</span>
           </div>
           <label style="display:block;font-size:0.82rem;color:var(--muted);font-weight:700;margin-bottom:5px;">Hinweistext für Kunden, wenn die App ausgeschaltet ist:</label>
-          <textarea id="appOfflineMsgInput" rows="2" placeholder="z. B. Wir machen Betriebsurlaub bis 10.01. – danach sind wir wieder wie gewohnt für euch da!" style="width:100%;resize:vertical;"></textarea>
+          <textarea id="appOfflineMsgInput" rows="2" style="width:100%;resize:vertical;"></textarea>
           <div class="row-flex" style="justify-content:flex-end;margin-top:6px;">
             <button type="button" class="btn btn-primary btn-sm" id="btnSaveAppOfflineMsg">Hinweistext speichern</button>
           </div>
         </div>
 
         <div style="margin-bottom:14px;padding-top:10px;border-top:1px solid var(--border);">
-          <div style="font-weight:800;font-size:0.88rem;margin-bottom:8px;">🛑 Truck-spezifischer Not-Aus (bei akutem Andrang vor Ort)</div>
+          <div style="font-weight:800;font-size:0.88rem;margin-bottom:8px;">🛑 Truck-spezifischer Not-Aus</div>
           <div class="row-flex" style="margin-bottom:8px;">
             <button type="button" class="btn btn-notaus" id="btnAdminTogglePauseT1">🛑 NOT-AUS Truck 1</button>
             <button type="button" class="btn btn-notaus" id="btnAdminTogglePauseT2">🛑 NOT-AUS Truck 2</button>
@@ -979,11 +368,11 @@
         </div>
 
         <div style="padding-top:10px;border-top:1px solid var(--border);">
-          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;">Wochenspecial bearbeiten:</div>
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;">Wochenspecial bearbeiten (einzige Quelle für Bestell-App &amp; Monitore):</div>
           <div class="row-flex">
-            <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel (z. B. Pulled Duck Burger)" style="min-width:240px;flex:1;" />
+            <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel" style="min-width:220px;flex:1;" />
             <input type="number" id="specialPriceInput" step="0.10" placeholder="Preis €" style="width:95px;" />
-            <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;flex:2;" />
+            <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten (kommagetrennt)" style="min-width:240px;flex:2;" />
             <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
           </div>
         </div>
@@ -996,86 +385,48 @@
           <span style="font-size:1.25rem;">🎪</span>
           <div>
             <div id="adminCmtTitleText">Messe-Modus: CMT Stuttgart (Truck 2 fix)</div>
-            <span class="acc-subtitle">7 Tage (Mo–So) · Truck 2 fest in Stuttgart · Truck 1 max. 1 Standort/Tag frei wählbar · Lieferung &amp; Pause</span>
+            <span class="acc-subtitle">7 Tage (Mo–So) · Truck 2 fest in Stuttgart · Truck 1 max. 1 Standort/Tag · Lieferung &amp; Pause</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
       </summary>
       <div class="admin-accordion-body" style="padding-top:12px;">
         <label class="switch-row">
-          <span><strong>CMT Messe-Modus aktivieren</strong> (Stuttgart immer <strong>Foodtruck 2</strong> · alle anderen Standorte nur <strong>Foodtruck 1</strong>, max. 1 Standort pro Tag frei wählbar)</span>
+          <span><strong>CMT Messe-Modus aktivieren</strong></span>
           <input type="checkbox" id="toggleCmtEnabled" />
         </label>
-
         <div style="margin:10px 0 12px;padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;">
-          <div style="font-weight:800;font-size:0.86rem;margin-bottom:8px;">🟡 Stuttgart / CMT Messe — Feste Zuweisung</div>
           <div class="row-flex" style="gap:8px;align-items:center;">
-            <select id="cmtTruckSelect" style="min-width:220px;font-weight:700;" aria-label="Truck für Stuttgart CMT" disabled>
+            <select id="cmtTruckSelect" style="min-width:220px;font-weight:700;" disabled>
               <option value="Truck 2" selected>🟡 Foodtruck 2 (fest in Stuttgart)</option>
             </select>
-            <input type="text" id="cmtLabelInput" placeholder="Standortname (z. B. Stuttgart — CMT Messe)" style="flex:1;min-width:210px;" />
+            <input type="text" id="cmtLabelInput" placeholder="Standortname" style="flex:1;min-width:210px;" />
           </div>
-
-          <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
-            <div style="font-weight:800;font-size:0.86rem;margin-bottom:6px;">🟢 Foodtruck 1 — Frei wählbarer Einzelstandort pro Tag (bei aktivem Stuttgart)</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">
-              Ist Stuttgart aktiv, fährt <strong>Foodtruck 2</strong> fest in Stuttgart. Für die übrigen Standorte ist ausschließlich <strong>Foodtruck 1</strong> verfügbar und hat pro Tag genau <strong>einen</strong> frei wählbaren Standort.
-            </div>
-            <div id="cmtTruck1DailyWrap" style="display:flex;flex-direction:column;gap:7px;"></div>
-          </div>
-          <div id="adminCmtConflictHint" class="hidden" style="margin-top:10px;font-size:0.79rem;color:#ffe28a;line-height:1.4;"></div>
+          <div id="cmtTruck1DailyWrap" style="display:flex;flex-direction:column;gap:7px;margin-top:12px;"></div>
+          <div id="adminCmtConflictHint" class="hidden" style="margin-top:10px;font-size:0.79rem;color:#ffe28a;"></div>
         </div>
-
         <div class="row-flex" style="margin:10px 0 12px;gap:10px;">
-          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Zeitfenster Von:
-            <input type="time" id="cmtStartTimeInput" value="11:00" style="margin-left:4px;" />
-          </label>
-          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Bis:
-            <input type="time" id="cmtEndTimeInput" value="20:00" style="margin-left:4px;" />
-          </label>
-          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Liefergebühr (€, 0 = kostenlos):
-            <input type="number" id="cmtDeliveryFeeInput" min="0" step="0.50" value="0.00" style="width:92px;margin-left:4px;" />
-          </label>
-          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Kostenlos ab (€, 0 = aus):
-            <input type="number" id="cmtFreeDeliveryFromInput" min="0" step="1.00" value="0.00" style="width:92px;margin-left:4px;" />
-          </label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Von: <input type="time" id="cmtStartTimeInput" value="11:00" /></label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Bis: <input type="time" id="cmtEndTimeInput" value="20:00" /></label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Gebühr (€): <input type="number" id="cmtDeliveryFeeInput" min="0" step="0.50" value="0.00" style="width:92px;" /></label>
+          <label style="font-size:0.82rem;color:var(--muted);font-weight:700;">Kostenlos ab (€): <input type="number" id="cmtFreeDeliveryFromInput" min="0" step="1.00" value="0.00" style="width:92px;" /></label>
           <button type="button" class="btn btn-primary btn-sm" id="btnSaveCmtSettings">CMT-Einstellungen speichern</button>
         </div>
-
         <div style="padding-top:12px;border-top:1px solid var(--border);">
-          <div style="font-weight:800;font-size:0.88rem;margin-bottom:8px;">🚚 Lieferung aussetzen (Sofort, tageweise oder Zeitraum)</div>
           <label class="switch-row">
-            <span>⛔ Lieferung <strong>sofort aussetzen</strong> (nur „Selbstabholung direkt am Truck“ möglich)</span>
+            <span>⛔ Lieferung <strong>sofort aussetzen</strong></span>
             <input type="checkbox" id="toggleCmtDeliveryPaused" />
           </label>
-
-          <div style="margin:10px 0;">
-            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:6px;">Tageweise aussetzen (angehakte Wochentage = keine Lieferung):</div>
-            <div class="row-flex" id="cmtBlockedDaysWrap" style="gap:6px;"></div>
+          <div class="row-flex" id="cmtBlockedDaysWrap" style="gap:6px;margin:10px 0;"></div>
+          <div class="row-flex" style="gap:8px;margin-bottom:8px;">
+            <label style="font-size:0.8rem;color:var(--muted);">Von: <input type="date" id="cmtPauseFromInput" /></label>
+            <label style="font-size:0.8rem;color:var(--muted);">Bis: <input type="date" id="cmtPauseToInput" /></label>
+            <label style="font-size:0.8rem;color:var(--muted);">Zeit Von: <input type="time" id="cmtPauseTimeFromInput" /></label>
+            <label style="font-size:0.8rem;color:var(--muted);">Zeit Bis: <input type="time" id="cmtPauseTimeToInput" /></label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveCmtPauseRange">Zeitraum speichern</button>
+            <button type="button" class="btn btn-sm" id="btnClearCmtPauseRange">Löschen</button>
           </div>
-
-          <div style="margin:12px 0 8px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;">
-            <div style="font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:8px;">Zeitraum aussetzen (Datum Von–Bis und optional Uhrzeitfenster):</div>
-            <div class="row-flex" style="gap:8px;margin-bottom:8px;">
-              <label style="font-size:0.8rem;color:var(--muted);">Datum Von:
-                <input type="date" id="cmtPauseFromInput" style="margin-left:4px;" />
-              </label>
-              <label style="font-size:0.8rem;color:var(--muted);">Datum Bis:
-                <input type="date" id="cmtPauseToInput" style="margin-left:4px;" />
-              </label>
-            </div>
-            <div class="row-flex" style="gap:8px;">
-              <label style="font-size:0.8rem;color:var(--muted);">Optional Uhrzeit Von:
-                <input type="time" id="cmtPauseTimeFromInput" style="margin-left:4px;" />
-              </label>
-              <label style="font-size:0.8rem;color:var(--muted);">Uhrzeit Bis:
-                <input type="time" id="cmtPauseTimeToInput" style="margin-left:4px;" />
-              </label>
-              <button type="button" class="btn btn-primary btn-sm" id="btnSaveCmtPauseRange">Zeitraum speichern</button>
-              <button type="button" class="btn btn-sm" id="btnClearCmtPauseRange">Zeitraum löschen</button>
-            </div>
-          </div>
-          <div id="adminCmtStatusSummary" style="font-size:0.82rem;color:var(--muted);font-weight:700;margin-top:6px;"></div>
+          <div id="adminCmtStatusSummary" style="font-size:0.82rem;color:var(--muted);font-weight:700;"></div>
         </div>
       </div>
     </details>
@@ -1086,16 +437,13 @@
           <span style="font-size:1.25rem;">🚚</span>
           <div>
             <div>Standorte &amp; Truck-Routenplan</div>
-            <span class="acc-subtitle">Truck 1 / Truck 2 pro Wochentag zuweisen oder Standorte aussetzen</span>
+            <span class="acc-subtitle">Truck-Zuweisung &amp; Zeiten pro Wochentag</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
       </summary>
       <div class="admin-accordion-body">
         <div class="row-flex" style="justify-content:space-between;margin-top:12px;margin-bottom:8px;">
-          <p style="font-size:0.82rem;color:var(--muted);margin:0;flex:1;">
-            Lege fest, welcher Foodtruck an welchem Tag &amp; Standort steht. Neue Bestellungen landen automatisch im Leitstand des zugewiesenen Trucks.
-          </p>
           <button type="button" class="btn btn-sm" id="btnResetScheduleDefaults">Standard-Tourenplan wiederherstellen</button>
         </div>
         <div id="adminScheduleList"></div>
@@ -1108,45 +456,26 @@
           <span style="font-size:1.25rem;">🖨️</span>
           <div>
             <div>Bondrucker (Epson TM-m30III), Ton &amp; Live-Tracker</div>
-            <span class="acc-subtitle">Signalton, Auto-Bon-Druck, Drucker-IP (9100) &amp; Gäste-Statusanzeige</span>
+            <span class="acc-subtitle">Signalton, Auto-Bon-Druck &amp; Gäste-Statusanzeige</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
       </summary>
       <div class="admin-accordion-body" style="padding-top:12px;">
-        <label class="switch-row">
-          <span>Akustischen Signalton im Leitstand aktivieren (wiederholt alle 15 Sek. bei neuen Bestellungen)</span>
-          <input type="checkbox" id="toggleSoundAlert" checked />
-        </label>
-        <label class="switch-row">
-          <span>Live-Status-Tracker beim Gast anzeigen (Eingegangen / Bestätigt / In Arbeit / Abholbereit)</span>
-          <input type="checkbox" id="toggleGuestTracker" checked />
-        </label>
-        <label class="switch-row">
-          <span>Auto-Bon-Druck (Epson TM-m30III) im Leitstand bei neu eingehender Bestellung auslösen</span>
-          <input type="checkbox" id="toggleAutoPrint" />
-        </label>
-        <label class="switch-row">
-          <span>Direkten Print-Gateway im Truck-Netz verwenden (umgeht Android-Druckdialog)</span>
-          <input type="checkbox" id="togglePrintGateway" />
-        </label>
-        <div class="row-flex" style="margin-top:10px;margin-bottom:4px;">
-          <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">Print-Gateway URL (im Truck-Netz):
-            <input type="text" id="printGatewayUrlInput" placeholder="http://10.231.137.100:8765/print" style="width:100%;margin-top:4px;" />
-          </label>
-          <label style="width:180px;font-size:0.84rem;color:var(--muted);">Drucker-IP (Port 9100):
-            <input type="text" id="printerIpInput" placeholder="10.231.137.182" style="width:100%;margin-top:4px;" />
-          </label>
-          <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway" style="align-self:flex-end;">Druck-Ziel speichern</button>
+        <label class="switch-row"><span>Akustischen Signalton im Leitstand aktivieren</span><input type="checkbox" id="toggleSoundAlert" checked /></label>
+        <label class="switch-row"><span>Live-Status-Tracker beim Gast anzeigen</span><input type="checkbox" id="toggleGuestTracker" checked /></label>
+        <label class="switch-row"><span>Auto-Bon-Druck im Leitstand</span><input type="checkbox" id="toggleAutoPrint" /></label>
+        <label class="switch-row"><span>Direkten Print-Gateway verwenden</span><input type="checkbox" id="togglePrintGateway" /></label>
+        <div class="row-flex" style="margin-top:10px;">
+          <input type="text" id="printGatewayUrlInput" style="flex:1;min-width:220px;" />
+          <input type="text" id="printerIpInput" style="width:170px;" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintGateway">Druck-Ziel speichern</button>
         </div>
-        <div class="row-flex" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);justify-content:space-between;">
-          <label style="flex:1;min-width:220px;font-size:0.84rem;color:var(--muted);">
-            Bon-Schriftgröße: <strong id="bonFontScaleLabel" style="color:#fff;">100%</strong>
-            <div class="row-flex" style="gap:10px;margin-top:6px;">
-              <input type="range" id="bonFontScaleRange" min="75" max="135" step="5" value="100" style="flex:1;accent-color:var(--ral-6018);cursor:pointer;" />
-              <button type="button" class="btn btn-sm" id="btnResetBonFontScale">100% Standard</button>
-            </div>
+        <div class="row-flex" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <label style="flex:1;">Bon-Schriftgröße: <strong id="bonFontScaleLabel">100%</strong>
+            <input type="range" id="bonFontScaleRange" min="75" max="135" step="5" value="100" style="width:100%;" />
           </label>
+          <button type="button" class="btn btn-sm" id="btnResetBonFontScale">100% Standard</button>
         </div>
       </div>
     </details>
@@ -1156,15 +485,15 @@
         <div class="acc-title-wrap">
           <span style="font-size:1.25rem;">🍔</span>
           <div>
-            <div>Speisekarte, Preise &amp; Extras (ohne Ausverkauft-Schalter)</div>
-            <span class="acc-subtitle">Preise, Namen, Zutaten &amp; Extras pflegen · Ausverkauft wird ausschließlich in FusionControl geschaltet</span>
+            <div>Speisekarte bearbeiten (Name, Zutaten, Preise &amp; Extras)</div>
+            <span class="acc-subtitle">Ausverkauft-Schalter für Truck 1 &amp; Truck 2 liegen ausschließlich in FusionControl</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
       </summary>
       <div class="admin-accordion-body">
         <div class="lock-note" style="margin-top:12px;">
-          ℹ️ <strong>Klare Trennung:</strong> Hier bearbeitest du Namen, Zutaten/Beschreibung, Preise und Extras. <strong>Ausverkauft</strong> für Truck 1 &amp; Truck 2 schaltest du ausschließlich in <strong>FusionControl</strong>.
+          ℹ️ <strong>Saubere Trennung:</strong> Hier bearbeitest du Produkte, Preise, Zutaten/Beschreibung und Extras. „Ausverkauft“ pro Truck wird ausschließlich in <strong>FusionControl</strong> geschaltet.
         </div>
         <div id="adminMenuList"></div>
       </div>
@@ -1176,7 +505,7 @@
           <span style="font-size:1.25rem;">🔗</span>
           <div>
             <div>QR-Code Links &amp; Logo</div>
-            <span class="acc-subtitle">Gäste-Bestelllink, Tablet-Leitstand-URL &amp; eigenes Header-Emblem</span>
+            <span class="acc-subtitle">Gäste-Bestelllink, Tablet-Leitstand-URL &amp; Emblem</span>
           </div>
         </div>
         <span class="acc-chevron">▼</span>
@@ -1185,11 +514,10 @@
         <div class="row-flex" style="gap:8px;align-items:center;">
           <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp" />
           <button type="button" class="btn btn-sm" id="btnResetLogoDefault">Standard-Logo (Logo_PNG.jpg)</button>
-          <span style="font-size:0.8rem;color:var(--muted);">Standardmäßig wird <code>./Logo_PNG.jpg</code> geladen (kein Base64 im Quellcode). Upload max. 150 KB.</span>
         </div>
-        <div style="margin-top:12px;font-size:0.85rem;color:var(--muted);line-height:1.7;">
-          <div>Universal-Link für Gäste (QR-Code): <code id="qrTargetUrl"></code></div>
-          <div>Direkt-Link für Tablet-Splitscreen (Leitstand): <code id="tabletTargetUrl"></code></div>
+        <div style="margin-top:12px;font-size:0.85rem;color:var(--muted);">
+          <div>Universal-Link für Gäste: <code id="qrTargetUrl"></code></div>
+          <div>Direkt-Link für Tablet-Splitscreen: <code id="tabletTargetUrl"></code></div>
         </div>
       </div>
     </details>
@@ -1202,268 +530,28 @@
 </div>
 <div class="cart-toast hidden" id="cartToast"></div>
 
-<div class="modal-backdrop hidden" id="customModal">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-      <div>
-        <div id="modalBadge"></div>
-        <h3 id="modalTitle" style="margin:4px 0 2px;"></h3>
-        <div id="modalDesc" style="font-size:0.83rem;color:var(--muted);"></div>
-      </div>
-      <button class="btn btn-sm" id="closeCustomModal">✕</button>
-    </div>
-
-    <div id="modalNoDeselectNote" class="lock-note hidden">
-      🥗 Fertig zubereitet – bei diesem Artikel können keine Zutaten abgewählt werden.
-    </div>
-
-    <div id="modalIngredientsSection">
-      <div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Zutaten abwählen</div>
-      <div class="opt-list" id="modalIngredientsList"></div>
-    </div>
-
-    <div id="modalExtrasSection">
-      <div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Extras hinzufügen</div>
-      <div class="opt-list" id="modalExtrasList"></div>
-    </div>
-
-    <div id="modalFreeSauceBox" class="hidden" style="margin-top:12px;">
-      <label id="modalFreeSauceLabel" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Inklusive Soße deiner Wahl wählen:</label>
-      <select id="modalFreeSauceSelect" style="width:100%;"></select>
-    </div>
-
-    <div id="modalSauceSwapBox" class="hidden" style="margin-top:12px;">
-      <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;" id="modalSauceSwapLabel">Soße wechseln (0,00 €):</label>
-      <select id="modalSauceSwapSelect" style="width:100%;"></select>
-    </div>
-
-    <div id="modalCustomNoteBox" style="margin-top:12px;">
-      <label for="modalCustomNoteInput" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Extra Wünsche (optional):</label>
-      <input type="text" id="modalCustomNoteInput" placeholder="z. B. extra knusprig, gut durchgebraten, ohne Eiswürfel..." style="width:100%;" />
-    </div>
-
-    <div id="modalMealSection" class="opt-row" style="margin-top:12px;">
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
-        <input type="checkbox" id="modalMealCheck" />
-        <span>Als Menü (+5,00 €: Pommes + 0,5l Getränk)</span>
-      </label>
-    </div>
-
-    <div id="modalMealDrinkBox" class="hidden" style="margin-top:10px;">
-      <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Getränk (0,5l) für Menü wählen:</label>
-      <select id="modalMealDrinkSelect" style="width:100%;"></select>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;margin-top:8px;">
-        <input type="checkbox" id="modalMealCcfCheck" />
-        <span>Upgrade auf Chilli Cheese Fries statt normaler Pommes (+2,00 €)</span>
-      </label>
-    </div>
-
-    <div class="opt-row" style="margin-top:14px;">
-      <span style="font-weight:700;">Menge:</span>
-      <div class="row-flex" style="gap:8px;align-items:center;">
-        <button type="button" class="btn btn-sm" id="modalQtyMinus" style="min-width:34px;font-size:1rem;">−</button>
-        <strong id="modalQtyValue" style="min-width:24px;text-align:center;font-size:1rem;">1</strong>
-        <button type="button" class="btn btn-sm" id="modalQtyPlus" style="min-width:34px;font-size:1rem;">+</button>
-      </div>
-    </div>
-
-    <div class="row-flex" style="justify-content:space-between;margin-top:14px;">
-      <strong id="modalTotalPrice" style="font-size:1.1rem;">0,00 €</strong>
-      <button class="btn btn-primary" id="addCustomizedToCart">In den Warenkorb</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop hidden" id="checkoutModal">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;">Deine Bestellung &amp; Abholzeit</h3>
-      <button class="btn btn-sm" id="closeCheckoutModal">✕</button>
-    </div>
-
-    <div id="checkoutItemsList" style="margin:12px 0 10px;"></div>
-    <button type="button" class="btn-continue-shop" id="btnContinueShoppingTop">➕ Weiter einkaufen / noch etwas dazubestellen</button>
-
-    <div style="font-weight:700;font-size:0.88rem;">Wähle deine Abholzeit aus</div>
-    <div class="slot-grid" id="slotGrid"></div>
-
-    <div id="cmtFulfillmentBox" class="pay-box hidden" style="border-color:var(--ral-6018);">
-      <div style="font-weight:800;font-size:0.88rem;">🎪 CMT Stuttgart — Abholung oder Lieferung wählen</div>
-      <label class="pay-option">
-        <input type="radio" name="cmtFulfillment" id="cmtOptPickup" value="pickup" checked />
-        <span>🍔 Selbstabholung direkt am Truck</span>
-      </label>
-      <label class="pay-option" id="cmtOptDeliveryLabel">
-        <input type="radio" name="cmtFulfillment" id="cmtOptDelivery" value="delivery" />
-        <span id="cmtOptDeliveryText">🚚 Lieferung (Halle &amp; Tor — kostenlos)</span>
-      </label>
-      <div id="cmtDeliveryPausedNote" class="lock-note hidden" style="margin-top:8px;margin-bottom:0;"></div>
-      <div id="cmtDeliveryFields" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
-        <div style="font-size:0.8rem;color:var(--accent);font-weight:700;margin-bottom:6px;">Pflichtangaben für die Lieferung auf dem Messegelände:</div>
-        <div class="row-flex">
-          <input type="text" id="cmtHallInput" placeholder="Halle * (z. B. Halle 1)" style="flex:1;min-width:140px;" />
-          <input type="text" id="cmtGateInput" placeholder="Tor * (z. B. Tor 3)" style="flex:1;min-width:140px;" />
-        </div>
-      </div>
-    </div>
-
-    <div class="confirm-box">
-      <div id="checkoutConfirmHeading" style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Gewählter Abholort &amp; Uhrzeit</div>
-      <div id="checkoutLocationDisplay" style="font-weight:800;font-size:0.96rem;margin:3px 0 8px;color:#fff;"></div>
-      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;">
-        <input type="checkbox" id="confirmLocationCheck" style="margin-top:3px;" />
-        <span id="confirmLocationLabelText">Ich bestätige ausdrücklich, dass ich meine Bestellung am oben genannten Standort, Wochentag &amp; zur gewählten Uhrzeit abhole.</span>
-      </label>
-    </div>
-
-    <div style="font-weight:700;font-size:0.88rem;margin-top:10px;">Pflichtangaben für die Abholung</div>
-    <div class="row-flex" style="margin-top:6px;">
-      <input type="text" id="customerNameInput" name="name" autocomplete="name" placeholder="Dein Name *" required style="flex:1;min-width:160px;" />
-      <input type="tel" id="customerPhoneInput" name="tel" autocomplete="tel" placeholder="Handynummer für Rückfragen *" required style="flex:1;min-width:160px;" />
-    </div>
-    <div class="row-flex" style="justify-content:space-between;margin-top:6px;">
-      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:0.8rem;color:var(--muted);">
-        <input type="checkbox" id="rememberCustomerCheck" checked />
-        <span>Name &amp; Handynummer für die nächste Bestellung auf diesem Gerät merken</span>
-      </label>
-      <a id="clearSavedCustomerBtn" class="hidden" style="font-size:0.76rem;color:var(--muted);text-decoration:underline;cursor:pointer;">Gespeicherte Daten löschen</a>
-    </div>
-
-    <div class="pay-box">
-      <div style="font-weight:800;font-size:0.86rem;">Sichere Online-Zahlung über Stripe Checkout</div>
-      <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Du wirst zu Stripe weitergeleitet (Karten, Apple Pay, Google Pay, PayPal). Erst nach Zahlung geht die Bestellung in den Leitstand.</div>
-      <label class="pay-option">
-        <input type="radio" name="onlinePayMethod" value="Stripe Checkout" checked />
-        <span>Stripe Checkout (Karten, Apple Pay, Google Pay, PayPal)</span>
-      </label>
-    </div>
-
-    <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.8rem;color:var(--muted);margin:10px 0;">
-      <input type="checkbox" id="confirmPrivacyCheck" style="margin-top:2px;" />
-      <span>Ich habe die Hinweise zu <a id="inlinePrivacyLink" style="color:var(--ral-6018);text-decoration:underline;">Datenschutz &amp; Impressum</a> zur Kenntnis genommen.</span>
-    </label>
-
-    <div class="row-flex" style="justify-content:space-between;margin-top:14px;gap:10px;">
-      <strong id="checkoutTotalText" style="font-size:1.15rem;">Gesamt: 0,00 €</strong>
-      <div class="row-flex" style="gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-        <button type="button" class="btn" id="btnContinueShoppingBottom">← Weiter einkaufen</button>
-        <button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen &amp; bestellen</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop hidden" id="legalModal">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 id="legalModalTitle" style="margin:0;">Impressum &amp; Datenschutz</h3>
-      <button class="btn btn-sm" id="closeLegalModal">✕</button>
-    </div>
-    <div id="legalModalBody" style="font-size:0.85rem;line-height:1.55;color:var(--text);"></div>
-  </div>
-</div>
-
-<div class="modal-backdrop hidden" id="pwaGuideModal">
-  <div class="modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;">📲 Als App auf dem Home-Bildschirm speichern</h3>
-      <button type="button" class="btn btn-sm" id="closePwaGuideModal">✕</button>
-    </div>
-    <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
-      So hast du die FusionFoodTruck-App immer direkt als Icon auf deinem Smartphone – ohne App Store und mit schneller Vorbestellung.
-    </p>
-    <div id="pwaGuideIos" class="pwa-step-box">
-      <div style="font-weight:800;font-size:0.94rem;color:#fff;">🍎 iPhone &amp; iPad (Safari)</div>
-      <ol class="pwa-step-list">
-        <li>Öffne diese Seite in <strong>Safari</strong>.</li>
-        <li>Tippe unten (oder oben) in der Leiste auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil nach oben <strong>⬆️</strong>).</li>
-        <li>Scrolle im Menü etwas nach unten und tippe auf <strong>„Zum Home-Bildschirm“</strong> (<strong>➕</strong>).</li>
-        <li>Tippe oben rechts auf <strong>„Hinzufügen“</strong> – fertig!</li>
-      </ol>
-    </div>
-    <div id="pwaGuideAndroid" class="pwa-step-box">
-      <div style="font-weight:800;font-size:0.94rem;color:#fff;">🤖 Android (Chrome)</div>
-      <ol class="pwa-step-list">
-        <li>Tippe oben rechts im Browser auf das <strong>Drei-Punkte-Menü</strong> (<strong>⋮</strong>).</li>
-        <li>Wähle <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.</li>
-        <li>Bestätige mit <strong>„Installieren“</strong> bzw. <strong>„Hinzufügen“</strong> – fertig!</li>
-      </ol>
-    </div>
-    <div class="row-flex" style="justify-content:flex-end;margin-top:10px;">
-      <button type="button" class="btn btn-primary btn-sm" id="btnClosePwaGuideOk">Verstanden</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop hidden" id="changelogModal">
-  <div class="modal" style="max-width:480px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="margin:0;" id="changelogModalTitle">✨ Neu in Version v3.62</h3>
-      <button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button>
-    </div>
-    <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">Folgende Verbesserungen sind in dieser Version neu dabei:</p>
-    <ul class="changelog-list" id="changelogModalList"></ul>
-    <div class="row-flex" style="justify-content:flex-end;">
-      <button type="button" class="btn btn-primary btn-sm" id="btnCloseChangelogOk">Super, verstanden!</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop hidden" id="pinModal">
-  <div class="modal" style="max-width:360px;">
-    <h3 id="pinModalTitle" style="margin-top:0;">Team-Zugang (PIN)</h3>
-    <p style="font-size:0.85rem;color:var(--muted);">Bitte Team-PIN / Zugangsschlüssel eingeben (Leitstand &amp; Admin).</p>
-    <div id="pinInputMount" style="margin-bottom:12px;"></div>
-    <div class="row-flex" style="justify-content:flex-end;">
-      <button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button>
-      <button class="btn btn-primary btn-sm" id="confirmPinBtn">Bestätigen</button>
-    </div>
-  </div>
-</div>
+<!-- Modals -->
+<div class="modal-backdrop hidden" id="customModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div><div id="modalBadge"></div><h3 id="modalTitle" style="margin:4px 0 2px;"></h3><div id="modalDesc" style="font-size:0.83rem;color:var(--muted);"></div></div><button class="btn btn-sm" id="closeCustomModal">✕</button></div><div id="modalNoDeselectNote" class="lock-note hidden">🥗 Fertig zubereitet.</div><div id="modalIngredientsSection"><div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Zutaten abwählen</div><div class="opt-list" id="modalIngredientsList"></div></div><div id="modalExtrasSection"><div style="font-weight:700;font-size:0.88rem;margin-top:12px;">Extras hinzufügen</div><div class="opt-list" id="modalExtrasList"></div></div><div id="modalFreeSauceBox" class="hidden" style="margin-top:12px;"><label id="modalFreeSauceLabel" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Soße wählen:</label><select id="modalFreeSauceSelect" style="width:100%;"></select></div><div id="modalSauceSwapBox" class="hidden" style="margin-top:12px;"><label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;" id="modalSauceSwapLabel">Soße wechseln:</label><select id="modalSauceSwapSelect" style="width:100%;"></select></div><div id="modalCustomNoteBox" style="margin-top:12px;"><label for="modalCustomNoteInput" style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:5px;">Extra Wünsche:</label><input type="text" id="modalCustomNoteInput" style="width:100%;" /></div><div id="modalMealSection" class="opt-row" style="margin-top:12px;"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;"><input type="checkbox" id="modalMealCheck" /><span>Als Menü (+5,00 €: Pommes + 0,5l Getränk)</span></label></div><div id="modalMealDrinkBox" class="hidden" style="margin-top:10px;"><select id="modalMealDrinkSelect" style="width:100%;"></select><label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.84rem;font-weight:600;margin-top:8px;"><input type="checkbox" id="modalMealCcfCheck" /><span>Upgrade auf Chilli Cheese Fries (+2,00 €)</span></label></div><div class="opt-row" style="margin-top:14px;"><span>Menge:</span><div class="row-flex" style="gap:8px;"><button type="button" class="btn btn-sm" id="modalQtyMinus">−</button><strong id="modalQtyValue">1</strong><button type="button" class="btn btn-sm" id="modalQtyPlus">+</button></div></div><div class="row-flex" style="justify-content:space-between;margin-top:14px;"><strong id="modalTotalPrice">0,00 €</strong><button class="btn btn-primary" id="addCustomizedToCart">In den Warenkorb</button></div></div></div>
+<div class="modal-backdrop hidden" id="checkoutModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">Deine Bestellung &amp; Abholzeit</h3><button class="btn btn-sm" id="closeCheckoutModal">✕</button></div><div id="checkoutItemsList" style="margin:12px 0 10px;"></div><button type="button" class="btn-continue-shop" id="btnContinueShoppingTop">➕ Weiter einkaufen</button><div class="slot-grid" id="slotGrid"></div><div id="cmtFulfillmentBox" class="pay-box hidden"><label class="pay-option"><input type="radio" name="cmtFulfillment" id="cmtOptPickup" value="pickup" checked /><span>🍔 Selbstabholung</span></label><label class="pay-option" id="cmtOptDeliveryLabel"><input type="radio" name="cmtFulfillment" id="cmtOptDelivery" value="delivery" /><span id="cmtOptDeliveryText">🚚 Lieferung</span></label><div id="cmtDeliveryPausedNote" class="lock-note hidden"></div><div id="cmtDeliveryFields" class="hidden"><input type="text" id="cmtHallInput" placeholder="Halle *" /><input type="text" id="cmtGateInput" placeholder="Tor *" /></div></div><div class="confirm-box"><div id="checkoutConfirmHeading" style="font-size:0.78rem;color:var(--muted);font-weight:700;">Gewählter Abholort &amp; Uhrzeit</div><div id="checkoutLocationDisplay" style="font-weight:800;margin:3px 0 8px;"></div><label style="display:flex;gap:8px;font-size:0.84rem;"><input type="checkbox" id="confirmLocationCheck" /><span id="confirmLocationLabelText">Bestätigung</span></label></div><div class="row-flex"><input type="text" id="customerNameInput" placeholder="Dein Name *" style="flex:1;" /><input type="tel" id="customerPhoneInput" placeholder="Handynummer *" style="flex:1;" /></div><div class="row-flex" style="margin-top:6px;"><label style="font-size:0.8rem;"><input type="checkbox" id="rememberCustomerCheck" checked /> Daten merken</label><a id="clearSavedCustomerBtn" class="hidden">Löschen</a></div><div class="pay-box"><label class="pay-option"><input type="radio" name="onlinePayMethod" value="Stripe Checkout" checked /><span>Stripe Checkout</span></label></div><label style="display:flex;gap:8px;font-size:0.8rem;margin:10px 0;"><input type="checkbox" id="confirmPrivacyCheck" /><span><a id="inlinePrivacyLink" style="color:var(--ral-6018);">Datenschutz &amp; Impressum</a> akzeptiert</span></label><div class="row-flex" style="justify-content:space-between;"><strong id="checkoutTotalText">Gesamt: 0,00 €</strong><div class="row-flex"><button type="button" class="btn" id="btnContinueShoppingBottom">← Weiter einkaufen</button><button class="btn btn-primary btn-lg" id="submitOrderBtn">Jetzt online bezahlen &amp; bestellen</button></div></div></div></div>
+<div class="modal-backdrop hidden" id="legalModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 id="legalModalTitle" style="margin:0;"></h3><button class="btn btn-sm" id="closeLegalModal">✕</button></div><div id="legalModalBody"></div></div></div>
+<div class="modal-backdrop hidden" id="pwaGuideModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 style="margin:0;">📲 Als App speichern</h3><button type="button" class="btn btn-sm" id="closePwaGuideModal">✕</button></div><div id="pwaGuideIos" class="pwa-step-box"></div><div id="pwaGuideAndroid" class="pwa-step-box"></div><button type="button" class="btn btn-primary btn-sm" id="btnClosePwaGuideOk">Verstanden</button></div></div>
+<div class="modal-backdrop hidden" id="changelogModal"><div class="modal"><div style="display:flex;justify-content:space-between;"><h3 id="changelogModalTitle" style="margin:0;"></h3><button type="button" class="btn btn-sm" id="closeChangelogModal">✕</button></div><ul class="changelog-list" id="changelogModalList"></ul><button type="button" class="btn btn-primary btn-sm" id="btnCloseChangelogOk">OK</button></div></div>
+<div class="modal-backdrop hidden" id="pinModal"><div class="modal" style="max-width:360px;"><h3 id="pinModalTitle">Team-Zugang (PIN)</h3><div id="pinInputMount" style="margin-bottom:12px;"></div><div class="row-flex" style="justify-content:flex-end;"><button class="btn btn-sm" id="cancelPinBtn">Abbrechen</button><button class="btn btn-primary btn-sm" id="confirmPinBtn">Bestätigen</button></div></div></div>
 
 <script>
 (function () {
   const APP_VERSION = "3.62";
   const APP_ORIGIN = "https://fusionfoodtruck-bestellung.netlify.app";
   const DEFAULT_LOGO_URL = "./Logo_PNG.jpg";
-  const SEEN_VERSION_KEY = "fft_seen_version_v1";
-  const APP_CHANGELOG = [
-    "Saubere Single Source of Truth (v3.62): Speisekarte, Preise, Zutaten & Wochenspecial werden nur hier im Admin-Bereich gepflegt; Ausverkauft-Status liegt ausschließlich in FusionControl.",
-    "Stuttgart-Regel: Ist Stuttgart aktiv, ist Foodtruck 2 fest in Stuttgart gebunden. Für alle anderen Standorte ist ausschließlich Foodtruck 1 mit genau einem frei wählbaren Standort pro Tag verfügbar.",
-    "Schnellerer Start ohne Base64-Logo & verbesserte Fehleranzeige beim Live-Sync."
-  ];
+  const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
+  const STORAGE_KEY = "fft_state_v3_60_stripe";
   const STAFF_UNLOCK_KEY = "fft_staff_unlocked_v1";
   const STAFF_PIN_SESSION_KEY = "fft_staff_pin_v1";
   const GUEST_ACTIVE_ORDER_KEY = "fft_guest_active_order_id";
   const GUEST_TRACKING_TOKEN_KEY = "fft_guest_tracking_token";
-  const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
-  const STORAGE_KEY = "fft_state_v3_60_stripe";
   const PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1";
   const CART_STORAGE_KEY = "fft_cart_draft_v1";
-
-  function normalizeLogoUrl(raw) {
-    if (typeof raw !== "string") return DEFAULT_LOGO_URL;
-    const trimmed = raw.trim();
-    if (!trimmed) return DEFAULT_LOGO_URL;
-    if (/^data:image\/jpeg;base64,/i.test(trimmed) && trimmed.length > 40000) return DEFAULT_LOGO_URL;
-    if (trimmed.startsWith("./") || trimmed.startsWith("/") || trimmed.startsWith(APP_ORIGIN + "/") || /^data:image\/(png|jpeg|webp);base64,/i.test(trimmed)) return trimmed;
-    return DEFAULT_LOGO_URL;
-  }
-
-  function generateTrackingToken() {
-    const bytes = new Uint8Array(16);
-    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
-    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-    return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  function getStaffPin() {
-    try { return sessionStorage.getItem(STAFF_PIN_SESSION_KEY) || ""; } catch (e) { return ""; }
-  }
-
-  const SAUCE_DIP_NAMES = new Set(["tasty soße", "secret soße", "schmand dip", "schmanddip", "tasty sosse", "secret sosse", "schmand-dip"]);
-  const BLOCKED_EXTRA_NAMES = new Set(["chickenpatty", "chicken patty", "rinderpatty ca 150g", "rinderpatty", "doppeltes rinderpatty", "bun", "sesam bun", "brioche bun", "patty", "halloumi", "angebratene zwiebelringe", "gebratene zwiebelringe", "gebratene zwiebeln"]);
-  const BLOCKED_DESELECT_NAMES = new Set(["bun", "sesam bun", "sesambun", "brioche bun", "briochebun", "patty", "rinderpatty", "doppeltes rinderpatty", "chicken patty", "chickenpatty", "halloumi"]);
+  const DEFAULT_APP_OFFLINE_MSG = "Aktuell sind Online-Vorbestellungen über die App vorübergehend pausiert.";
 
   const DEFAULT_EXTRAS = [
     { name: "Rucola", price: 0.00 }, { name: "Tomate", price: 0.00 }, { name: "Salatgurke", price: 0.00 },
@@ -1471,8 +559,8 @@
     { name: "Bacon", price: 1.00 }, { name: "Ketchup", price: 0.00 }, { name: "Mayo", price: 0.00 },
     { name: "Tasty Soße (Cocktail)", price: 1.50 }, { name: "Secret Soße (Rauchig)", price: 1.50 }, { name: "Schmanddip", price: 1.50 }
   ];
-  const FREE_SAUCE_CHOICES = ["Tasty Soße (Cocktail)", "Secret Soße (Rauchig)", "Schmand Dip"];
   const THREE_HOUSE_SAUCES = ["Tasty Soße (Cocktail)", "Secret Soße (Rauchig)", "Schmanddip"];
+  const FREE_SAUCE_CHOICES = ["Tasty Soße (Cocktail)", "Secret Soße (Rauchig)", "Schmand Dip"];
   const DRINK_OPTIONS = ["Afri Cola 0,5l", "Afri Cola Zero 0,5l", "Paulaner Spezi 0,5l", "Bluna 0,5l", "Apfelschorle 0,5l", "Wasser medium 0,5l", "Wasser still 0,5l"];
 
   const DEFAULT_SCHEDULE = {
@@ -1485,19 +573,19 @@
   const DEFAULT_MENU = [
     { id: "special", category: "Wochenspecial", sortOrder: 0, name: "Wochenspecial Burger", desc: "Frisch zubereitetes Wochenspecial — solange der Vorrat reicht.", price: 13.90, ingredients: ["Salat", "Zwiebel"], allowDeselect: true, allowedExtras: ["Rucola", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
     { id: "1", category: "Burger", sortOrder: 1, name: "Smash Burger", desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo", price: 9.90, ingredients: ["Salat", "Essiggurke", "Zwiebelringe", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "2", category: "Burger", sortOrder: 2, name: "Double Smash Burger", desc: "Sesambun 100g, doppeltes Rinderpatty (2x 150g gesmashed), Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo", price: 14.90, ingredients: ["Salat", "Essiggurke", "Zwiebelringe", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "3", category: "Burger", sortOrder: 3, name: "Geschmolzener Bulle", desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße", price: 12.00, ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Secret Soße)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "4", category: "Burger", sortOrder: 4, name: "Doppelt geschmolzener Bulle", desc: "Sesambun 100g, doppeltes Rinderpatty, 4x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße", price: 18.80, ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Secret Soße)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "5", category: "Burger", sortOrder: 5, name: "Bacon Beast Burger", desc: "Briochebun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, 2x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße", price: 13.50, ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"], allowDeselect: true, allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "6", category: "Burger", sortOrder: 6, name: "Double Bacon Beast Burger", desc: "Briochebun 100g, doppeltes Rinderpatty, 4x Cheddar, 4x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße", price: 20.80, ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"], allowDeselect: true, allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "7", category: "Burger", sortOrder: 7, name: "Quietschender Bock", desc: "Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip", price: 9.90, ingredients: ["Salat", "Rucola", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"], allowDeselect: true, allowedExtras: ["Jalapenos", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "8", category: "Burger", sortOrder: 8, name: "Chicken Burger", desc: "Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße", price: 9.90, ingredients: ["Salat", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Tasty Soße)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "tripple-cheese", category: "Burger", sortOrder: 9, name: "Tripple-Cheese-Burger", desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 1x Cheddar, 1x Gouda, 1x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip", price: 12.50, ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Jalapenos", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "tripple-cheese-double", category: "Burger", sortOrder: 10, name: "Double Tripple-Cheese-Burger", desc: "Sesambun 100g, doppeltes Rinderpatty, 2x Cheddar, 2x Gouda, 2x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip", price: 19.60, ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Jalapenos", "Bacon"], sauceSwap: { label: "Soße wechseln (0,00 €):", defaultOption: "Standard (Schmanddip)", price: 0.00, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "15", category: "Kids Burger", sortOrder: 11, name: "Kids Hamburger (Normal)", desc: "Sesambun 75g, Rinderpatty 100g (gesmashed), Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 7.50, ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "16", category: "Kids Burger", sortOrder: 12, name: "Kids Hamburger (Double)", desc: "Sesambun 75g, doppeltes Rinderpatty (2x 100g), Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 11.90, ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "17", category: "Kids Burger", sortOrder: 13, name: "Kids Cheeseburger (Normal)", desc: "Sesambun 75g, Rinderpatty 100g (gesmashed), 1x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 7.90, ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
-    { id: "18", category: "Kids Burger", sortOrder: 14, name: "Kids Cheeseburger (Double)", desc: "Sesambun 75g, doppeltes Rinderpatty (2x 100g), 2x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 12.00, ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], sauceSwap: { label: "Statt Mayo eine Haussoße wählen (+0,75 €):", defaultOption: "Standard (Mayo)", price: 0.75, options: THREE_HOUSE_SAUCES }, canBeMeal: true },
+    { id: "2", category: "Burger", sortOrder: 2, name: "Double Smash Burger", desc: "Sesambun 100g, doppeltes Rinderpatty, Salat, Essiggurke, Zwiebelringe, Gurke, Ketchup, Mayo", price: 14.90, ingredients: ["Salat", "Essiggurke", "Zwiebelringe", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "3", category: "Burger", sortOrder: 3, name: "Geschmolzener Bulle", desc: "Sesambun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, Salat, Essiggurke, Zwiebel, Gurke, Ketchup, Secret Soße", price: 12.00, ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "4", category: "Burger", sortOrder: 4, name: "Doppelt geschmolzener Bulle", desc: "Sesambun 100g, doppeltes Rinderpatty, 4x Cheddar, Secret Soße", price: 18.80, ingredients: ["Cheddar", "Salat", "Essiggurke", "Zwiebel", "Gurke", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "5", category: "Burger", sortOrder: 5, name: "Bacon Beast Burger", desc: "Briochebun 100g, Rinderpatty 150g (gesmashed), 2x Cheddar, 2x Bacon, Salat, Tomate, Zwiebel, Rucola, Ketchup, Tasty Soße", price: 13.50, ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"], allowDeselect: true, allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "6", category: "Burger", sortOrder: 6, name: "Double Bacon Beast Burger", desc: "Briochebun 100g, doppeltes Rinderpatty, 4x Cheddar, 4x Bacon, Tasty Soße", price: 20.80, ingredients: ["Cheddar", "Bacon", "Salat", "Tomate", "Zwiebel", "Rucola", "Ketchup"], allowDeselect: true, allowedExtras: ["Salatgurke", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "7", category: "Burger", sortOrder: 7, name: "Quietschender Bock", desc: "Sesambun 100g, Halloumi, Salat, Rucola, Zwiebelringe, Gurke, Tomate, Ketchup, Schmanddip", price: 9.90, ingredients: ["Salat", "Rucola", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"], allowDeselect: true, allowedExtras: ["Jalapenos", "Bacon"], canBeMeal: true },
+    { id: "8", category: "Burger", sortOrder: 8, name: "Chicken Burger", desc: "Sesambun 100g, Chicken Patty, Salat, Zwiebelringe, Gurke, Tomate, Ketchup, Tasty Soße", price: 9.90, ingredients: ["Salat", "Zwiebelringe", "Gurke", "Tomate", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Essiggurke", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "tripple-cheese", category: "Burger", sortOrder: 9, name: "Tripple-Cheese-Burger", desc: "Sesambun 100g, Rinderpatty 150g, 1x Cheddar, 1x Gouda, 1x Mozzarella, Salat, Gurke, Tomate, geschmorte Zwiebel, Ketchup, Schmanddip", price: 12.50, ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Jalapenos", "Bacon"], canBeMeal: true },
+    { id: "tripple-cheese-double", category: "Burger", sortOrder: 10, name: "Double Tripple-Cheese-Burger", desc: "Sesambun 100g, doppeltes Rinderpatty, 2x Cheddar, 2x Gouda, 2x Mozzarella, Schmanddip", price: 19.60, ingredients: ["Cheddar", "Gouda", "Mozzarella", "Salat", "Gurke", "Tomate", "Geschmorte Zwiebel", "Ketchup"], allowDeselect: true, allowedExtras: ["Rucola", "Jalapenos", "Bacon"], canBeMeal: true },
+    { id: "15", category: "Kids Burger", sortOrder: 11, name: "Kids Hamburger (Normal)", desc: "Sesambun 75g, Rinderpatty 100g, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 7.50, ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "16", category: "Kids Burger", sortOrder: 12, name: "Kids Hamburger (Double)", desc: "Sesambun 75g, doppeltes Rinderpatty, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 11.90, ingredients: ["Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "17", category: "Kids Burger", sortOrder: 13, name: "Kids Cheeseburger (Normal)", desc: "Sesambun 75g, Rinderpatty 100g, 1x Cheddar, Salat, Zwiebel, Essiggurke, Gurke, Ketchup, Mayo", price: 7.90, ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
+    { id: "18", category: "Kids Burger", sortOrder: 14, name: "Kids Cheeseburger (Double)", desc: "Sesambun 75g, doppeltes Rinderpatty, 2x Cheddar, Mayo", price: 12.00, ingredients: ["Cheddar", "Salat", "Zwiebel", "Essiggurke", "Gurke", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Rucola", "Tomate", "Jalapenos", "Cheddar", "Bacon"], canBeMeal: true },
     { id: "9", category: "Burger", sortOrder: 15, name: "Chicken Fingers", desc: "Hähnchen-Innenfilet in knuspriger Panade, Pommes & Soße deiner Wahl", price: 10.90, ingredients: ["Pommes"], allowDeselect: true, allowedExtras: ["Ketchup", "Mayo"], hasFreeSauce: true, canBeMeal: false },
     { id: "12", category: "Beilagen", sortOrder: 20, name: "Pommes", desc: "Salz + Pfeffer, Ketchup, Mayo", price: 3.90, ingredients: ["Salz", "Pfeffer", "Ketchup", "Mayo"], allowDeselect: true, allowedExtras: ["Tasty Soße (Cocktail)", "Secret Soße (Rauchig)", "Schmanddip"], canBeMeal: false },
     { id: "13", category: "Beilagen", sortOrder: 21, name: "Chilli Cheese Fries", desc: "Pommes, Käse-Jalapeños-Soße, Paprika, Mais, Zwiebelringe", price: 5.90, ingredients: ["Zwiebelringe"], allowDeselect: true, allowedExtras: [], canBeMeal: false },
@@ -1517,168 +605,6 @@
     { id: "drink-7", category: "Getränke", sortOrder: 46, name: "Wasser still 0,5l", desc: "Gekühlt 0,5l", price: 2.00, ingredients: [], allowDeselect: false, allowedExtras: [], canBeMeal: false }
   ];
 
-  function isValidTimeStr(t) { return typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim()); }
-  function isValidDateStr(d) { return typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.trim()); }
-  function isBlockedExtra(label) { return BLOCKED_EXTRA_NAMES.has(String(label || "").trim().toLowerCase()); }
-  function isBlockedDeselect(label) { const low = String(label || "").trim().toLowerCase(); return SAUCE_DIP_NAMES.has(low) || BLOCKED_DESELECT_NAMES.has(low); }
-
-  function migrateSchedule(rawSched) {
-    const base = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
-    if (!rawSched || typeof rawSched !== "object") return base;
-    Object.keys(base).forEach(dayKey => {
-      const savedDay = rawSched[dayKey];
-      if (!Array.isArray(savedDay)) return;
-      base[dayKey] = base[dayKey].map(defItem => {
-        const found = savedDay.find(x => x && x.id === defItem.id);
-        if (found && (found.truck === "Truck 1" || found.truck === "Truck 2" || found.truck === "OFF")) {
-          return {
-            ...defItem,
-            label: (typeof found.label === "string" && found.label.trim()) ? found.label.trim() : defItem.label,
-            truck: found.truck,
-            startTime: isValidTimeStr(found.startTime) ? found.startTime.trim() : defItem.startTime,
-            endTime: isValidTimeStr(found.endTime) ? found.endTime.trim() : defItem.endTime
-          };
-        }
-        return defItem;
-      });
-    });
-    return base;
-  }
-
-  function getAllBaseRouteLocations() {
-    const out = [], seenLabels = new Set();
-    const sched = (typeof state !== "undefined" && state && state.schedule) ? state.schedule : DEFAULT_SCHEDULE;
-    [2, 3, 4, 5].forEach(dayNum => {
-      (sched[dayNum] || DEFAULT_SCHEDULE[dayNum] || []).forEach(loc => {
-        if (!loc || !loc.id || !loc.label) return;
-        const normLabel = loc.label.trim().toLowerCase();
-        if (seenLabels.has(normLabel)) return;
-        seenLabels.add(normLabel);
-        out.push({ id: loc.id, label: loc.label.trim(), startTime: loc.startTime || "11:00", endTime: loc.endTime || "19:00" });
-      });
-    });
-    return out;
-  }
-
-  const DEFAULT_CMT_TRUCK1_BY_DAY = { 1: "NONE", 2: "di-koenigsbronn", 3: "mi-oberkochen", 4: "do-heidenheim", 5: "di-aalen", 6: "NONE", 0: "NONE" };
-  const DEFAULT_CMT_MODE = { enabled: false, label: "Stuttgart — CMT Messe", truck: "Truck 2", truck1LocationByDay: { ...DEFAULT_CMT_TRUCK1_BY_DAY }, startTime: "11:00", endTime: "20:00", deliveryFee: 0.00, freeDeliveryFrom: 0.00, deliveryPaused: false, deliveryBlockedDays: [], deliveryPauseFrom: "", deliveryPauseTo: "", deliveryPauseTimeFrom: "", deliveryPauseTimeTo: "" };
-
-  function migrateCmtMode(raw) {
-    const base = JSON.parse(JSON.stringify(DEFAULT_CMT_MODE));
-    if (!raw || typeof raw !== "object") return base;
-    base.enabled = Boolean(raw.enabled);
-    if (typeof raw.label === "string" && raw.label.trim()) base.label = raw.label.trim();
-    base.truck = "Truck 2";
-    const allBaseLocs = getAllBaseRouteLocations();
-    const validIds = new Set(allBaseLocs.map(l => l.id));
-    const aliasToId = (val) => {
-      if (!val || val === "NONE") return "NONE";
-      if (validIds.has(val)) return val;
-      const allRaw = [2, 3, 4, 5].flatMap(d => DEFAULT_SCHEDULE[d] || []);
-      const foundRaw = allRaw.find(x => x.id === val);
-      if (foundRaw) {
-        const matchByLabel = allBaseLocs.find(l => l.label.toLowerCase() === foundRaw.label.toLowerCase());
-        if (matchByLabel) return matchByLabel.id;
-      }
-      return "NONE";
-    };
-    const nextByDay = { ...DEFAULT_CMT_TRUCK1_BY_DAY };
-    if (raw.truck1LocationByDay && typeof raw.truck1LocationByDay === "object") {
-      [1, 2, 3, 4, 5, 6, 0].forEach(d => {
-        const k = String(d);
-        if (Object.prototype.hasOwnProperty.call(raw.truck1LocationByDay, k)) nextByDay[d] = aliasToId(String(raw.truck1LocationByDay[k] || "").trim());
-        else if (Object.prototype.hasOwnProperty.call(raw.truck1LocationByDay, d)) nextByDay[d] = aliasToId(String(raw.truck1LocationByDay[d] || "").trim());
-      });
-    }
-    base.truck1LocationByDay = nextByDay;
-    if (isValidTimeStr(raw.startTime)) base.startTime = raw.startTime.trim();
-    if (isValidTimeStr(raw.endTime)) base.endTime = raw.endTime.trim();
-    const fee = Number(raw.deliveryFee);
-    base.deliveryFee = (!Number.isNaN(fee) && fee >= 0) ? Math.round(fee * 100) / 100 : 0.00;
-    const freeFrom = Number(raw.freeDeliveryFrom);
-    base.freeDeliveryFrom = (!Number.isNaN(freeFrom) && freeFrom >= 0) ? Math.round(freeFrom * 100) / 100 : 0.00;
-    base.deliveryPaused = Boolean(raw.deliveryPaused);
-    base.deliveryBlockedDays = Array.isArray(raw.deliveryBlockedDays) ? Array.from(new Set(raw.deliveryBlockedDays.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))) : [];
-    base.deliveryPauseFrom = isValidDateStr(raw.deliveryPauseFrom) ? raw.deliveryPauseFrom.trim() : "";
-    base.deliveryPauseTo = isValidDateStr(raw.deliveryPauseTo) ? raw.deliveryPauseTo.trim() : "";
-    base.deliveryPauseTimeFrom = isValidTimeStr(raw.deliveryPauseTimeFrom) ? raw.deliveryPauseTimeFrom.trim() : "";
-    base.deliveryPauseTimeTo = isValidTimeStr(raw.deliveryPauseTimeTo) ? raw.deliveryPauseTimeTo.trim() : "";
-    return base;
-  }
-
-  function calcCmtDeliveryFee(itemsSum, cmtObj) {
-    const cmt = migrateCmtMode(cmtObj || state.cmtMode);
-    const baseFee = Number(cmt.deliveryFee || 0), threshold = Number(cmt.freeDeliveryFrom || 0), sum = Number(itemsSum || 0);
-    if (baseFee <= 0) return { fee: 0, baseFee: 0, threshold, freeUnlocked: false, missingForFree: 0 };
-    if (threshold > 0 && sum >= threshold) return { fee: 0, baseFee, threshold, freeUnlocked: true, missingForFree: 0 };
-    const missing = (threshold > 0 && sum < threshold) ? Math.max(0, Math.round((threshold - sum) * 100) / 100) : 0;
-    return { fee: baseFee, baseFee, threshold, freeUnlocked: false, missingForFree: missing };
-  }
-
-  function getNextDateStrForWeekday(dayNum) {
-    const now = new Date(), diff = (Number(dayNum) - now.getDay() + 7) % 7;
-    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
-    return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`;
-  }
-  function formatDateDE(iso) { if (!isValidDateStr(iso)) return ""; const [y, m, d] = iso.split("-"); return `${d}.${m}.${y}`; }
-
-  function getCmtDeliveryStatus(selectedDayNum, selectedSlotTime) {
-    const cmt = migrateCmtMode(state.cmtMode);
-    if (cmt.deliveryPaused) return { allowed: false, reason: "Lieferung ist aktuell vorübergehend ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich." };
-    if (cmt.deliveryBlockedDays.includes(Number(selectedDayNum))) return { allowed: false, reason: "Lieferung ist an diesem Wochentag ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich." };
-    const hasDateRange = Boolean(cmt.deliveryPauseFrom || cmt.deliveryPauseTo);
-    const hasTimeRange = Boolean(cmt.deliveryPauseTimeFrom && cmt.deliveryPauseTimeTo);
-    let dateMatches = !hasDateRange;
-    if (hasDateRange) {
-      const targetIso = getNextDateStrForWeekday(selectedDayNum);
-      dateMatches = targetIso >= (cmt.deliveryPauseFrom || "0000-01-01") && targetIso <= (cmt.deliveryPauseTo || "9999-12-31");
-    }
-    if (hasDateRange && dateMatches && !hasTimeRange) return { allowed: false, reason: "Lieferung ist im gewählten Zeitraum ausgesetzt. Selbstabholung direkt am Truck ist weiterhin möglich." };
-    if (hasTimeRange && dateMatches && isValidTimeStr(selectedSlotTime) && selectedSlotTime >= cmt.deliveryPauseTimeFrom && selectedSlotTime <= cmt.deliveryPauseTimeTo) {
-      return { allowed: false, reason: `Lieferung ist von ${cmt.deliveryPauseTimeFrom} bis ${cmt.deliveryPauseTimeTo} Uhr ausgesetzt.` };
-    }
-    return { allowed: true, reason: "", hint: "" };
-  }
-
-  function migrateMenu(rawMenu) {
-    const validExtraNames = new Set(DEFAULT_EXTRAS.map(e => e.name));
-    const baseMap = new Map(DEFAULT_MENU.map(item => [item.id, JSON.parse(JSON.stringify(item))]));
-    if (Array.isArray(rawMenu)) {
-      rawMenu.forEach(item => {
-        if (!item || !item.id) return;
-        const target = baseMap.get(item.id);
-        if (!target) return;
-        if (typeof item.price === "number" && !Number.isNaN(item.price)) target.price = item.price;
-        if (item.activeByTruck && typeof item.activeByTruck === "object") {
-          target.activeByTruck = { "Truck 1": item.activeByTruck["Truck 1"] !== false, "Truck 2": item.activeByTruck["Truck 2"] !== false };
-        } else if (typeof item.active === "boolean") {
-          target.activeByTruck = { "Truck 1": item.active, "Truck 2": item.active };
-        }
-        if (item.id === "special" || typeof item.name === "string") {
-          if (item.name) target.name = item.name;
-          if (typeof item.desc === "string") target.desc = item.desc;
-        }
-        if (Array.isArray(item.allowedExtras)) target.allowedExtras = item.allowedExtras.filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
-        baseMap.set(item.id, target);
-      });
-    }
-    baseMap.forEach(target => {
-      target.activeByTruck = (target.activeByTruck && typeof target.activeByTruck === "object")
-        ? { "Truck 1": target.activeByTruck["Truck 1"] !== false, "Truck 2": target.activeByTruck["Truck 2"] !== false }
-        : { "Truck 1": true, "Truck 2": true };
-      target.active = target.activeByTruck["Truck 1"] || target.activeByTruck["Truck 2"];
-      target.allowedExtras = (target.allowedExtras || []).filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
-    });
-    return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-  }
-
-  const DEFAULT_APP_OFFLINE_MSG = "Aktuell sind Online-Vorbestellungen über die App vorübergehend pausiert. Schau bald wieder vorbei oder besuche uns direkt am Foodtruck!";
-  function migratePausedByTruck(rawMap, legacyPaused) {
-    if (rawMap && typeof rawMap === "object") return { "Truck 1": Boolean(rawMap["Truck 1"]), "Truck 2": Boolean(rawMap["Truck 2"]) };
-    const leg = Boolean(legacyPaused);
-    return { "Truck 1": leg, "Truck 2": leg };
-  }
-
   let state = {
     paused: false,
     pausedByTruck: { "Truck 1": false, "Truck 2": false },
@@ -1686,199 +612,133 @@
     appDisabledMessage: DEFAULT_APP_OFFLINE_MSG,
     slotLimit: 2,
     logoDataUrl: DEFAULT_LOGO_URL,
-    features: { soundAlert: true, guestTracker: true, guestReply: true, autoPrint: false, usePrintGateway: false, printGatewayUrl: "http://10.231.137.100:8765/print", printerIp: "10.231.137.182", bonFontScale: 100 },
-    schedule: migrateSchedule(null),
-    cmtMode: migrateCmtMode(null),
-    menu: migrateMenu(null),
+    features: { soundAlert: true, guestTracker: true, autoPrint: false, usePrintGateway: false, printGatewayUrl: "http://10.231.137.100:8765/print", printerIp: "10.231.137.182", bonFontScale: 100 },
+    schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+    cmtMode: { enabled: false, label: "Stuttgart — CMT Messe", truck: "Truck 2", truck1LocationByDay: { 1: "NONE", 2: "di-koenigsbronn", 3: "mi-oberkochen", 4: "do-heidenheim", 5: "di-aalen", 6: "NONE", 0: "NONE" }, startTime: "11:00", endTime: "20:00", deliveryFee: 0, freeDeliveryFrom: 0, deliveryPaused: false, deliveryBlockedDays: [], deliveryPauseFrom: "", deliveryPauseTo: "", deliveryPauseTimeFrom: "", deliveryPauseTimeTo: "" },
+    menu: JSON.parse(JSON.stringify(DEFAULT_MENU)),
     orders: []
   };
 
-  let knownOrderIds = new Set(), slotCountsByTruck = { "Truck 1": {}, "Truck 2": {} }, guestActiveOrder = null, isFetchingOrders = false;
-  let cart = [], selectedSlot = "", selectedCmtFulfillment = "pickup", activeCustomItem = null, adminUnlocked = false, pendingAdminAction = null;
-  const CART_STORAGE_KEY = "fft_cart_draft_v1", PENDING_STRIPE_KEY = "fft_pending_stripe_order_v1", CUSTOMER_PROFILE_KEY = "fft_customer_profile_v1", RECENT_ORDERS_KEY = "fft_recent_orders_v1";
-
+  let adminUnlocked = false, pendingAdminAction = null, cart = [], selectedSlot = "", activeCustomItem = null;
   const isTabletMode = new URLSearchParams(window.location.search).get("view") === "tablet";
-  try { adminUnlocked = sessionStorage.getItem(STAFF_UNLOCK_KEY) === "1" && Boolean(sessionStorage.getItem(STAFF_PIN_SESSION_KEY)); } catch (e) {}
-  if (!isTabletMode) { adminUnlocked = false; try { sessionStorage.removeItem(STAFF_UNLOCK_KEY); sessionStorage.removeItem(STAFF_PIN_SESSION_KEY); } catch (e) {} }
-  if (isTabletMode && adminUnlocked) document.getElementById("staffNav").classList.add("visible");
-
   const escapeHtml = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const formatEur = v => `${Number(v || 0).toFixed(2).replace(".", ",")} €`;
-  function setSyncIndicator(isLive, label) {
-    const dot = document.getElementById("syncDot"), txt = document.getElementById("syncText");
-    if (dot) dot.className = isLive ? "dot-live" : "dot-local";
-    if (txt) txt.textContent = label || (isLive ? "Live Sync" : "Lokal");
-  }
-  function getPublicStateSnapshot() { const { orders, ...pub } = state; return { ...pub, logoDataUrl: normalizeLogoUrl(pub.logoDataUrl) }; }
-  function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getPublicStateSnapshot())); } catch (e) {} }
-  function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
-    if (typeof AbortController === "undefined") return fetch(url, options);
-    const c = new AbortController(), t = setTimeout(() => c.abort(), timeoutMs);
-    return fetch(url, { ...options, signal: c.signal }).finally(() => clearTimeout(t));
-  }
+  const getStaffPin = () => { try { return sessionStorage.getItem(STAFF_PIN_SESSION_KEY) || ""; } catch (e) { return ""; } };
 
-  function lockStaffSession(message) {
-    adminUnlocked = false; state.orders = [];
-    try { sessionStorage.removeItem(STAFF_UNLOCK_KEY); sessionStorage.removeItem(STAFF_PIN_SESSION_KEY); } catch (e) {}
-    document.getElementById("staffNav")?.classList.remove("visible");
-    if (message) alert(message);
-    if (isTabletMode) showSection("viewShop");
-  }
-
-  async function syncToFirebase(showErrorAlert = false) {
-    saveLocal();
-    const pin = getStaffPin();
-    if (!pin) {
-      if (showErrorAlert) alert("Keine Team-PIN in dieser Sitzung gefunden. Bitte im Leitstand/Admin kurz neu mit PIN anmelden.");
-      return false;
-    }
-    try {
-      const res = await fetchWithTimeout("/.netlify/functions/save-state", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, state: getPublicStateSnapshot() })
-      }, 8000);
-      if (res.status === 401 || res.status === 403) {
-        lockStaffSession("Sitzung abgelaufen oder Team-PIN geändert. Bitte neu anmelden.");
-        return false;
-      }
-      if (!res.ok) {
-        if (showErrorAlert) alert(`Firebase-Speichern fehlgeschlagen (HTTP ${res.status}).`);
-        setSyncIndicator(false, "Lokal");
-        return false;
-      }
-      setSyncIndicator(true, "Live Sync");
-      return true;
-    } catch (e) {
-      setSyncIndicator(false, "Lokal");
-      if (showErrorAlert) alert("Netzwerkfehler beim Speichern in Firebase.");
-      return false;
-    }
+  function mergeMenuPreservingAvailability(remoteMenu) {
+    const remoteMap = new Map();
+    if (Array.isArray(remoteMenu)) remoteMenu.forEach(r => { if (r && r.id) remoteMap.set(r.id, r); });
+    const baseMap = new Map(DEFAULT_MENU.map(d => [d.id, JSON.parse(JSON.stringify(d))]));
+    (state.menu || []).forEach(localItem => {
+      if (!localItem || !localItem.id) return;
+      const base = baseMap.get(localItem.id) || { ...localItem };
+      const rem = remoteMap.get(localItem.id);
+      const merged = {
+        ...base,
+        name: localItem.name || base.name,
+        desc: localItem.desc ?? base.desc,
+        price: typeof localItem.price === "number" ? localItem.price : base.price,
+        allowedExtras: Array.isArray(localItem.allowedExtras) ? localItem.allowedExtras : base.allowedExtras,
+        activeByTruck: (rem && rem.activeByTruck && typeof rem.activeByTruck === "object")
+          ? { "Truck 1": rem.activeByTruck["Truck 1"] !== false, "Truck 2": rem.activeByTruck["Truck 2"] !== false }
+          : (localItem.activeByTruck || { "Truck 1": true, "Truck 2": true })
+      };
+      merged.active = merged.activeByTruck["Truck 1"] || merged.activeByTruck["Truck 2"];
+      baseMap.set(localItem.id, merged);
+    });
+    return Array.from(baseMap.values()).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
   }
 
   function applyRemotePublicState(remote) {
-    const { orders: _o, ...cleanRemote } = remote || {};
+    const { orders: _o, ...clean } = remote || {};
+    const mergedMenu = mergeMenuPreservingAvailability(clean.menu);
     state = {
       ...state,
-      ...cleanRemote,
-      pausedByTruck: migratePausedByTruck(cleanRemote.pausedByTruck, cleanRemote.paused),
-      appDisabled: Boolean(cleanRemote.appDisabled),
-      appDisabledMessage: (typeof cleanRemote.appDisabledMessage === "string" && cleanRemote.appDisabledMessage.trim()) ? cleanRemote.appDisabledMessage.trim() : (state.appDisabledMessage || DEFAULT_APP_OFFLINE_MSG),
-      features: { ...state.features, ...(cleanRemote.features || {}) },
-      logoDataUrl: normalizeLogoUrl(cleanRemote.logoDataUrl || state.logoDataUrl),
-      schedule: migrateSchedule(cleanRemote.schedule || state.schedule),
-      cmtMode: migrateCmtMode(cleanRemote.cmtMode || state.cmtMode),
-      menu: migrateMenu(cleanRemote.menu || state.menu),
+      ...clean,
+      pausedByTruck: (clean.pausedByTruck && typeof clean.pausedByTruck === "object") ? clean.pausedByTruck : state.pausedByTruck,
+      features: { ...state.features, ...(clean.features || {}) },
+      menu: mergedMenu,
       orders: state.orders
     };
   }
 
+  async function syncToFirebase() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, orders: undefined })); } catch (e) {}
+    const pin = getStaffPin();
+    if (!pin) return;
+    try {
+      const res = await fetch("/.netlify/functions/save-state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin, state: { ...state, orders: undefined } })
+      });
+      if (res.ok) {
+        document.getElementById("syncDot").className = "dot-live";
+        document.getElementById("syncText").textContent = "Live Sync";
+      }
+    } catch (e) {}
+  }
+
   function isItemActiveForTruck(item, truck) {
     if (!item) return false;
-    const t = (truck === "Truck 1" || truck === "Truck 2") ? truck : getSelectedTruck();
+    const t = (truck === "Truck 1" || truck === "Truck 2") ? truck : "Truck 1";
     if (item.activeByTruck && typeof item.activeByTruck === "object") return item.activeByTruck[t] !== false;
     return item.active !== false;
   }
 
   function renderAdmin() {
     if (!adminUnlocked) return;
-    renderCmtAdmin();
-    renderScheduleAdmin();
-    updatePauseUI();
-    const offMsgEl = document.getElementById("appOfflineMsgInput");
-    if (offMsgEl && document.activeElement !== offMsgEl) offMsgEl.value = state.appDisabledMessage || DEFAULT_APP_OFFLINE_MSG;
-    const f = state.features || {};
-    document.getElementById("toggleSoundAlert").checked = f.soundAlert !== false;
-    document.getElementById("toggleGuestTracker").checked = f.guestTracker !== false;
-    document.getElementById("toggleAutoPrint").checked = Boolean(f.autoPrint);
-    document.getElementById("togglePrintGateway").checked = Boolean(f.usePrintGateway);
-    document.getElementById("printGatewayUrlInput").value = f.printGatewayUrl || "http://10.231.137.100:8765/print";
-    document.getElementById("printerIpInput").value = f.printerIp || "10.231.137.182";
-    document.getElementById("adminSlotLimit").value = state.slotLimit || 2;
     const sp = state.menu.find(m => m.id === "special");
     if (sp) {
       document.getElementById("specialTitleInput").value = sp.name || "";
       document.getElementById("specialPriceInput").value = sp.price || "";
       document.getElementById("specialDescInput").value = sp.desc || "";
     }
-    document.getElementById("qrTargetUrl").textContent = `${APP_ORIGIN}/`;
-    document.getElementById("tabletTargetUrl").textContent = `${APP_ORIGIN}/?view=tablet`;
-
     const list = document.getElementById("adminMenuList");
-    const openCatSet = new Set(Array.from(list.querySelectorAll("details.admin-cat-group[open]")).map(d => d.getAttribute("data-cat")));
-    const adminCategories = ["Wochenspecial", "Burger", "Kids Burger", "Beilagen", "Saucen & Dips", "Getränke"];
-
-    list.innerHTML = adminCategories.map((cat, cIdx) => {
-      const catItems = state.menu.filter(m => m.category === cat).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-      if (!catItems.length) return "";
-      const isOpen = openCatSet.size > 0 ? openCatSet.has(cat) : (cIdx === 0);
-      const itemsHtml = catItems.map(item => {
-        const activeExtras = new Set(item.allowedExtras || []);
-        const isDrinkOrSauce = item.category === "Getränke" || item.category === "Saucen & Dips";
-        const extrasBadgesHtml = isDrinkOrSauce
-          ? `<div style="font-size:0.75rem;color:var(--muted);width:100%;margin-top:2px;">Keine Extras für diese Kategorie</div>`
-          : `<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--border);">
-              ${DEFAULT_EXTRAS.map(ex => {
-                const checked = activeExtras.has(ex.name);
-                const priceHint = ex.price > 0 ? ` (+${formatEur(ex.price)})` : "";
-                return `<label style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;font-size:0.76rem;cursor:pointer;border:1px solid ${checked ? "var(--ral-6018)" : "var(--border)"};background:${checked ? "var(--ral-6018-soft)" : "var(--surface)"};color:${checked ? "#fff" : "var(--muted)"};">
-                  <input type="checkbox" data-toggle-extra-item="${item.id}" data-extra-name="${escapeHtml(ex.name)}" ${checked ? "checked" : ""} style="accent-color:var(--ral-6018);cursor:pointer;" />
-                  <span>${escapeHtml(ex.name)}${priceHint}</span>
-                </label>`;
-              }).join("")}
-            </div>`;
-
-        const activeT1 = isItemActiveForTruck(item, "Truck 1");
-        const activeT2 = isItemActiveForTruck(item, "Truck 2");
-        const statusHint = (!activeT1 || !activeT2)
-          ? `<span class="badge-soldout" style="margin-left:6px;margin-bottom:0;">${!activeT1 && !activeT2 ? "Beide ausverkauft (FusionControl)" : (!activeT1 ? "Truck 1 leer (FusionControl)" : "Truck 2 leer (FusionControl)")}</span>`
+    const cats = ["Burger", "Kids Burger", "Beilagen", "Saucen & Dips", "Getränke"];
+    list.innerHTML = cats.map(cat => {
+      const items = state.menu.filter(m => m.category === cat);
+      return `<details class="admin-cat-group" open><summary><span>${escapeHtml(cat)} (${items.length})</span></summary><div class="admin-cat-group-body">${items.map(item => {
+        const t1 = isItemActiveForTruck(item, "Truck 1");
+        const t2 = isItemActiveForTruck(item, "Truck 2");
+        const statusBadge = (!t1 || !t2)
+          ? `<span class="badge-soldout" style="margin-left:6px;">${!t1 && !t2 ? "Beide ausverkauft (FusionControl)" : (!t1 ? "Truck 1 ausverkauft" : "Truck 2 ausverkauft")}</span>`
           : `<span class="badge-pay" style="margin-left:6px;">Aktiv (T1 &amp; T2)</span>`;
-
-        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--surface);">
-          <div style="flex:1;min-width:210px;">
-            <input type="text" data-edit-name-id="${item.id}" value="${escapeHtml(item.name)}" style="width:100%;font-weight:700;margin-bottom:4px;" />
-            <input type="text" data-edit-desc-id="${item.id}" value="${escapeHtml(item.desc || "")}" placeholder="Zutaten / Beschreibung" style="width:100%;font-size:0.82rem;" />
-            <div style="margin-top:4px;">${statusHint}</div>
+        const activeExtras = new Set(item.allowedExtras || []);
+        const extrasHtml = (cat === "Getränke" || cat === "Saucen & Dips") ? "" : `<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${DEFAULT_EXTRAS.map(ex => `<label style="font-size:0.75rem;padding:4px 7px;border-radius:7px;border:1px solid var(--border);"><input type="checkbox" data-extra-item="${item.id}" data-extra-name="${escapeHtml(ex.name)}" ${activeExtras.has(ex.name) ? "checked" : ""} /> ${escapeHtml(ex.name)}</label>`).join("")}</div>`;
+        return `<div class="opt-row" style="flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div style="flex:1;min-width:220px;">
+            <input type="text" data-edit-name="${item.id}" value="${escapeHtml(item.name)}" style="width:100%;font-weight:700;margin-bottom:5px;" />
+            <input type="text" data-edit-desc="${item.id}" value="${escapeHtml(item.desc || "")}" placeholder="Zutaten / Beschreibung" style="width:100%;font-size:0.82rem;" />
+            <div style="margin-top:5px;">${statusBadge}</div>
           </div>
-          <div class="row-flex" style="gap:6px;">
-            <input type="number" step="0.10" value="${Number(item.price).toFixed(2)}" data-price-id="${item.id}" style="width:86px;" />
-            <button class="btn btn-primary btn-sm" data-save-price="${item.id}">Speichern</button>
+          <div class="row-flex">
+            <input type="number" step="0.10" data-edit-price="${item.id}" value="${Number(item.price || 0).toFixed(2)}" style="width:90px;" />
+            <button type="button" class="btn btn-primary btn-sm" data-save-item="${item.id}">Speichern</button>
           </div>
-          ${extrasBadgesHtml}
+          ${extrasHtml}
         </div>`;
-      }).join("");
-      return `<details class="admin-cat-group" data-cat="${escapeHtml(cat)}" ${isOpen ? "open" : ""}><summary><span>${escapeHtml(cat)} (${catItems.length})</span><span style="font-size:0.78rem;color:var(--muted);">Auf-/Zuklappen ▾</span></summary><div class="admin-cat-group-body">${itemsHtml}</div></details>`;
+      }).join("")}</div></details>`;
     }).join("");
 
-    list.querySelectorAll("[data-save-price]").forEach(btn => {
+    list.querySelectorAll("[data-save-item]").forEach(btn => {
       btn.onclick = async () => {
-        const id = btn.getAttribute("data-save-price");
-        const target = state.menu.find(m => m.id === id);
-        if (!target) return;
-        const nInp = list.querySelector(`[data-edit-name-id="${id}"]`);
-        const dInp = list.querySelector(`[data-edit-desc-id="${id}"]`);
-        const pInp = list.querySelector(`[data-price-id="${id}"]`);
-        if (nInp && nInp.value.trim()) target.name = nInp.value.trim();
-        if (dInp) target.desc = dInp.value.trim();
-        const val = parseFloat(String(pInp && pInp.value || "").replace(",", "."));
-        if (!Number.isNaN(val) && val >= 0) target.price = val;
+        const id = btn.getAttribute("data-save-item");
+        const item = state.menu.find(m => m.id === id);
+        if (!item) return;
+        const nEl = list.querySelector(`[data-edit-name="${id}"]`);
+        const dEl = list.querySelector(`[data-edit-desc="${id}"]`);
+        const pEl = list.querySelector(`[data-edit-price="${id}"]`);
+        if (nEl && nEl.value.trim()) item.name = nEl.value.trim();
+        if (dEl) item.desc = dEl.value.trim();
+        const pv = parseFloat(String(pEl && pEl.value || "").replace(",", "."));
+        if (!Number.isNaN(pv) && pv >= 0) item.price = pv;
+        const exSet = new Set();
+        list.querySelectorAll(`[data-extra-item="${id}"]:checked`).forEach(cb => exSet.add(cb.getAttribute("data-extra-name")));
+        item.allowedExtras = DEFAULT_EXTRAS.map(e => e.name).filter(n => exSet.has(n));
         renderMenu();
-        const ok = await syncToFirebase(true);
-        if (ok) alert(`"${target.name}" gespeichert.`);
-      };
-    });
-
-    list.querySelectorAll("[data-toggle-extra-item]").forEach(cb => {
-      cb.onchange = async () => {
-        const target = state.menu.find(m => m.id === cb.getAttribute("data-toggle-extra-item"));
-        if (!target) return;
-        const set = new Set(target.allowedExtras || []);
-        const extraName = cb.getAttribute("data-extra-name");
-        if (cb.checked) set.add(extraName); else set.delete(extraName);
-        target.allowedExtras = DEFAULT_EXTRAS.map(e => e.name).filter(n => set.has(n));
-        renderAdmin();
-        renderMenu();
-        await syncToFirebase(true);
+        await syncToFirebase();
+        alert(`"${item.name}" gespeichert.`);
       };
     });
   }
@@ -1886,133 +746,37 @@
   document.getElementById("btnSaveSpecial").onclick = async () => {
     const sp = state.menu.find(m => m.id === "special");
     if (!sp) return;
-    const titleVal = document.getElementById("specialTitleInput").value.trim();
-    const priceRaw = String(document.getElementById("specialPriceInput").value || "").replace(",", ".");
-    const descVal = document.getElementById("specialDescInput").value.trim();
-    if (titleVal) sp.name = titleVal;
-    const p = parseFloat(priceRaw);
+    sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
+    const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
     if (!Number.isNaN(p) && p > 0) sp.price = p;
-    sp.desc = descVal;
+    sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
     renderMenu();
-    const ok = await syncToFirebase(true);
-    if (ok) alert("Wochenspecial gespeichert & live synchronisiert.");
+    await syncToFirebase();
+    alert("Wochenspecial gespeichert.");
   };
 
-  async function loadInitialState() {
-    try {
-      const localRaw = localStorage.getItem(STORAGE_KEY);
-      if (localRaw) applyRemotePublicState(JSON.parse(localRaw));
-    } catch (e) {}
-    initLocationSelectors();
-    renderMenu();
-    if (isTabletMode) {
-      if (adminUnlocked) { showSection("viewKitchen"); fetchStaffOrders(true); }
-      else { requestPin(async () => { await fetchStaffOrders(true); renderOrders(true); showSection("viewKitchen"); }); }
-    }
-    try {
-      const res = await fetchWithTimeout(`${DB_URL}/appState.json`, { cache: "no-store" }, 5000);
-      if (res.ok) {
-        const remote = await res.json();
-        if (remote && typeof remote === "object") {
-          applyRemotePublicState(remote);
-          saveLocal();
-          setSyncIndicator(true, "Live Sync");
-          refreshLocationDropdowns();
-          renderMenu();
-          if (adminUnlocked) renderAdmin();
-        }
-      }
-    } catch (e) {}
-    setInterval(pollFirebaseUpdates, 8000);
-  }
-
-  async function pollFirebaseUpdates() {
-    if (document.hidden) return;
-    try {
-      const res = await fetchWithTimeout(`${DB_URL}/appState.json`, { cache: "no-store" }, 5000);
-      if (res.ok) {
-        const remote = await res.json();
-        if (remote && typeof remote === "object") {
-          applyRemotePublicState(remote);
-          saveLocal();
-          setSyncIndicator(true, "Live Sync");
-          refreshLocationDropdowns();
-          updatePauseUI();
-          renderMenu();
-        }
-      }
-      if (isTabletMode && adminUnlocked) await fetchStaffOrders(false);
-    } catch (e) {}
-  }
-
-  function getLocationsForDay(dayNum) {
-    const dNum = Number(dayNum), sched = state.schedule || DEFAULT_SCHEDULE, cmt = migrateCmtMode(state.cmtMode);
-    if (cmt.enabled) {
-      const list = [], chosenId = cmt.truck1LocationByDay ? cmt.truck1LocationByDay[dNum] : "NONE";
-      if (chosenId && chosenId !== "NONE") {
-        const chosen = getAllBaseRouteLocations().find(l => l.id === chosenId);
-        if (chosen) list.push({ id: chosen.id, label: chosen.label, truck: "Truck 1", startTime: chosen.startTime || "11:00", endTime: chosen.endTime || "19:00", isCmt: false });
-      }
-      list.push({ id: "cmt-stuttgart", label: cmt.label || "Stuttgart — CMT Messe", truck: "Truck 2", startTime: cmt.startTime || "11:00", endTime: cmt.endTime || "20:00", isCmt: true });
-      return list;
-    }
-    return (sched[dNum] || []).filter(l => l.truck !== "OFF").map(l => ({ ...l, isCmt: false }));
-  }
-
-  function getSelectedTruck() {
-    const locSel = document.getElementById("locationSelect");
-    const opt = locSel && locSel.options[locSel.selectedIndex];
-    const t = opt ? opt.getAttribute("data-truck") : "";
-    return (t === "Truck 1" || t === "Truck 2") ? t : "Truck 1";
-  }
-
-  function refreshLocationDropdowns() {
-    const daySel = document.getElementById("daySelect"), locSel = document.getElementById("locationSelect");
-    if (!daySel || !locSel) return;
-    if (!daySel.options.length) daySel.innerHTML = `<option value="2">Dienstag</option><option value="3">Mittwoch</option><option value="4">Donnerstag</option><option value="5">Freitag</option>`;
-    const list = getLocationsForDay(Number(daySel.value || 2));
-    locSel.innerHTML = list.length ? list.map(l => `<option value="${l.id}" data-truck="${l.truck}">${l.label}</option>`).join("") : `<option value="" data-truck="">Kein Standort</option>`;
-    const infoEl = document.getElementById("activeTruckInfo");
-    if (infoEl) infoEl.textContent = `Zugehörig: ${getSelectedTruck()}`;
-  }
-
-  function initLocationSelectors() {
-    const daySel = document.getElementById("daySelect"), locSel = document.getElementById("locationSelect");
-    daySel.onchange = () => { refreshLocationDropdowns(); renderMenu(); };
-    locSel.onchange = () => { refreshLocationDropdowns(); renderMenu(); };
-    refreshLocationDropdowns();
-  }
-
-  function updatePauseUI() {
-    const pMap = migratePausedByTruck(state.pausedByTruck, state.paused);
-    const appOff = Boolean(state.appDisabled);
-    document.getElementById("appOfflineBanner")?.classList.toggle("hidden", !appOff);
-    document.getElementById("pauseBanner")?.classList.toggle("hidden", appOff || !pMap[getSelectedTruck()]);
-    const appBtn = document.getElementById("btnAdminToggleAppOnline");
-    if (appBtn) { appBtn.className = appOff ? "btn btn-notaus" : "btn btn-primary"; appBtn.textContent = appOff ? "⛔ App ist AUS — Einschalten" : "🟢 App ist EIN — Ausschalten"; }
-  }
-
   function renderMenu() {
-    updatePauseUI();
-    const container = document.getElementById("menuContainer"), truck = getSelectedTruck();
+    const container = document.getElementById("menuContainer");
+    const truck = (document.getElementById("locationSelect")?.selectedOptions?.[0]?.getAttribute("data-truck")) || "Truck 1";
     const cats = ["Wochenspecial", "Burger", "Kids Burger", "Beilagen", "Saucen & Dips", "Getränke"];
     container.innerHTML = cats.map(cat => {
-      const items = state.menu.filter(i => i.category === cat).sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+      const items = state.menu.filter(i => i.category === cat);
       if (!items.length) return "";
       return `<div class="cat-heading"><h2 class="font-display">${escapeHtml(cat)}</h2></div><div class="grid-menu">${items.map(item => {
         const active = isItemActiveForTruck(item, truck);
         return `<div class="card ${item.id === "special" ? "special-card" : ""} ${!active ? "sold-out-card" : ""}"><div>${item.id === "special" ? `<div class="badge-special">Wochenspecial</div>` : ""}${!active ? `<div class="badge-soldout">Ausverkauft</div>` : ""}<div class="card-title">${escapeHtml(item.name)}</div><p class="card-desc">${escapeHtml(item.desc || "")}</p></div><div class="card-foot"><span class="price">${formatEur(item.price)}</span><button class="btn btn-primary btn-sm" ${!active ? "disabled" : ""} data-open-item="${escapeHtml(item.id)}">${active ? "Auswählen" : "Ausverkauft"}</button></div></div>`;
       }).join("")}</div>`;
     }).join("");
-    container.querySelectorAll("[data-open-item]").forEach(btn => { btn.onclick = () => openCustomizer(btn.getAttribute("data-open-item")); });
+    container.querySelectorAll("[data-open-item]").forEach(b => { b.onclick = () => openCustomizer(b.getAttribute("data-open-item")); });
   }
 
   function openCustomizer(itemId) {
-    const item = state.menu.find(m => m.id === itemId); if (!item) return;
-    activeCustomItem = { item, quantity: 1 };
+    const item = state.menu.find(m => m.id === itemId);
+    if (!item) return;
+    activeCustomItem = { item, removed: new Set(), extras: new Set(), quantity: 1, customNote: "", isMeal: false, isChilliCheeseUpgrade: false, drink: DRINK_OPTIONS[0] };
     document.getElementById("modalTitle").textContent = item.name;
     document.getElementById("modalDesc").textContent = item.desc || "";
-    document.getElementById("modalIngredientsList").innerHTML = (item.ingredients || []).filter(i => !isBlockedDeselect(i)).map(ing => `<label class="opt-row"><span>Ohne ${escapeHtml(ing)}</span><input type="checkbox" data-ing="${escapeHtml(ing)}" /></label>`).join("");
+    document.getElementById("modalIngredientsList").innerHTML = (item.ingredients || []).map(ing => `<label class="opt-row"><span>Ohne ${escapeHtml(ing)}</span><input type="checkbox" data-ing="${escapeHtml(ing)}" /></label>`).join("");
     document.getElementById("modalExtrasList").innerHTML = DEFAULT_EXTRAS.filter(e => (item.allowedExtras || []).includes(e.name)).map(ex => `<label class="opt-row"><span>+ ${escapeHtml(ex.name)}</span><span><strong>${formatEur(ex.price)}</strong> <input type="checkbox" data-ex-name="${escapeHtml(ex.name)}" data-ex-price="${ex.price}" /></span></label>`).join("");
     document.getElementById("modalTotalPrice").textContent = formatEur(item.price);
     document.getElementById("customModal").classList.remove("hidden");
@@ -2023,7 +787,8 @@
     const item = activeCustomItem.item;
     const removed = Array.from(document.querySelectorAll("#modalIngredientsList input:checked")).map(i => i.dataset.ing);
     const exInputs = Array.from(document.querySelectorAll("#modalExtrasList input:checked"));
-    const extras = exInputs.map(i => i.dataset.exName), exSum = exInputs.reduce((s, i) => s + Number(i.dataset.exPrice || 0), 0);
+    const extras = exInputs.map(i => i.dataset.exName);
+    const exSum = exInputs.reduce((s, i) => s + Number(i.dataset.exPrice || 0), 0);
     cart.push({ id: `${item.id}-${Date.now()}`, menuId: item.id, name: item.name, quantity: 1, unitPrice: Number(item.price || 0) + exSum, removed, extras, customNote: document.getElementById("modalCustomNoteInput").value.trim(), isMeal: false, drink: "" });
     document.getElementById("customModal").classList.add("hidden");
     updateCartBar();
@@ -2037,88 +802,43 @@
     bar.classList.remove("hidden");
   }
 
-  function renderCmtAdmin() {
-    const cmt = migrateCmtMode(state.cmtMode);
-    const en = document.getElementById("toggleCmtEnabled"); if (en) en.checked = cmt.enabled;
+  function showSection(id) {
+    ["viewShop", "viewKitchen", "viewAdmin"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+    if (id === "viewAdmin") renderAdmin();
   }
-  function renderScheduleAdmin() {
-    const c = document.getElementById("adminScheduleList"); if (!c) return;
-    c.innerHTML = [2,3,4,5].map(d => `<div class="schedule-day-group"><div class="schedule-day-title">Tag ${d}</div>${(state.schedule[d]||[]).map(l=>`<div class="schedule-slot-row"><strong>${escapeHtml(l.label)}</strong><span>${escapeHtml(l.truck)}</span></div>`).join("")}</div>`).join("");
-  }
-
-  async function fetchStaffOrders(isInitial = false) {
-    if (!isTabletMode || !adminUnlocked || isFetchingOrders) return false;
-    const pin = getStaffPin(); if (!pin) return false;
-    isFetchingOrders = true;
-    try {
-      const res = await fetchWithTimeout("/.netlify/functions/get-orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin }) }, 8000);
-      if (res.status === 401 || res.status === 403) { lockStaffSession("Team-PIN ungültig oder geändert."); return false; }
-      if (!res.ok) return false;
-      const data = await res.json();
-      state.orders = Array.isArray(data && data.orders) ? data.orders : [];
-      setSyncIndicator(true, "Live Sync");
-      renderOrders();
-      return true;
-    } catch (e) { return false; } finally { isFetchingOrders = false; }
-  }
-
-  function renderOrders() {
-    const list = document.getElementById("ordersList"); if (!list) return;
-    if (!state.orders.length) { list.innerHTML = `<p style="color:var(--muted);">Keine Bestellungen.</p>`; return; }
-    list.innerHTML = state.orders.map(o => `<div class="order-card"><strong>${escapeHtml(o.slot)} Uhr · ${escapeHtml(o.id)} · ${escapeHtml(o.customerName)}</strong><div>${formatEur(o.total)}</div></div>`).join("");
-  }
-
-  function showSection(secId) {
-    if ((secId === "viewKitchen" || secId === "viewAdmin") && (!isTabletMode || !adminUnlocked)) return requestPin(() => { renderOrders(); renderAdmin(); showSection(secId); });
-    ["viewShop", "viewKitchen", "viewAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== secId));
-    document.getElementById("navShop").classList.toggle("active", secId === "viewShop");
-    document.getElementById("navKitchen").classList.toggle("active", secId === "viewKitchen");
-    document.getElementById("navAdmin").classList.toggle("active", secId === "viewAdmin");
-    if (secId === "viewKitchen") { renderOrders(); fetchStaffOrders(true); }
-    if (secId === "viewAdmin") renderAdmin();
-  }
-
-  function requestPin(actionFn) {
-    if (!isTabletMode) return;
-    if (adminUnlocked) return actionFn();
-    pendingAdminAction = actionFn;
-    document.getElementById("pinInputMount").innerHTML = `<input type="password" id="pinInput" placeholder="Team-PIN" style="width:100%;" />`;
-    document.getElementById("pinModal").classList.remove("hidden");
-  }
-  document.getElementById("cancelPinBtn").onclick = () => { pendingAdminAction = null; document.getElementById("pinModal").classList.add("hidden"); };
-  document.getElementById("confirmPinBtn").onclick = async () => {
-    const pin = (document.getElementById("pinInput")?.value || "").trim();
-    if (!pin) return alert("Bitte PIN eingeben.");
-    const res = await fetchWithTimeout("/.netlify/functions/verify-pin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin }) }, 8000);
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data && data.valid) {
-      adminUnlocked = true;
-      try { sessionStorage.setItem(STAFF_UNLOCK_KEY, "1"); sessionStorage.setItem(STAFF_PIN_SESSION_KEY, pin); } catch (e) {}
-      document.getElementById("staffNav").classList.add("visible");
-      document.getElementById("pinModal").classList.add("hidden");
-      await fetchStaffOrders(true);
-      const fn = pendingAdminAction; pendingAdminAction = null; if (fn) fn();
-    } else alert("Falsche PIN.");
-  };
-
   document.getElementById("navShop").onclick = () => showSection("viewShop");
   document.getElementById("navKitchen").onclick = () => showSection("viewKitchen");
   document.getElementById("navAdmin").onclick = () => showSection("viewAdmin");
-  document.getElementById("btnAdminToggleAppOnline").onclick = async () => { state.appDisabled = !state.appDisabled; updatePauseUI(); await syncToFirebase(true); };
-  document.getElementById("btnSaveAppOfflineMsg").onclick = async () => { state.appDisabledMessage = document.getElementById("appOfflineMsgInput").value.trim() || DEFAULT_APP_OFFLINE_MSG; await syncToFirebase(true); alert("Hinweistext gespeichert."); };
-  document.getElementById("btnSaveSlotLimit").onclick = async () => { state.slotLimit = Math.max(1, parseInt(document.getElementById("adminSlotLimit").value, 10) || 2); await syncToFirebase(true); alert("Slot-Limit gespeichert."); };
   document.getElementById("headerEmblem").innerHTML = `<img src="${DEFAULT_LOGO_URL}" alt="Logo" />`;
-  document.getElementById("closeLegalModal").onclick = () => document.getElementById("legalModal").classList.add("hidden");
-  document.getElementById("closePwaGuideModal").onclick = () => document.getElementById("pwaGuideModal").classList.add("hidden");
-  document.getElementById("btnClosePwaGuideOk").onclick = () => document.getElementById("pwaGuideModal").classList.add("hidden");
-  document.getElementById("closeChangelogModal").onclick = () => document.getElementById("changelogModal").classList.add("hidden");
-  document.getElementById("btnCloseChangelogOk").onclick = () => document.getElementById("changelogModal").classList.add("hidden");
-  document.getElementById("openChangelogFooterBtn").onclick = () => {
-    document.getElementById("changelogModalList").innerHTML = APP_CHANGELOG.map(e => `<li>${escapeHtml(e)}</li>`).join("");
-    document.getElementById("changelogModal").classList.remove("hidden");
-  };
+  document.getElementById("daySelect").innerHTML = `<option value="2">Dienstag</option><option value="3">Mittwoch</option><option value="4">Donnerstag</option><option value="5">Freitag</option>`;
+  document.getElementById("locationSelect").innerHTML = `<option value="di-koenigsbronn" data-truck="Truck 1">Königsbronn — REWE</option><option value="di-aalen" data-truck="Truck 2">Aalen — Gentner-Areal</option>`;
+  document.getElementById("locationSelect").onchange = renderMenu;
 
-  loadInitialState();
+  (async function init() {
+    try {
+      const r = await fetch(`${DB_URL}/appState.json`, { cache: "no-store" });
+      if (r.ok) applyRemotePublicState(await r.json());
+    } catch (e) {}
+    renderMenu();
+    if (isTabletMode) {
+      document.getElementById("pinInputMount").innerHTML = `<input type="password" id="pinInput" placeholder="Team-PIN" style="width:100%;" />`;
+      document.getElementById("pinModal").classList.remove("hidden");
+      document.getElementById("cancelPinBtn").onclick = () => document.getElementById("pinModal").classList.add("hidden");
+      document.getElementById("confirmPinBtn").onclick = async () => {
+        const pin = document.getElementById("pinInput").value.trim();
+        const res = await fetch("/.netlify/functions/verify-pin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin }) });
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          adminUnlocked = true;
+          sessionStorage.setItem(STAFF_UNLOCK_KEY, "1");
+          sessionStorage.setItem(STAFF_PIN_SESSION_KEY, pin);
+          document.getElementById("staffNav").classList.add("visible");
+          document.getElementById("pinModal").classList.add("hidden");
+          showSection("viewKitchen");
+        } else alert("Falsche PIN");
+      };
+    }
+  })();
 })();
 </script>
 <div id="thermalPrintArea"></div>
