@@ -1007,31 +1007,38 @@
       function buildProtectedMenuForPublish(localMenu, remoteObj) {
         const remoteList = Array.isArray(remoteObj?.menu) ? remoteObj.menu : [];
         const remoteMap = new Map(remoteList.filter(m => m && m.id).map(m => [m.id, m]));
-        const remoteSpecial = remoteMap.get('special');
-        const localSpecial = (localMenu || []).find(m => m.id === 'special');
+        const remoteSpecial = remoteMap.get("special");
+        const localSpecial = (localMenu || []).find(m => m.id === "special");
 
-        const remoteTs = Number(remoteObj?.specialUpdatedAt || remoteSpecial?.updatedAt || 0);
-        const localTs = Number(appState?.specialUpdatedAt || localSpecial?.updatedAt || 0);
-        const useRemoteSpecial = Boolean(remoteSpecial && (!localTs || remoteTs >= localTs));
+        const remoteTs = Math.max(
+          Number(remoteObj?.specialUpdatedAt || 0),
+          Number(remoteSpecial?.updatedAt || 0)
+        );
+        const localTs = Math.max(
+          Number(appState?.specialUpdatedAt || 0),
+          Number(localSpecial?.updatedAt || 0)
+        );
+        const useRemoteSpecial = Boolean(remoteSpecial && remoteTs > localTs);
 
         return (localMenu || []).map(item => {
           const rem = remoteMap.get(item.id) || {};
           const activeByTruck = {
-            'Truck 1': item.activeByTruck?.['Truck 1'] !== false,
-            'Truck 2': item.activeByTruck?.['Truck 2'] !== false
+            "Truck 1": item.activeByTruck?.["Truck 1"] !== false,
+            "Truck 2": item.activeByTruck?.["Truck 2"] !== false
           };
 
-          if (item.id === 'special' && useRemoteSpecial) {
+          if (item.id === "special" && useRemoteSpecial) {
             return {
               ...rem,
-              id: 'special',
-              category: 'Wochenspecial',
+              id: "special",
+              category: "Wochenspecial",
               sortOrder: 0,
               name: remoteSpecial.name || item.name,
-              price: typeof remoteSpecial.price === 'number' ? remoteSpecial.price : item.price,
+              price: typeof remoteSpecial.price === "number" ? remoteSpecial.price : item.price,
               desc: remoteSpecial.desc ?? item.desc,
+              updatedAt: remoteTs,
               activeByTruck,
-              active: Boolean(activeByTruck['Truck 1'] || activeByTruck['Truck 2'])
+              active: Boolean(activeByTruck["Truck 1"] || activeByTruck["Truck 2"])
             };
           }
 
@@ -1039,59 +1046,60 @@
             ...item,
             ...rem,
             activeByTruck,
-            active: Boolean(activeByTruck['Truck 1'] || activeByTruck['Truck 2'])
+            active: Boolean(activeByTruck["Truck 1"] || activeByTruck["Truck 2"])
           };
         });
       }
 
       async function publishMenuToFirebase() {
-        const pin = (document.getElementById('adminCloudPinInput')?.value || '').trim() || sessionStorage.getItem(PIN_SESSION_KEY) || '';
-        if (!pin) { showToast('Bitte Team-PIN eintragen'); return; }
+        const pin = (document.getElementById("adminCloudPinInput")?.value || "").trim() || sessionStorage.getItem(PIN_SESSION_KEY) || "";
+        if (!pin) { showToast("Bitte Team-PIN eintragen"); return; }
         try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
 
-        // Vor dem Veröffentlichen aktuellen Cloud-Stand ziehen, damit kein altes Special überschrieben wird
-        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, '');
+        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, "");
         try {
-          const freshRes = await fetch(`${dbUrl}/appState.json`, { cache: 'no-store' });
+          const freshRes = await fetch(`${dbUrl}/appState.json`, { cache: "no-store" });
           if (freshRes.ok) {
             const freshRemote = await freshRes.json();
-            if (freshRemote && typeof freshRemote === 'object') remoteAppState = freshRemote;
+            if (freshRemote && typeof freshRemote === "object") remoteAppState = freshRemote;
           }
         } catch {}
 
         const mergedMenu = buildProtectedMenuForPublish(appState.menu, remoteAppState);
-        const remoteSpecial = Array.isArray(remoteAppState?.menu) ? remoteAppState.menu.find(m => m && m.id === 'special') : null;
+        const remoteSpecial = Array.isArray(remoteAppState?.menu) ? remoteAppState.menu.find(m => m && m.id === "special") : null;
+        const localSpecial = (mergedMenu || []).find(m => m.id === "special");
         const effectiveSpecialTs = Math.max(
           Number(remoteAppState?.specialUpdatedAt || 0),
           Number(remoteSpecial?.updatedAt || 0),
-          Number(appState?.specialUpdatedAt || 0)
+          Number(appState?.specialUpdatedAt || 0),
+          Number(localSpecial?.updatedAt || 0)
         );
 
         const payloadState = {
-          ...(remoteAppState || {}),
           menu: mergedMenu,
           ...(effectiveSpecialTs ? { specialUpdatedAt: effectiveSpecialTs } : {})
         };
 
         try {
-          const res = await fetch('/.netlify/functions/save-state', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+          const res = await fetch("/.netlify/functions/save-state", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ pin, state: payloadState })
           });
           if (!res.ok) throw new Error();
-          remoteAppState = payloadState;
+          remoteAppState = { ...(remoteAppState || {}), ...payloadState };
           appState.menu = normalizeMasterMenu(mergedMenu);
           if (effectiveSpecialTs) appState.specialUpdatedAt = effectiveSpecialTs;
           syncSpecialFromMenu();
           saveState(false);
-          setCloudBadge(true, 'Veröffentlicht');
-          showToast('Ausverkauft-Status veröffentlicht (Special geschützt)');
+          setCloudBadge(true, "Veröffentlicht");
+          showToast("Ausverkauft-Status veröffentlicht (Special geschützt)");
           renderCurrentTab();
         } catch {
-          setCloudBadge(false, 'Sync fehlgeschlagen');
-          showToast('Fehler beim Veröffentlichen');
+          setCloudBadge(false, "Sync fehlgeschlagen");
+          showToast("Fehler beim Veröffentlichen");
         }
+      }
       }
 
       const renderLinksForm=()=>{document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;renderLogoSlots();};
