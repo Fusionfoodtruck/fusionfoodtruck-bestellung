@@ -235,6 +235,9 @@
       overflow: hidden;
       position: relative;
     }
+    .thumb-circle.hidden-thumb {
+      display: none;
+    }
     .thumb-circle img {
       width: 100%;
       height: 100%;
@@ -443,17 +446,37 @@
       var PRODUCT_IMAGES = {
         "1": { candidates: ["./images/smash-burger.jpg", "./Smash Burger.jpg"], bowl: false },
         "3": { candidates: ["./images/geschmolzener-bulle.jpg", "./Geschmolzener Bulle.jpg"], bowl: false },
-        "5": { candidates: ["./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
-        "7": { candidates: ["./images/quietschender-bock.jpg", "./Quitwchender Bock.jpg"], bowl: false },
+        "5": { candidates: ["./images/bacon-beast-burger.jpg", "./images/bacon-beast.jpg", "./Bacon Beast.jpg"], bowl: false },
+        "7": { candidates: ["./images/quitschender-bock.jpg", "./images/quietschender-bock.jpg", "./Quitwchender Bock.jpg"], bowl: false },
         "8": { candidates: ["./images/chicken-burger.jpg", "./Chicken Burger.jpg"], bowl: false },
         "9": { candidates: ["./images/chicken-fingers.jpg", "./Chicken Fingers.jpg"], bowl: true },
         "11": { candidates: ["./images/coleslaw.jpg", "./Coleslaw.jpg"], bowl: true },
         "12": { candidates: ["./images/pommes.jpg", "./Pommes.jpg"], bowl: true },
         "13": { candidates: ["./images/chilli-cheese-fries.jpg", "./Chilli Cheese Fries.jpg"], bowl: true },
         "15": { candidates: ["./images/kids-hamburger.jpg", "./images/smash-burger.jpg"], bowl: false },
-        "17": { candidates: ["./images/kids-cheese-burger.jpg", "./images/smash-burger.jpg"], bowl: false },
+        "17": { candidates: ["./images/kids-cheese-burger.jpg", "./images/kids-cheeseburger.jpg", "./images/smash-burger.jpg"], bowl: false },
         "tripple-cheese": { candidates: ["./images/tripple-cheese-burger.jpg", "./images/smash-burger.jpg"], bowl: false },
-        "side-salat": { candidates: ["./images/salat.jpg", "./Salat.jpg"], bowl: true }
+        "side-salat": { candidates: ["./images/gemischter-salat.jpg", "./images/salat.jpg", "./Salat.jpg"], bowl: true }
+      };
+
+      var FILENAME_TO_ITEM_ID = {
+        "smash-burger": "1",
+        "geschmolzener-bulle": "3",
+        "bacon-beast-burger": "5",
+        "bacon-beast": "5",
+        "quitschender-bock": "7",
+        "quietschender-bock": "7",
+        "chicken-burger": "8",
+        "chicken-fingers": "9",
+        "coleslaw": "11",
+        "pommes": "12",
+        "chilli-cheese-fries": "13",
+        "kids-hamburger": "15",
+        "kids-cheese-burger": "17",
+        "kids-cheeseburger": "17",
+        "tripple-cheese-burger": "tripple-cheese",
+        "gemischter-salat": "side-salat",
+        "salat": "side-salat"
       };
 
       var DOUBLE_PAIR_MAP = {
@@ -657,6 +680,16 @@
                   "<span>" + fmtEur(doubleItem.price) + "</span></div>";
               }
 
+              var media = PRODUCT_IMAGES[itemId];
+              var localUrl = localPreviewUrls[itemId];
+              var candidates = [];
+              if (localUrl) candidates.push(localUrl);
+              if (media && media.candidates) {
+                for (var c = 0; c < media.candidates.length; c++) candidates.push(media.candidates[c]);
+              }
+
+              var hideThumb = isSpecial && !candidates.length;
+
               var article = document.createElement("article");
               article.className = "burger-cell" + (isSpecial ? " is-special" : "") + (allSoldOut ? " sold-out" : "");
               article.innerHTML =
@@ -665,24 +698,21 @@
                 (isSpecial
                   ? '<h2 class="cell-name">Wochenspecial</h2><div class="special-subtitle">' + esc(titleText) + '</div>'
                   : '<h2 class="cell-name">' + esc(titleText) + '</h2>') +
-                '<ul class="cell-bullets">' + bulletsHtml + '</ul></div><div class="thumb-circle"></div></div>' +
+                '<ul class="cell-bullets">' + bulletsHtml + '</ul></div>' +
+                '<div class="thumb-circle' + (hideThumb ? " hidden-thumb" : "") + '"></div></div>' +
                 '<div class="price-block">' + priceHtml + "</div>";
+
               var thumbSlot = article.querySelector(".thumb-circle");
-              var media = PRODUCT_IMAGES[itemId];
-              var localUrl = localPreviewUrls[itemId];
-              var candidates = [];
-              if (localUrl) candidates.push(localUrl);
-              if (media && media.candidates) {
-                for (var c = 0; c < media.candidates.length; c++) candidates.push(media.candidates[c]);
-              }
-              if (media && media.bowl && thumbSlot) thumbSlot.className += " is-bowl";
-              if (candidates.length && thumbSlot) {
-                var img = document.createElement("img");
-                img.alt = titleText;
-                attachImageFallback(img, candidates, singleTag);
-                thumbSlot.appendChild(img);
-              } else if (thumbSlot) {
-                thumbSlot.innerHTML = esc(singleTag);
+              if (!hideThumb && thumbSlot) {
+                if (media && media.bowl) thumbSlot.className += " is-bowl";
+                if (candidates.length) {
+                  var img = document.createElement("img");
+                  img.alt = titleText;
+                  attachImageFallback(img, candidates, singleTag);
+                  thumbSlot.appendChild(img);
+                } else {
+                  thumbSlot.innerHTML = esc(singleTag);
+                }
               }
               grid.appendChild(article);
             }
@@ -773,6 +803,9 @@
       var btnT2 = document.getElementById("btnT2");
       var btnRefresh = document.getElementById("btnRefresh");
       var btnHideBar = document.getElementById("btnHideBar");
+      var localInput = document.getElementById("localImagesInput");
+      var btnClearLocal = document.getElementById("btnClearLocalImages");
+
       if (btnT1) btnT1.onclick = function () { activeTruck = "Truck 1"; loadBoard(); };
       if (btnT2) btnT2.onclick = function () { activeTruck = "Truck 2"; loadBoard(); };
       if (btnRefresh) btnRefresh.onclick = loadBoard;
@@ -780,6 +813,42 @@
         btnHideBar.onclick = function () {
           document.body.className += " is-clean";
           document.getElementById("ctrlBar").className += " hidden-bar";
+        };
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev && (ev.key === "h" || ev.key === "H")) {
+          var bar = document.getElementById("ctrlBar");
+          if (!bar) return;
+          var hidden = bar.className.indexOf("hidden-bar") !== -1;
+          if (hidden) {
+            document.body.className = document.body.className.replace(/\bis-clean\b/g, "").replace(/\s+/g, " ");
+            bar.className = bar.className.replace(/\bhidden-bar\b/g, "").replace(/\s+/g, " ");
+          } else {
+            document.body.className += " is-clean";
+            bar.className += " hidden-bar";
+          }
+        }
+      });
+
+      if (localInput) {
+        localInput.onchange = function (ev) {
+          var files = ev.target && ev.target.files ? ev.target.files : [];
+          for (var f = 0; f < files.length; f++) {
+            var file = files[f];
+            var baseName = String(file.name || "").toLowerCase().replace(/\.[a-z0-9]+$/, "");
+            var mappedId = FILENAME_TO_ITEM_ID[baseName];
+            if (mappedId && window.URL && window.URL.createObjectURL) {
+              localPreviewUrls[mappedId] = window.URL.createObjectURL(file);
+            }
+          }
+          renderBoard(latestAppState);
+        };
+      }
+      if (btnClearLocal) {
+        btnClearLocal.onclick = function () {
+          localPreviewUrls = {};
+          if (localInput) localInput.value = "";
+          renderBoard(latestAppState);
         };
       }
 
@@ -791,11 +860,3 @@
   </script>
 </body>
 </html>
-```[cite: 12]
-
-### Was bei `index.html` und `fusion_control.html` noch zu tun ist
-* **Pfad im Repo prüfen:** `save-state.js` gehört in GitHub unter `netlify/functions/save-state.js` (die anderen drei Dateien liegen im Root bzw. wie in deinem ZIP)[cite: 1, 5, 9, 10, 12].
-* **`index.html`:** Nur die zwei JS-Blöcke aus der vorherigen Antwort ersetzen (`btnSaveSpecial` und `applyRemotePublicState`) – die HTML-Datei ist mit ~228 KB zu groß, um sie hier verlustfrei in einer Antwort mit auszugeben[cite: 1, 10].
-* **`fusion_control.html`:** Ebenso nur `buildProtectedMenuForPublish` und `publishMenuToFirebase` ersetzen[cite: 9].
-
-Wenn du möchtest, kannst du mir beim nächsten Schritt kurz sagen, ob du lieber einen kleinen Git-Patch (`git apply`) oder ein Download-Skript für die beiden HTML-Änderungen hättest – ein echtes ZIP-Archiv kann ich hier leider nicht direkt als Datei zum Download erzeugen.
