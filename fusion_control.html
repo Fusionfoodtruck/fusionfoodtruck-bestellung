@@ -1100,9 +1100,7 @@
           showToast("Fehler beim Veröffentlichen");
         }
       }
-      }
-
-      const renderLinksForm=()=>{document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;renderLogoSlots();};
+          const renderLinksForm=()=>{document.getElementById('inputLeitstandUrl').value=appState.links.leitstandUrl||'';document.getElementById('inputKundenUrl').value=appState.links.kundenUrl||'';document.getElementById('inputWebsiteUrl').value=appState.links.websiteUrl||'';document.getElementById('inputFirebaseUrl').value=appState.links.firebaseUrl||DEFAULT_LINKS.firebaseUrl;renderLogoSlots();};
       function openConfiguredLink(key,label){const u=(appState.links[key]||'').trim();if(!u){switchTab('anbindung');showToast(`Bitte zuerst die ${label}-URL hinterlegen`);return;}window.open(u,'_blank','noopener,noreferrer');}
 
       const SENDER_ADDRESS_HTML=`<div class="pdf-sender-block"><strong>Thomas &amp; Verena Koppenstein</strong> · Abt-Dobler-Strasse 4 · Neresheim<br/>Mobil: 015252674928 · www.fusionfoodtruck.de</div>`;
