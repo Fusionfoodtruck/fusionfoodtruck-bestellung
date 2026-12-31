@@ -1,4 +1,3 @@
-
 const crypto = require("crypto");
 
 const DB_URL = "https://fusionfoodtruck-aef1a-default-rtdb.europe-west1.firebasedatabase.app";
@@ -13,7 +12,8 @@ const ALLOWED_STATE_KEYS = new Set([
   "features",
   "schedule",
   "cmtMode",
-  "menu"
+  "menu",
+  "specialUpdatedAt"
 ]);
 
 function getAllowedOrigin(event) {
@@ -129,6 +129,9 @@ exports.handler = async function (event) {
     } else if (key === "slotLimit") {
       const n = parseInt(val, 10);
       if (Number.isFinite(n) && n >= 1 && n <= 50) cleanState[key] = n;
+    } else if (key === "specialUpdatedAt") {
+      const ts = Number(val);
+      if (Number.isFinite(ts) && ts > 0) cleanState[key] = ts;
     } else if (key === "menu") {
       if (Array.isArray(val)) cleanState[key] = val;
     } else if (isPlainObject(val)) {
@@ -173,3 +176,182 @@ exports.handler = async function (event) {
     };
   }
 };
+```[cite: 5]
+
+### 2. `fusion_control.html` (wichtige Änderungen im Sync-Block)
+In deinem `fusion_control.html` sind im Wesentlichen zwei Dinge korrigiert:
+1. `publishMenuToFirebase()` schickt beim Veröffentlichen **nur** `menu` und `specialUpdatedAt` (kein Voll-Overwrite veralteter `remoteAppState`-Felder).
+2. `buildProtectedMenuForPublish()` berücksichtigt `remoteSpecial.updatedAt` / `localSpecial.updatedAt` sauber.
+
+Da `fusion_control.html` rund 117 KB groß ist, hier der komplette Patch-Austausch für den Firebase-Sync-Abschnitt (du kannst ihn direkt im `<script>` ersetzen – oder sag Bescheid, falls du die ganze Datei nochmal als Block brauchst):
+
+```javascript
+      function buildProtectedMenuForPublish(localMenu, remoteObj) {
+        const remoteList = Array.isArray(remoteObj?.menu) ? remoteObj.menu : [];
+        const remoteMap = new Map(remoteList.filter(m => m && m.id).map(m => [m.id, m]));
+        const remoteSpecial = remoteMap.get("special");
+        const localSpecial = (localMenu || []).find(m => m.id === "special");
+
+        const remoteTs = Math.max(
+          Number(remoteObj?.specialUpdatedAt || 0),
+          Number(remoteSpecial?.updatedAt || 0)
+        );
+        const localTs = Math.max(
+          Number(appState?.specialUpdatedAt || 0),
+          Number(localSpecial?.updatedAt || 0)
+        );
+        const useRemoteSpecial = Boolean(remoteSpecial && remoteTs > localTs);
+
+        return (localMenu || []).map(item => {
+          const rem = remoteMap.get(item.id) || {};
+          const activeByTruck = {
+            "Truck 1": item.activeByTruck?.["Truck 1"] !== false,
+            "Truck 2": item.activeByTruck?.["Truck 2"] !== false
+          };
+
+          if (item.id === "special" && useRemoteSpecial) {
+            return {
+              ...rem,
+              id: "special",
+              category: "Wochenspecial",
+              sortOrder: 0,
+              name: remoteSpecial.name || item.name,
+              price: typeof remoteSpecial.price === "number" ? remoteSpecial.price : item.price,
+              desc: remoteSpecial.desc ?? item.desc,
+              updatedAt: remoteTs,
+              activeByTruck,
+              active: Boolean(activeByTruck["Truck 1"] || activeByTruck["Truck 2"])
+            };
+          }
+
+          return {
+            ...item,
+            ...rem,
+            activeByTruck,
+            active: Boolean(activeByTruck["Truck 1"] || activeByTruck["Truck 2"])
+          };
+        });
+      }
+
+      async function publishMenuToFirebase() {
+        const pin = (document.getElementById("adminCloudPinInput")?.value || "").trim() || sessionStorage.getItem(PIN_SESSION_KEY) || "";
+        if (!pin) { showToast("Bitte Team-PIN eintragen"); return; }
+        try { sessionStorage.setItem(PIN_SESSION_KEY, pin); } catch {}
+
+        const dbUrl = (appState.links?.firebaseUrl || DEFAULT_LINKS.firebaseUrl).replace(/\/+$/, "");
+        try {
+          const freshRes = await fetch(`${dbUrl}/appState.json`, { cache: "no-store" });
+          if (freshRes.ok) {
+            const freshRemote = await freshRes.json();
+            if (freshRemote && typeof freshRemote === "object") remoteAppState = freshRemote;
+          }
+        } catch {}
+
+        const mergedMenu = buildProtectedMenuForPublish(appState.menu, remoteAppState);
+        const remoteSpecial = Array.isArray(remoteAppState?.menu) ? remoteAppState.menu.find(m => m && m.id === "special") : null;
+        const localSpecial = (mergedMenu || []).find(m => m.id === "special");
+        const effectiveSpecialTs = Math.max(
+          Number(remoteAppState?.specialUpdatedAt || 0),
+          Number(remoteSpecial?.updatedAt || 0),
+          Number(appState?.specialUpdatedAt || 0),
+          Number(localSpecial?.updatedAt || 0)
+        );
+
+        const payloadState = {
+          menu: mergedMenu,
+          ...(effectiveSpecialTs ? { specialUpdatedAt: effectiveSpecialTs } : {})
+        };
+
+        try {
+          const res = await fetch("/.netlify/functions/save-state", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin, state: payloadState })
+          });
+          if (!res.ok) throw new Error();
+          remoteAppState = { ...(remoteAppState || {}), ...payloadState };
+          appState.menu = normalizeMasterMenu(mergedMenu);
+          if (effectiveSpecialTs) appState.specialUpdatedAt = effectiveSpecialTs;
+          syncSpecialFromMenu();
+          saveState(false);
+          setCloudBadge(true, "Veröffentlicht");
+          showToast("Ausverkauft-Status veröffentlicht (Special geschützt)");
+          renderCurrentTab();
+        } catch {
+          setCloudBadge(false, "Sync fehlgeschlagen");
+          showToast("Fehler beim Veröffentlichen");
+        }
+      }
+```[cite: 5, 9]
+
+### 3. `index.html` (Wochenspecial-Speichern & Gegensync-Schutz)
+1. Im `btnSaveSpecial`-Handler:
+```javascript
+  document.getElementById("btnSaveSpecial").onclick = async () => {
+    const sp = state.menu.find(m => m.id === "special");
+    if (!sp) return;
+    const nowTs = Date.now();
+    sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
+    const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
+    if (!Number.isNaN(p) && p > 0) sp.price = p;
+    sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
+    sp.updatedAt = nowTs;
+    state.specialUpdatedAt = nowTs;
+    renderMenu();
+    await syncToFirebase();
+    alert("Wochenspecial gespeichert.");
+  };
+```[cite: 10]
+2. In `applyRemotePublicState(remote)` dafür sorgen, dass ein frischer lokaler `specialUpdatedAt` nicht sofort durch ein älteres `remote` überschrieben wird (falls `remote.menu` ein älteres `special` hat):
+```javascript
+  function applyRemotePublicState(remote) {
+    const { orders: _ignoredOrders, ...cleanRemote } = remote;
+    const mergedMenu = migrateMenu(cleanRemote.menu || state.menu);
+    const localSpecial = (state.menu || []).find(m => m.id === "special");
+    const remoteSpecial = Array.isArray(cleanRemote.menu) ? cleanRemote.menu.find(m => m && m.id === "special") : null;
+    const localSpecialTs = Math.max(Number(state.specialUpdatedAt || 0), Number(localSpecial && localSpecial.updatedAt || 0));
+    const remoteSpecialTs = Math.max(Number(cleanRemote.specialUpdatedAt || 0), Number(remoteSpecial && remoteSpecial.updatedAt || 0));
+
+    if (localSpecial && localSpecialTs > remoteSpecialTs) {
+      const targetSp = mergedMenu.find(m => m.id === "special");
+      if (targetSp) {
+        targetSp.name = localSpecial.name;
+        targetSp.price = localSpecial.price;
+        targetSp.desc = localSpecial.desc;
+        targetSp.updatedAt = localSpecialTs;
+      }
+    }
+
+    state = {
+      ...state,
+      ...cleanRemote,
+      specialUpdatedAt: Math.max(localSpecialTs, remoteSpecialTs),
+      pausedByTruck: migratePausedByTruck(cleanRemote.pausedByTruck, cleanRemote.paused),
+      appDisabled: Boolean(cleanRemote.appDisabled),
+      appDisabledMessage: (typeof cleanRemote.appDisabledMessage === "string" && cleanRemote.appDisabledMessage.trim())
+        ? cleanRemote.appDisabledMessage.trim()
+        : (state.appDisabledMessage || DEFAULT_APP_OFFLINE_MSG),
+      features: { ...state.features, ...(cleanRemote.features || {}) },
+      logoDataUrl: normalizeLogoUrl(cleanRemote.logoDataUrl || state.logoDataUrl),
+      schedule: migrateSchedule(cleanRemote.schedule || state.schedule),
+      cmtMode: migrateCmtMode(cleanRemote.cmtMode || state.cmtMode),
+      menu: mergedMenu,
+      orders: state.orders
+    };
+  }
+```[cite: 10]
+
+### 4. `monitor.html` (`writeCachedState` erweitert)
+In `monitor.html` `writeCachedState` kurz anpassen, damit `specialUpdatedAt` mitgecached wird:
+```javascript
+      function writeCachedState(data) {
+        try {
+          if (window.localStorage && data) {
+            var compact = { menu: data.menu, specialUpdatedAt: data.specialUpdatedAt || 0 };
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(compact));
+          }
+        } catch (_) {}
+      }
+```[cite: 12]
+
+Nach dem Hochladen auf GitHub/Netlify einmal kurz im Admin-Bereich das Wochenspecial speichern und danach im `monitor.html`-Tab **Jetzt sync** klicken – dann sollte der Stand auf allen drei Ansichten konsistent bleiben.
