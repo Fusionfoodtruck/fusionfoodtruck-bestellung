@@ -722,7 +722,7 @@
       function writeCachedState(data) {
         try {
           if (window.localStorage && data) {
-            var compact = { menu: data.menu };
+            var compact = { menu: data.menu, specialUpdatedAt: data.specialUpdatedAt || 0 };
             window.localStorage.setItem(CACHE_KEY, JSON.stringify(compact));
           }
         } catch (_) {}
@@ -791,3 +791,11 @@
   </script>
 </body>
 </html>
+```[cite: 12]
+
+### Was bei `index.html` und `fusion_control.html` noch zu tun ist
+* **Pfad im Repo prüfen:** `save-state.js` gehört in GitHub unter `netlify/functions/save-state.js` (die anderen drei Dateien liegen im Root bzw. wie in deinem ZIP)[cite: 1, 5, 9, 10, 12].
+* **`index.html`:** Nur die zwei JS-Blöcke aus der vorherigen Antwort ersetzen (`btnSaveSpecial` und `applyRemotePublicState`) – die HTML-Datei ist mit ~228 KB zu groß, um sie hier verlustfrei in einer Antwort mit auszugeben[cite: 1, 10].
+* **`fusion_control.html`:** Ebenso nur `buildProtectedMenuForPublish` und `publishMenuToFirebase` ersetzen[cite: 9].
+
+Wenn du möchtest, kannst du mir beim nächsten Schritt kurz sagen, ob du lieber einen kleinen Git-Patch (`git apply`) oder ein Download-Skript für die beiden HTML-Änderungen hättest – ein echtes ZIP-Archiv kann ich hier leider nicht direkt als Datei zum Download erzeugen.
