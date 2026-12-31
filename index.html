@@ -1030,13 +1030,22 @@
           <button class="btn btn-primary btn-sm" id="btnSaveSlotLimit">Slot-Limit speichern</button>
         </div>
 
-        <div style="padding-top:10px;border-top:1px solid var(--border);">
-          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;">Wochenspecial bearbeiten:</div>
+       <div style="padding-top:10px;border-top:1px solid var(--border);">
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;">Wochenspecial bearbeiten (Tipp: Preis <code>0</code> = Info-Anzeige ohne Preis / nicht bestellbar):</div>
           <div class="row-flex">
             <input type="text" id="specialTitleInput" placeholder="Wochenspecial Titel (z. B. Pulled Duck Burger)" style="min-width:240px;flex:1;" />
-            <input type="number" id="specialPriceInput" step="0.10" placeholder="Preis €" style="width:95px;" />
+            <input type="number" id="specialPriceInput" min="0" step="0.10" placeholder="Preis € (0 = keins)" style="width:115px;" />
             <input type="text" id="specialDescInput" placeholder="Beschreibung / Zutaten" style="min-width:240px;flex:2;" />
             <button class="btn btn-primary btn-sm" id="btnSaveSpecial">Special speichern</button>
+          </div>
+          <div class="row-flex" style="margin-top:10px;gap:10px;align-items:center;">
+            <div id="specialImagePreviewWrap" style="width:54px;height:54px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:0.7rem;color:var(--muted);">Kein Bild</div>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              📷 Special-Bild wählen
+              <input type="file" id="specialImageInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="btnRemoveSpecialImage">✕ Bild entfernen</button>
+            <span style="font-size:0.76rem;color:var(--muted);">Wird automatisch für Monitor &amp; App komprimiert (~40 KB) und beim Klick auf „Special speichern“ live übertragen.</span>
           </div>
         </div>
       </div>
@@ -2067,8 +2076,10 @@
           target.activeByTruck = { "Truck 1": item.active, "Truck 2": item.active };
         }
         if (item.id === "special") {
-          if (item.name) target.name = item.name;
-          if (item.desc) target.desc = item.desc;
+          if (typeof item.name === "string" && item.name.trim()) target.name = item.name;
+          if (typeof item.desc === "string") target.desc = item.desc;
+          if (typeof item.imageData === "string") target.imageData = item.imageData;
+          if (typeof item.updatedAt === "number") target.updatedAt = item.updatedAt;
         }
         if (Array.isArray(item.allowedExtras)) {
           target.allowedExtras = item.allowedExtras.filter(ex => validExtraNames.has(ex) && !isBlockedExtra(ex));
@@ -2863,6 +2874,7 @@ let pendingOrder = null;
         targetSp.name = localSpecial.name;
         targetSp.price = localSpecial.price;
         targetSp.desc = localSpecial.desc;
+        targetSp.imageData = localSpecial.imageData || "";
         targetSp.updatedAt = localSpecialTs;
       }
     }
@@ -3410,26 +3422,34 @@ let pendingOrder = null;
       grid.className = "grid-menu";
 
       const activeTruck = getSelectedTruck();
-      items.forEach(item => {
+     items.forEach(item => {
         const isActive = isItemActiveForTruck(item, activeTruck);
+        const isInfoOnlySpecial = item.id === "special" && Number(item.price || 0) <= 0;
         const card = document.createElement("div");
         card.className = `card ${item.id === "special" ? "special-card" : ""} ${!isActive ? "sold-out-card" : ""}`;
         const specialBadge = item.id === "special" ? `<div class="badge-special">Wochenspecial</div>` : "";
-        const soldOutBadge = !isActive ? `<div class="badge-soldout">Ausverkauft</div>` : "";
+        const soldOutBadge = (!isActive && !isInfoOnlySpecial) ? `<div class="badge-soldout">Ausverkauft</div>` : "";
+        const hasSpecialImg = item.id === "special" && typeof item.imageData === "string" && item.imageData.startsWith("data:image/");
+        const imgHtml = hasSpecialImg
+          ? `<img src="${escapeHtml(item.imageData)}" alt="${escapeHtml(item.name)}" style="width:76px;height:76px;border-radius:12px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />`
+          : "";
         card.innerHTML = `
-          <div>
-            ${specialBadge}${soldOutBadge}
-            <div class="card-title">${escapeHtml(item.name)}</div>
-            <p class="card-desc">${escapeHtml(item.desc || "")}</p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div style="flex:1;min-width:0;">
+              ${specialBadge}${soldOutBadge}
+              <div class="card-title">${escapeHtml(item.name)}</div>
+              <p class="card-desc">${escapeHtml(item.desc || "")}</p>
+            </div>
+            ${imgHtml}
           </div>
-          <div class="card-foot">
+          ${isInfoOnlySpecial ? "" : `<div class="card-foot">
             <span class="price">${formatEur(item.price)}</span>
             ${!isActive
               ? `<button class="btn btn-sm" disabled>Ausverkauft</button>`
               : (getOrderingBlockStatus(activeTruck).blocked
                 ? `<button class="btn btn-sm" disabled>${state.appDisabled ? "Pausiert" : "Not-Aus"}</button>`
                 : `<button class="btn btn-primary btn-sm" data-open-item="${escapeHtml(item.id)}">Auswählen</button>`)}
-          </div>
+          </div>`}
         `;
         grid.appendChild(card);
       });
@@ -4717,11 +4737,14 @@ let pendingOrder = null;
     document.getElementById("printerIpInput").value = f.printerIp || "10.231.137.182";
     applyBonFontScale();
     document.getElementById("adminSlotLimit").value = state.slotLimit || 2;
-    const sp = state.menu.find(m => m.id === "special");
+   const sp = state.menu.find(m => m.id === "special");
     if (sp) {
       document.getElementById("specialTitleInput").value = sp.name || "";
-      document.getElementById("specialPriceInput").value = sp.price || "";
+      document.getElementById("specialPriceInput").value = (typeof sp.price === "number" && !Number.isNaN(sp.price)) ? sp.price.toFixed(2) : "";
       document.getElementById("specialDescInput").value = sp.desc || "";
+      if (typeof renderSpecialImagePreview === "function") {
+        renderSpecialImagePreview(pendingSpecialImageData !== null ? pendingSpecialImageData : (sp.imageData || ""));
+      }
     }
     document.getElementById("qrTargetUrl").textContent = `${APP_ORIGIN}/`;
     document.getElementById("tabletTargetUrl").textContent = `${APP_ORIGIN}/?view=tablet`;
@@ -4841,16 +4864,98 @@ let pendingOrder = null;
     alert(`Slot-Limit auf ${val} Bestellungen pro 10 Minuten gesetzt.`);
   };
 
+ let pendingSpecialImageData = null;
+
+  function renderSpecialImagePreview(dataUrl) {
+    const wrap = document.getElementById("specialImagePreviewWrap");
+    const rmBtn = document.getElementById("btnRemoveSpecialImage");
+    if (!wrap) return;
+    if (dataUrl && typeof dataUrl === "string" && dataUrl.startsWith("data:image/")) {
+      wrap.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Special" style="width:100%;height:100%;object-fit:cover;" />`;
+      if (rmBtn) rmBtn.classList.remove("hidden");
+    } else {
+      wrap.textContent = "Kein Bild";
+      if (rmBtn) rmBtn.classList.add("hidden");
+    }
+  }
+
+  function compressSpecialImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Datei konnte nicht gelesen werden."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Bildformat wird nicht unterstützt."));
+        img.onload = () => {
+          const size = 480;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = Math.floor((img.width - minSide) / 2);
+          const sy = Math.floor((img.height - minSide) / 2);
+          ctx.fillStyle = "#11140f";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          let quality = 0.80;
+          let out = canvas.toDataURL("image/jpeg", quality);
+          while (out.length > 95000 && quality > 0.45) {
+            quality -= 0.1;
+            out = canvas.toDataURL("image/jpeg", quality);
+          }
+          resolve(out);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const specialImgInp = document.getElementById("specialImageInput");
+  if (specialImgInp) {
+    specialImgInp.onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        pendingSpecialImageData = await compressSpecialImageFile(file);
+        renderSpecialImagePreview(pendingSpecialImageData);
+      } catch (err) {
+        alert(err.message || "Bild konnte nicht verarbeitet werden.");
+      }
+      e.target.value = "";
+    };
+  }
+
+  const btnRemoveSpImg = document.getElementById("btnRemoveSpecialImage");
+  if (btnRemoveSpImg) {
+    btnRemoveSpImg.onclick = () => {
+      pendingSpecialImageData = "";
+      renderSpecialImagePreview("");
+    };
+  }
+
   document.getElementById("btnSaveSpecial").onclick = async () => {
     const sp = state.menu.find(m => m.id === "special");
     if (!sp) return;
     const nowTs = Date.now();
-    sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
-    const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
-    if (!Number.isNaN(p) && p > 0) sp.price = p;
-    sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
+    const titleVal = document.getElementById("specialTitleInput").value.trim();
+    if (titleVal) sp.name = titleVal;
+    const rawPriceStr = String(document.getElementById("specialPriceInput").value).trim().replace(",", ".");
+    if (rawPriceStr !== "") {
+      const p = parseFloat(rawPriceStr);
+      if (Number.isFinite(p) && p >= 0) {
+        sp.price = Math.round(p * 100) / 100;
+      }
+    }
+    sp.desc = document.getElementById("specialDescInput").value.trim();
+    if (pendingSpecialImageData !== null) {
+      sp.imageData = pendingSpecialImageData;
+      pendingSpecialImageData = null;
+    }
     sp.updatedAt = nowTs;
     state.specialUpdatedAt = nowTs;
+    renderAdmin();
     renderMenu();
     await syncToFirebase();
     alert("Wochenspecial gespeichert.");
