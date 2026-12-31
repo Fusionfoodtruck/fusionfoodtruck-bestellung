@@ -658,6 +658,8 @@
             if (!item || !item.id) return;
             const base = map.get(item.id) || { id: item.id, category: item.category || 'Burger', sortOrder: item.sortOrder ?? 99, name: item.name || item.id, price: 0, desc: '', activeByTruck: { 'Truck 1': true, 'Truck 2': true } };
             base.name = item.name || base.name; base.desc = item.desc ?? base.desc;
+            if (typeof item.imageData === 'string') base.imageData = item.imageData;
+if (typeof item.updatedAt === 'number') base.updatedAt = item.updatedAt;
             if (typeof item.price === 'number' && !Number.isNaN(item.price)) base.price = item.price;
             if (item.activeByTruck && typeof item.activeByTruck === 'object') base.activeByTruck = { 'Truck 1': item.activeByTruck['Truck 1'] !== false, 'Truck 2': item.activeByTruck['Truck 2'] !== false };
             else if (typeof item.active === 'boolean') base.activeByTruck = { 'Truck 1': item.active, 'Truck 2': item.active };
@@ -1036,6 +1038,7 @@
               name: remoteSpecial.name || item.name,
               price: typeof remoteSpecial.price === "number" ? remoteSpecial.price : item.price,
               desc: remoteSpecial.desc ?? item.desc,
+              imageData: typeof remoteSpecial.imageData === "string" ? remoteSpecial.imageData : (item.imageData || ""),
               updatedAt: remoteTs,
               activeByTruck,
               active: Boolean(activeByTruck["Truck 1"] || activeByTruck["Truck 2"])
