@@ -2851,9 +2851,26 @@ let pendingOrder = null;
 
   function applyRemotePublicState(remote) {
     const { orders: _ignoredOrders, ...cleanRemote } = remote;
+    const mergedMenu = migrateMenu(cleanRemote.menu || state.menu);
+    const localSpecial = (state.menu || []).find(m => m.id === "special");
+    const remoteSpecial = Array.isArray(cleanRemote.menu) ? cleanRemote.menu.find(m => m && m.id === "special") : null;
+    const localSpecialTs = Math.max(Number(state.specialUpdatedAt || 0), Number(localSpecial && localSpecial.updatedAt || 0));
+    const remoteSpecialTs = Math.max(Number(cleanRemote.specialUpdatedAt || 0), Number(remoteSpecial && remoteSpecial.updatedAt || 0));
+
+    if (localSpecial && localSpecialTs > remoteSpecialTs) {
+      const targetSp = mergedMenu.find(m => m.id === "special");
+      if (targetSp) {
+        targetSp.name = localSpecial.name;
+        targetSp.price = localSpecial.price;
+        targetSp.desc = localSpecial.desc;
+        targetSp.updatedAt = localSpecialTs;
+      }
+    }
+
     state = {
       ...state,
       ...cleanRemote,
+      specialUpdatedAt: Math.max(localSpecialTs, remoteSpecialTs),
       pausedByTruck: migratePausedByTruck(cleanRemote.pausedByTruck, cleanRemote.paused),
       appDisabled: Boolean(cleanRemote.appDisabled),
       appDisabledMessage: (typeof cleanRemote.appDisabledMessage === "string" && cleanRemote.appDisabledMessage.trim())
@@ -2863,7 +2880,7 @@ let pendingOrder = null;
       logoDataUrl: normalizeLogoUrl(cleanRemote.logoDataUrl || state.logoDataUrl),
       schedule: migrateSchedule(cleanRemote.schedule || state.schedule),
       cmtMode: migrateCmtMode(cleanRemote.cmtMode || state.cmtMode),
-      menu: migrateMenu(cleanRemote.menu || state.menu),
+      menu: mergedMenu,
       orders: state.orders
     };
   }
@@ -4827,10 +4844,13 @@ let pendingOrder = null;
   document.getElementById("btnSaveSpecial").onclick = async () => {
     const sp = state.menu.find(m => m.id === "special");
     if (!sp) return;
+    const nowTs = Date.now();
     sp.name = document.getElementById("specialTitleInput").value.trim() || sp.name;
     const p = parseFloat(String(document.getElementById("specialPriceInput").value).replace(",", "."));
     if (!Number.isNaN(p) && p > 0) sp.price = p;
     sp.desc = document.getElementById("specialDescInput").value.trim() || sp.desc;
+    sp.updatedAt = nowTs;
+    state.specialUpdatedAt = nowTs;
     renderMenu();
     await syncToFirebase();
     alert("Wochenspecial gespeichert.");
