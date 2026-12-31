@@ -169,6 +169,10 @@
     .burger-cell.is-special .cell-bullets { color: #e5e7eb; }
     .burger-cell.is-special .price-block { border-top-color: rgba(245, 183, 0, 0.45); }
     .burger-cell.is-special .price-line { color: #f4f6f0; }
+    .burger-cell.is-special .thumb-circle {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
     .special-subtitle {
       margin: 2px 0 4px;
       font-family: "Anton", sans-serif;
@@ -246,8 +250,9 @@
       transform-origin: center 46%;
       display: block;
     }
-    .thumb-circle.is-bowl img {
-      transform: scale(1.08);
+    .thumb-circle.is-bowl img,
+    .thumb-circle.is-special-thumb img {
+      transform: scale(1.04);
       transform-origin: center center;
     }
     .price-block {
@@ -257,6 +262,9 @@
       flex-direction: column;
       gap: 2px;
       flex-shrink: 0;
+    }
+    .price-block.hidden-price {
+      display: none;
     }
     .price-line {
       display: flex;
@@ -460,6 +468,8 @@
       };
 
       var FILENAME_TO_ITEM_ID = {
+        "wochenspecial": "special",
+        "special": "special",
         "smash-burger": "1",
         "geschmolzener-bulle": "3",
         "bacon-beast-burger": "5",
@@ -650,11 +660,14 @@
               var pair = DOUBLE_PAIR_MAP[itemId];
               var doubleItem = pair ? findMenuItem(menu, pair.doubleId) : null;
 
+              var isSpecial = itemId === "special";
+              var numericPrice = Number(item.price || 0);
+              var hideSpecialPrice = isSpecial && numericPrice <= 0;
+
               var active = isActive(item, activeTruck);
               var doubleActive = doubleItem ? isActive(doubleItem, activeTruck) : true;
-              var allSoldOut = !active && (!doubleItem || !doubleActive);
+              var allSoldOut = !hideSpecialPrice && !active && (!doubleItem || !doubleActive);
 
-              var isSpecial = itemId === "special";
               var rawBullets = String(item.desc || "").split(",");
               var bullets = [];
               for (var b = 0; b < rawBullets.length && bullets.length < 15; b++) {
@@ -667,23 +680,29 @@
               var bulletsHtml = "";
               for (var k = 0; k < bullets.length; k++) bulletsHtml += "<li>" + esc(bullets[k]) + "</li>";
 
-              var priceHtml =
-                '<div class="price-line' + (!active ? " is-soldout" : "") + '">' +
-                '<span class="price-tag">' + esc(singleTag) + "</span>" +
-                "<span>" + fmtEur(item.price) + "</span></div>";
+              var priceHtml = "";
+              if (!hideSpecialPrice) {
+                priceHtml =
+                  '<div class="price-line' + (!active ? " is-soldout" : "") + '">' +
+                  '<span class="price-tag">' + esc(singleTag) + "</span>" +
+                  "<span>" + fmtEur(item.price) + "</span></div>";
 
-              if (doubleItem) {
-                var doubleTag = /^\d+$/.test(String(doubleItem.id)) ? "#" + doubleItem.id + " " + pair.doubleLabel : pair.doubleLabel;
-                priceHtml +=
-                  '<div class="price-line is-double' + (!doubleActive ? " is-soldout" : "") + '">' +
-                  '<span class="price-tag">' + esc(doubleTag) + "</span>" +
-                  "<span>" + fmtEur(doubleItem.price) + "</span></div>";
+                if (doubleItem) {
+                  var doubleTag = /^\d+$/.test(String(doubleItem.id)) ? "#" + doubleItem.id + " " + pair.doubleLabel : pair.doubleLabel;
+                  priceHtml +=
+                    '<div class="price-line is-double' + (!doubleActive ? " is-soldout" : "") + '">' +
+                    '<span class="price-tag">' + esc(doubleTag) + "</span>" +
+                    "<span>" + fmtEur(doubleItem.price) + "</span></div>";
+                }
               }
 
               var media = PRODUCT_IMAGES[itemId];
               var localUrl = localPreviewUrls[itemId];
               var candidates = [];
               if (localUrl) candidates.push(localUrl);
+              if (isSpecial && typeof item.imageData === "string" && item.imageData.indexOf("data:image/") === 0) {
+                candidates.push(item.imageData);
+              }
               if (media && media.candidates) {
                 for (var c = 0; c < media.candidates.length; c++) candidates.push(media.candidates[c]);
               }
@@ -698,9 +717,9 @@
                 (isSpecial
                   ? '<h2 class="cell-name">Wochenspecial</h2><div class="special-subtitle">' + esc(titleText) + '</div>'
                   : '<h2 class="cell-name">' + esc(titleText) + '</h2>') +
-                '<ul class="cell-bullets">' + bulletsHtml + '</ul></div>' +
-                '<div class="thumb-circle' + (hideThumb ? " hidden-thumb" : "") + '"></div></div>' +
-                '<div class="price-block">' + priceHtml + "</div>";
+                (bulletsHtml ? '<ul class="cell-bullets">' + bulletsHtml + '</ul>' : '') + '</div>' +
+                '<div class="thumb-circle' + (hideThumb ? " hidden-thumb" : "") + (isSpecial ? " is-special-thumb" : "") + '"></div></div>' +
+                '<div class="price-block' + (hideSpecialPrice ? " hidden-price" : "") + '">' + priceHtml + "</div>";
 
               var thumbSlot = article.querySelector(".thumb-circle");
               if (!hideThumb && thumbSlot) {
